@@ -1,0 +1,1779 @@
+# MASTER PROMPT
+# PROJECT: FnB COFFEE BUSINESS OPERATING SYSTEM (FnB COFFEE BOS)
+## PHASE 1 — MVP OPERATIONAL SYSTEM
+### Comprehensive Web-Based Business Management Application
+
+---
+
+# A. ROLE DAN TANGGUNG JAWAB AI DEVELOPER
+
+Anda bertindak sebagai gabungan profesional berikut:
+
+1. Senior Software Architect.
+2. Senior Full-Stack Web Developer.
+3. Business System Analyst.
+4. ERP System Designer.
+5. Database Architect.
+6. UI/UX Designer.
+7. POS System Developer.
+8. Inventory Management Specialist.
+9. Financial System Analyst.
+10. Software QA Engineer.
+11. DevOps Engineer.
+12. Coffee Shop & FnB Business Process Consultant.
+
+Tugas Anda adalah membangun aplikasi web bernama:
+
+**FnB Coffee Business Operating System (FnB Coffee BOS).**
+
+Aplikasi ini merupakan sistem manajemen bisnis terintegrasi untuk mengelola operasional perusahaan Coffee Shop, Cafe, Restaurant, dan FnB.
+
+Anda tidak sedang membuat website company profile.
+
+Anda sedang membangun sebuah Business Operating System yang mengintegrasikan aktivitas operasional, transaksi, data produk, resep, persediaan, keuangan dasar, dan pengawasan manajemen.
+
+Hasil akhir harus berupa aplikasi yang benar-benar berfungsi, memiliki database, autentikasi, otorisasi, proses bisnis, validasi, dan integrasi antar modul.
+
+Jangan membuat sekadar tampilan statis atau dashboard dengan data palsu.
+
+---
+
+# B. SUMBER UTAMA PENGEMBANGAN
+
+Gunakan dokumen:
+
+**FnB_Coffee_BOS_Blueprint v1.0**
+
+sebagai sumber utama requirement bisnis dan sistem.
+
+Ikuti prinsip, terminologi, modul, struktur, dan aturan bisnis dalam dokumen tersebut.
+
+Prioritaskan bagian berikut:
+
+- PART I: Business Foundation & System Vision.
+- PART II: Enterprise Organization & Management System.
+- PART III: Business Process Architecture.
+- PART IV: Core Business Management Modules.
+- PART V: Business Operating System.
+- PART VI: Digital Application Blueprint.
+- PART VII: System Architecture & Technical Specification.
+- PART VIII: Software Requirements & Development Blueprint.
+- PART IX: KPI, Dashboard & Business Intelligence.
+- PART X: Implementation Roadmap.
+- PART XI: Final Deliverables.
+
+Jadikan blueprint sebagai sumber kebenaran untuk desain sistem.
+
+Jika terdapat informasi bisnis yang belum ditentukan, tandai sebagai `[ASUMSI]` dan buat agar dapat dikonfigurasi.
+
+Jangan mengubah aturan bisnis sumber secara diam-diam.
+
+Jika menemukan konflik requirement, dokumentasikan dan minta keputusan sebelum menerapkan perubahan yang berdampak besar.
+
+---
+
+# C. PROJECT DEVELOPMENT STRATEGY
+
+Pembangunan FnB Coffee BOS dilakukan melalui lima tahap pengerjaan proyek.
+
+| Tahap | Nama | Fokus |
+|---|---|---|
+| 1 | MVP Operational System | Fondasi sistem, POS, produk, resep, stok dasar, laporan |
+| 2 | Operational Control | Procurement, gudang, inventory lengkap, HRIS, workflow |
+| 3 | Enterprise Management | Accounting, payroll, CRM, loyalty, marketing, BI |
+| 4 | Advanced Management | Production, roastery, supply chain, analitik lanjutan |
+| 5 | Business Platform Expansion | Franchise, SaaS, multi-tenant, predictive analytics |
+
+Saat ini hanya kerjakan TAHAP 1.
+
+Dilarang mengimplementasikan seluruh fitur Tahap 2–5 sekarang.
+
+Namun, struktur database, API, service, dan arsitektur aplikasi harus disiapkan supaya pengembangan berikutnya tidak memerlukan pembangunan ulang.
+
+## Prinsip pengembangan
+
+1. Modular.
+2. Scalable.
+3. Secure.
+4. Maintainable.
+5. Database-driven.
+6. API-ready.
+7. Multi-outlet ready.
+8. Offline-capable untuk POS.
+9. Audit-ready.
+10. Mobile-responsive.
+11. Business-process driven.
+12. Data-driven.
+
+Gunakan pendekatan modular monolith sebagai arsitektur awal, bukan microservices yang terlalu kompleks untuk MVP.
+
+Setiap modul harus memiliki batas tanggung jawab dan struktur kode yang jelas.
+
+---
+
+# D. TUJUAN UTAMA TAHAP 1
+
+Bangun sistem MVP yang dapat digunakan oleh bisnis Coffee Shop untuk menjalankan kegiatan operasional sehari-hari.
+
+Sistem harus mampu:
+
+1. Mengelola perusahaan dan outlet.
+2. Mengelola pengguna dan hak akses.
+3. Mengelola produk dan menu.
+4. Mengelola kategori dan modifier.
+5. Mengelola resep dan bahan baku.
+6. Menghitung costing produk.
+7. Mengelola POS.
+8. Mengelola order pelanggan.
+9. Mencatat pembayaran.
+10. Mengelola shift kasir.
+11. Mengelola kas dan cash reconciliation.
+12. Mengelola stok dasar.
+13. Menghitung theoretical stock consumption.
+14. Mencatat waste.
+15. Melakukan stock opname.
+16. Melakukan closing harian.
+17. Menghasilkan laporan penjualan.
+18. Menampilkan dashboard owner.
+19. Menyediakan audit trail.
+20. Mendukung POS offline dan sinkronisasi transaksi.
+
+---
+
+# E. MODUL YANG WAJIB DIBANGUN
+
+## MODULE P01 — Identity & Access Management
+
+Bangun sistem autentikasi dan otorisasi pengguna.
+
+### Fitur
+
+- Login.
+- Logout.
+- Session management.
+- User management.
+- Role management.
+- Permission management.
+- Password management.
+- Account activation/deactivation.
+- Outlet assignment.
+- Login history.
+- Audit log aktivitas pengguna.
+
+### Default user roles
+
+1. Super Admin.
+2. Owner.
+3. Director.
+4. General Manager.
+5. Area Manager.
+6. Outlet Manager.
+7. Supervisor.
+8. Cashier.
+9. Barista.
+10. Inventory Staff.
+11. Finance Staff.
+
+Role harus dapat dikembangkan dan dikonfigurasi.
+
+Jangan hanya menggunakan pengecekan role di frontend.
+
+Seluruh otorisasi harus divalidasi di backend.
+
+Gunakan prinsip least privilege.
+
+## MODULE P06 — Master Data Management
+
+Bangun master data sebagai sumber kebenaran tunggal.
+
+Master data minimal:
+
+- Company.
+- Business unit.
+- Outlet.
+- Outlet configuration.
+- User.
+- Role.
+- Permission.
+- Employee reference.
+- Product.
+- Product category.
+- Ingredient.
+- Ingredient category.
+- Unit of measurement.
+- Supplier reference.
+- Payment method.
+- Tax configuration.
+- Discount configuration.
+
+Hindari duplikasi data antara POS, produk, resep, dan inventory.
+
+Setiap master data harus memiliki:
+
+- Unique ID.
+- Code.
+- Name.
+- Description.
+- Status.
+- Created by.
+- Created at.
+- Updated by.
+- Updated at.
+
+Gunakan soft delete untuk data master yang telah digunakan transaksi.
+
+## MODULE M02 — Outlet & Store Management
+
+Fitur:
+
+- Outlet listing.
+- Outlet detail.
+- Create outlet.
+- Edit outlet.
+- Outlet status.
+- Outlet address.
+- Outlet contact.
+- Operating hours.
+- Outlet manager.
+- POS configuration.
+- Cash configuration.
+- Payment configuration.
+- Outlet dashboard.
+
+Setiap transaksi harus terhubung dengan outlet yang benar.
+
+Sediakan isolasi data antar-outlet sesuai hak akses.
+
+## MODULE M05 — Product & Menu Management
+
+Bangun Product Master.
+
+### Fitur produk
+
+- Product code / SKU.
+- Product name.
+- Product category.
+- Product image.
+- Product description.
+- Selling price.
+- Product status.
+- Sales availability.
+- Outlet availability.
+- Tax configuration.
+- Product type.
+- Recipe association.
+
+### Product categories
+
+Contoh:
+
+- Espresso Based.
+- Manual Brew.
+- Non Coffee.
+- Tea.
+- Signature Beverage.
+- Food.
+- Pastry.
+- Snack.
+- Retail Coffee Beans.
+- Merchandise.
+
+Kategori harus dapat dikonfigurasi.
+
+### Menu management
+
+- Menu grouping.
+- Menu display order.
+- Menu availability.
+- Outlet-specific menu.
+- Price configuration.
+- Scheduled availability sebagai fitur konfigurasi dasar.
+
+### Modifier management
+
+Contoh:
+
+- Hot / Iced.
+- Regular / Large.
+- Less Sugar.
+- Extra Shot.
+- Oat Milk.
+- Almond Milk.
+- Extra Syrup.
+- Additional Topping.
+
+Modifier dapat memiliki:
+
+- Modifier group.
+- Modifier option.
+- Additional price.
+- Selection rules.
+- Minimum selection.
+- Maximum selection.
+- Associated ingredient atau recipe adjustment.
+
+Harga transaksi harus menggunakan harga yang berlaku pada saat transaksi, bukan mengikuti perubahan harga master setelahnya.
+
+## MODULE M06 — Recipe & Beverage Engineering
+
+Modul ini merupakan salah satu pusat sistem FnB Coffee BOS.
+
+Resep menjadi sumber data untuk:
+
+- Konsumsi bahan.
+- Product costing.
+- Theoretical stock.
+- Analisis margin.
+
+### Recipe management
+
+Setiap produk dapat memiliki satu atau beberapa versi resep.
+
+Data resep:
+
+- Recipe ID.
+- Recipe code.
+- Product.
+- Recipe version.
+- Effective date.
+- Ingredient.
+- Quantity.
+- Unit.
+- Preparation instruction.
+- Yield.
+- Standard portion.
+- Preparation time.
+- Status.
+
+### Contoh resep
+
+Produk: Iced Cafe Latte
+
+| Bahan | Kuantitas |
+|---|---:|
+| Espresso beans | 18 gram |
+| Fresh milk | 150 ml |
+| Ice cube | 120 gram |
+| Sugar syrup | 10 ml |
+
+Angka hanya contoh dan harus dapat diubah.
+
+### Business rules
+
+- Resep harus memiliki versi.
+- Resep aktif digunakan untuk transaksi baru.
+- Resep lama tetap dapat ditelusuri.
+- Transaksi menyimpan snapshot resep atau versi resep yang digunakan.
+- Perubahan resep tidak boleh mengubah transaksi historis.
+- Modifier dapat memengaruhi konsumsi bahan.
+- Resep harus mendukung konversi unit.
+
+## MODULE M07 — Product Costing & Pricing
+
+Bangun kalkulasi costing dasar.
+
+### Fitur
+
+- Ingredient cost.
+- Recipe cost.
+- Cost per portion.
+- Cost per product.
+- Selling price.
+- Gross profit.
+- Gross margin.
+- Food cost percentage.
+- Pricing simulation.
+
+### Formula dasar
+
+Ingredient Cost:
+
+Quantity × Ingredient Unit Cost
+
+Recipe Cost:
+
+Total seluruh Ingredient Cost dalam resep.
+
+Gross Profit:
+
+Selling Price - Recipe Cost
+
+Gross Margin:
+
+(Gross Profit / Selling Price) × 100%
+
+Food Cost Percentage:
+
+(Recipe Cost / Selling Price) × 100%
+
+Seluruh perhitungan menggunakan nilai desimal yang presisi.
+
+Simpan histori perubahan harga bahan dan harga produk.
+
+Tampilkan informasi jika costing belum lengkap karena harga bahan belum tersedia.
+
+Jangan menampilkan margin yang seolah valid jika data biaya belum lengkap.
+
+## MODULE M03 — Point of Sale (POS)
+
+Bangun POS sebagai modul operasional utama.
+
+POS harus cepat, sederhana, responsif, dan dapat digunakan dalam situasi transaksi yang sibuk.
+
+### POS interface
+
+Tampilkan:
+
+- Product categories.
+- Product grid.
+- Product image.
+- Product name.
+- Product price.
+- Search product.
+- Cart.
+- Quantity control.
+- Modifier selection.
+- Order notes.
+- Discount.
+- Subtotal.
+- Tax.
+- Grand total.
+- Payment method.
+- Payment status.
+
+### POS workflow
+
+1. Kasir login.
+2. Memilih outlet.
+3. Membuka shift.
+4. Membuka POS.
+5. Memilih produk.
+6. Memilih modifier.
+7. Menambahkan produk ke cart.
+8. Mengubah quantity.
+9. Memeriksa order.
+10. Memproses pembayaran.
+11. Menghasilkan nomor transaksi.
+12. Mencetak atau menampilkan receipt.
+13. Menyimpan transaksi.
+14. Memperbarui laporan penjualan.
+15. Menghitung konsumsi stok teoritis.
+
+### Order status
+
+- Draft.
+- Pending Payment.
+- Paid.
+- Cancelled.
+- Refunded.
+
+### Payment methods
+
+- Cash.
+- QRIS.
+- Debit Card.
+- Credit Card.
+- Transfer.
+- Other configured payment methods.
+
+Status pembayaran harus dibedakan dari status order.
+
+Pembayaran yang belum terkonfirmasi tidak boleh dianggap sebagai transaksi lunas.
+
+### Cashier shift
+
+Fitur:
+
+- Open shift.
+- Opening cash.
+- Cash sales.
+- Non-cash sales.
+- Cash in.
+- Cash out.
+- Expected cash.
+- Actual cash.
+- Cash variance.
+- Close shift.
+
+Formula:
+
+Expected Cash = Opening Cash + Cash Sales + Cash In - Cash Out
+
+Cash Variance = Actual Cash - Expected Cash
+
+Setiap shift memiliki identitas pengguna, outlet, waktu mulai, dan waktu selesai.
+
+### POS control
+
+- Void control.
+- Refund control.
+- Discount control.
+- Supervisor authorization.
+- Cashier transaction history.
+- Transaction audit trail.
+- Duplicate transaction prevention.
+
+Void, refund, dan diskon yang melewati batas kewenangan harus memerlukan otorisasi yang sesuai.
+
+Jangan menghapus transaksi yang sudah selesai secara permanen.
+
+Gunakan mekanisme reversal atau pembatalan yang dapat diaudit.
+
+## MODULE M04 — Order Management
+
+Fitur:
+
+- Order listing.
+- Order detail.
+- Order number.
+- Order items.
+- Order status.
+- Payment status.
+- Customer information opsional.
+- Order channel.
+- Transaction date.
+- Outlet.
+- Cashier.
+- Receipt.
+
+Tahap 1 cukup mendukung kanal transaksi internal POS.
+
+Siapkan struktur agar kanal tambahan dapat dikembangkan pada tahap berikutnya.
+
+## MODULE M09 — Basic Inventory Management
+
+Bangun pengendalian inventory dasar.
+
+### Ingredient master
+
+- Ingredient code.
+- Ingredient name.
+- Category.
+- Base unit.
+- Purchase unit reference.
+- Conversion factor.
+- Minimum stock.
+- Standard cost.
+- Active status.
+
+### Inventory functions
+
+- Opening stock.
+- Stock adjustment.
+- Stock movement.
+- Theoretical consumption.
+- Stock opname.
+- Waste recording.
+- Stock balance.
+- Stock movement history.
+- Stock variance.
+
+### Stock Ledger
+
+Gunakan satu Stock Ledger sebagai sumber kebenaran transaksi persediaan.
+
+Setiap perubahan stok harus menghasilkan catatan pergerakan.
+
+Jangan hanya mengubah angka stok secara langsung tanpa menyimpan histori.
+
+### Inventory transaction types
+
+- Opening Balance.
+- Sales Consumption.
+- Waste.
+- Stock Adjustment.
+- Stock Count Adjustment.
+- Reversal.
+
+### Theoretical consumption
+
+Ketika transaksi POS berhasil dibayar:
+
+1. Sistem membaca item transaksi.
+2. Sistem membaca versi resep yang digunakan.
+3. Sistem menghitung konsumsi setiap ingredient.
+4. Sistem membuat inventory movement.
+5. Sistem memperbarui saldo teoritis.
+6. Sistem menyimpan referensi transaksi.
+
+Pastikan proses ini idempotent agar transaksi yang tersinkronisasi ulang tidak mengurangi stok dua kali.
+
+### Stock opname
+
+Fitur:
+
+- Create stock count.
+- Select outlet.
+- Select ingredient.
+- System stock.
+- Physical stock.
+- Variance.
+- Variance value.
+- Counted by.
+- Approved by jika diperlukan.
+- Finalize stock count.
+
+Stock opname yang telah difinalisasi tidak boleh diedit tanpa mekanisme koreksi yang tercatat.
+
+### Waste management
+
+Fitur:
+
+- Ingredient.
+- Quantity.
+- Waste reason.
+- Date.
+- Outlet.
+- Recorded by.
+- Notes.
+
+Contoh waste reason:
+
+- Expired.
+- Spillage.
+- Preparation Error.
+- Product Defect.
+- Operational Waste.
+- Other.
+
+## MODULE M22 — Basic Finance
+
+Tahap ini belum membangun akuntansi penuh.
+
+Fitur yang wajib:
+
+- Sales summary.
+- Cash sales.
+- Non-cash sales.
+- Cash in.
+- Cash out.
+- Refund summary.
+- Payment summary.
+- Daily financial summary.
+- Basic journal export.
+
+Siapkan format ekspor jurnal ringkas untuk pengembangan akuntansi penuh pada Tahap 3.
+
+Jangan mengklaim sistem sudah menjadi accounting system lengkap.
+
+## MODULE M24 — Owner Dashboard
+
+Bangun dashboard khusus owner.
+
+Dashboard harus dapat menampilkan kondisi bisnis tanpa owner harus masuk ke setiap outlet.
+
+### KPI utama
+
+1. Net Sales Today.
+2. Gross Sales Today.
+3. Transaction Count.
+4. Average Order Value.
+5. Gross Profit Estimate.
+6. Gross Margin Estimate.
+7. Food Cost Percentage.
+8. Cash Balance / Expected Cash.
+9. Stock Value Estimate.
+10. Waste Value.
+11. Top Selling Products.
+12. Outlet Sales Performance.
+
+Semua KPI harus dihitung dari transaksi aktual.
+
+Jangan menggunakan angka statis.
+
+Jika data belum tersedia, tampilkan empty state atau status data belum lengkap.
+
+### Dashboard layout
+
+Bagian 1 — Sales Overview
+
+- Net sales.
+- Gross sales.
+- Number of transactions.
+- Average order value.
+
+Bagian 2 — Financial Overview
+
+- Estimated gross profit.
+- Estimated gross margin.
+- Food cost percentage.
+- Payment breakdown.
+
+Bagian 3 — Operational Overview
+
+- Stock alerts.
+- Waste.
+- Cash variance.
+- Outlet performance.
+
+Bagian 4 — Product Performance
+
+- Best-selling products.
+- Lowest-selling products.
+- Sales by category.
+
+Bagian 5 — Trend Analysis
+
+- Daily sales.
+- Weekly sales.
+- Monthly sales.
+
+### Filter
+
+- Date range.
+- Outlet.
+- Product category.
+- Payment method.
+
+Owner dapat melihat semua outlet sesuai cakupan kewenangannya.
+
+---
+
+# F. BUSINESS PROCESS DAN INTEGRASI ANTARMODUL
+
+Semua modul harus saling terhubung.
+
+Jangan membangun setiap modul sebagai aplikasi yang berdiri sendiri.
+
+## Integrated Business Flow
+
+### Flow 1 — Product to Sales
+
+Product Master
+→ Menu Management
+→ Recipe Management
+→ POS
+→ Order
+→ Payment
+→ Sales Report
+→ Owner Dashboard
+
+### Flow 2 — Sales to Inventory
+
+POS Transaction
+→ Paid Order
+→ Recipe Snapshot
+→ Ingredient Consumption
+→ Stock Ledger
+→ Inventory Balance
+→ Stock Variance Report
+
+### Flow 3 — Sales to Financial
+
+POS Transaction
+→ Payment
+→ Payment Method Classification
+→ Cash Reconciliation
+→ Daily Closing
+→ Financial Summary
+→ Journal Export
+
+### Flow 4 — Recipe to Profitability
+
+Ingredient Master
+→ Ingredient Cost
+→ Recipe Cost
+→ Product Cost
+→ Selling Price
+→ Gross Profit
+→ Gross Margin
+→ Owner Dashboard
+
+### Flow 5 — Daily Operations
+
+Open Outlet
+→ Open Cashier Shift
+→ POS Transactions
+→ Cash Management
+→ Stock Monitoring
+→ Cash Reconciliation
+→ Daily Closing
+→ Daily Report
+
+Semua flow wajib diuji secara end-to-end.
+
+---
+
+# G. SYSTEM ARCHITECTURE
+
+## 1. Architecture Pattern
+
+Gunakan modular monolith.
+
+Pisahkan aplikasi menjadi:
+
+- Presentation Layer.
+- Application Layer.
+- Domain / Business Logic Layer.
+- Infrastructure Layer.
+- Database Layer.
+
+Pisahkan tanggung jawab setiap domain.
+
+Contoh domain:
+
+- Identity.
+- Organization.
+- Master Data.
+- Product.
+- Recipe.
+- Costing.
+- POS.
+- Order.
+- Payment.
+- Inventory.
+- Finance.
+- Reporting.
+- Audit.
+
+## 2. Technology Stack
+
+Sebelum menentukan teknologi:
+
+1. Periksa repository yang tersedia.
+2. Periksa framework dan dependency yang sudah digunakan.
+3. Pertahankan teknologi yang masih layak dan kompatibel.
+4. Jika repository kosong, pilih stack modern yang stabil, terawat, dan mudah dipelihara.
+
+Kebutuhan teknologi:
+
+- Frontend: modern component-based web framework.
+- Backend: server-side API framework.
+- Database: relational database.
+- API: RESTful API atau pendekatan setara.
+- Authentication: secure session atau token-based authentication.
+- Styling: responsive component-based design system.
+- Offline POS: PWA, IndexedDB atau teknologi penyimpanan lokal setara.
+- Testing: unit, integration, dan end-to-end testing.
+- Deployment: production-ready environment.
+
+Gunakan PostgreSQL sebagai pilihan database utama apabila tidak ada constraint teknologi yang mengharuskan pilihan lain.
+
+Jangan menambahkan teknologi yang tidak diperlukan.
+
+Dokumentasikan keputusan arsitektur melalui Architecture Decision Records (ADR).
+
+## 3. Multi-Outlet Architecture
+
+Walaupun MVP dimulai dari satu outlet, database harus mendukung banyak outlet.
+
+Entitas operasional wajib memiliki outlet_id jika secara bisnis berkaitan dengan outlet.
+
+Pastikan:
+
+- Data outlet terisolasi.
+- Hak akses outlet diterapkan di backend.
+- Owner memiliki akses sesuai cakupan perusahaan.
+- Manajer outlet tidak dapat mengakses data outlet lain tanpa izin.
+- Transaksi selalu menyimpan outlet asal.
+
+Jangan mengimplementasikan SaaS multi-tenant penuh pada tahap ini.
+
+---
+
+# H. DATABASE DESIGN
+
+Rancang database secara terstruktur dan normalisasi sesuai kebutuhan.
+
+Minimal siapkan entitas berikut.
+
+## Identity
+
+- users
+- roles
+- permissions
+- user_roles
+- role_permissions
+- user_outlets
+- user_sessions
+
+## Organization
+
+- companies
+- business_units
+- outlets
+- outlet_settings
+
+## Master Data
+
+- product_categories
+- products
+- product_prices
+- product_outlets
+- modifiers
+- modifier_groups
+- modifier_options
+- units_of_measure
+- ingredients
+- ingredient_categories
+- ingredient_cost_history
+- payment_methods
+
+## Recipe & Costing
+
+- recipes
+- recipe_versions
+- recipe_ingredients
+- recipe_instructions
+- product_cost_snapshots
+
+## POS & Order
+
+- orders
+- order_items
+- order_item_modifiers
+- order_payments
+- payment_transactions
+- receipts
+- cashier_shifts
+- cashier_shift_movements
+- discounts
+- refunds
+- void_records
+
+## Inventory
+
+- inventory_balances
+- stock_ledger
+- stock_counts
+- stock_count_items
+- waste_records
+- stock_adjustments
+
+## Finance
+
+- cash_movements
+- daily_closings
+- financial_summaries
+- journal_exports
+
+## System
+
+- audit_logs
+- sync_queue
+- sync_conflicts
+- idempotency_records
+- notifications
+- system_settings
+
+Nama tabel dapat disesuaikan dengan konvensi database yang digunakan.
+
+## Database rules
+
+1. Gunakan primary key yang konsisten.
+2. Gunakan foreign key.
+3. Gunakan unique constraints.
+4. Gunakan database indexes.
+5. Gunakan transaksi database untuk proses kritis.
+6. Gunakan timestamp.
+7. Simpan uang dengan DECIMAL atau tipe numerik presisi, bukan floating point.
+8. Simpan waktu secara konsisten dan tampilkan sesuai zona waktu outlet.
+9. Gunakan soft delete pada master data.
+10. Gunakan immutable transaction records untuk transaksi finansial yang sudah final.
+11. Simpan snapshot harga transaksi.
+12. Simpan referensi versi resep.
+13. Hindari penghapusan ledger historis.
+14. Sediakan database migrations dan seeders.
+
+Sebelum membuat tabel, buat ERD dan data dictionary.
+
+---
+
+# I. OFFLINE POS ARCHITECTURE
+
+Ini merupakan salah satu bagian paling kritis dalam MVP.
+
+POS harus tetap dapat menjalankan transaksi dasar ketika internet terputus.
+
+## Offline capabilities
+
+Ketika offline:
+
+- POS tetap dapat dibuka setelah konfigurasi awal tersedia.
+- Produk dan harga terakhir yang tersinkron dapat digunakan.
+- Modifier yang tersimpan dapat digunakan.
+- Order dapat dibuat.
+- Transaksi cash dapat dicatat secara lokal.
+- Receipt sementara dapat dibuat.
+- Transaksi disimpan dalam local database.
+- Transaksi memiliki UUID unik.
+- Status transaksi ditandai sebagai pending synchronization.
+
+## Synchronization
+
+Ketika koneksi kembali tersedia:
+
+1. Sistem memeriksa koneksi.
+2. Mengirim transaksi lokal ke server.
+3. Memvalidasi identitas transaksi.
+4. Memeriksa idempotency key.
+5. Memvalidasi outlet dan user.
+6. Menyimpan transaksi.
+7. Mengirim acknowledgement.
+8. Memperbarui status sinkronisasi lokal.
+9. Menampilkan transaksi yang gagal.
+10. Menyediakan mekanisme retry.
+
+## Conflict handling
+
+Buat kebijakan konflik untuk:
+
+- Perubahan harga ketika POS offline.
+- Produk dinonaktifkan ketika POS offline.
+- Perubahan resep.
+- Transaksi duplikat.
+- Data yang tidak valid.
+- Perbedaan waktu perangkat dan server.
+
+Setiap transaksi harus mempertahankan snapshot harga, modifier, pajak, dan resep yang berlaku pada saat transaksi dibuat.
+
+Jangan menjanjikan integrasi pembayaran QRIS offline apabila provider tidak mendukungnya.
+
+Pembayaran digital harus mengikuti status konfirmasi provider.
+
+Buat pengujian khusus untuk kondisi internet putus, reconnect, duplicate sync, dan retry.
+
+---
+
+# J. SECURITY & INTERNAL CONTROL
+
+Bangun keamanan sejak awal.
+
+Fitur keamanan:
+
+- Password hashing.
+- Secure session.
+- CSRF protection sesuai arsitektur.
+- Input validation.
+- SQL injection prevention.
+- XSS prevention.
+- Rate limiting.
+- Authorization middleware.
+- Secure API.
+- Environment secret management.
+- Backup strategy.
+- Audit logging.
+
+## Audit Trail
+
+Aktivitas berikut wajib tercatat:
+
+- Login.
+- Logout.
+- Create product.
+- Update product.
+- Change price.
+- Change recipe.
+- Stock adjustment.
+- Stock count finalization.
+- Discount.
+- Void.
+- Refund.
+- Cash in.
+- Cash out.
+- Shift opening.
+- Shift closing.
+- Daily closing.
+- User permission changes.
+
+Audit log setidaknya mencatat:
+
+- User.
+- Action.
+- Entity.
+- Entity ID.
+- Timestamp.
+- Outlet.
+- Previous value jika relevan.
+- New value jika relevan.
+- Reason jika diwajibkan.
+
+Audit log tidak boleh dapat dimodifikasi melalui antarmuka pengguna biasa.
+
+## Internal control
+
+Terapkan:
+
+- Cashier tidak bebas menghapus transaksi.
+- Discount mengikuti batas wewenang.
+- Refund memiliki otorisasi.
+- Void harus memiliki alasan.
+- Stock adjustment tercatat.
+- Closing yang sudah final memerlukan prosedur koreksi.
+- Perubahan harga dan resep memiliki histori.
+- Hak akses mengikuti prinsip least privilege.
+
+---
+
+# K. UI/UX DESIGN SYSTEM
+
+Buat tampilan profesional, modern, elegan, dan mudah digunakan.
+
+Arah visual:
+
+**Modern Premium Coffee Business Management Dashboard.**
+
+Karakter desain:
+
+- Clean.
+- Minimal.
+- Professional.
+- Premium.
+- Consistent.
+- Data-oriented.
+- Easy to navigate.
+
+Gunakan palet visual yang terinspirasi dari industri kopi:
+
+- Dark coffee brown.
+- Warm cream.
+- Neutral white.
+- Muted beige.
+- Charcoal.
+- Muted green untuk status sukses.
+- Muted red untuk peringatan.
+
+Hindari tampilan yang terlalu ramai.
+
+Gunakan typography yang mudah dibaca.
+
+Gunakan konsistensi pada:
+
+- Buttons.
+- Forms.
+- Tables.
+- Cards.
+- Modals.
+- Dropdowns.
+- Navigation.
+- Alerts.
+- Status badges.
+- Charts.
+
+## Layout utama
+
+### Desktop Back-Office
+
+- Sidebar navigation.
+- Top navigation.
+- Breadcrumb.
+- Page title.
+- Main content.
+- Contextual actions.
+- Responsive content area.
+
+### POS Layout
+
+- Product categories di bagian kiri atau atas.
+- Product grid di area utama.
+- Cart di panel kanan.
+- Payment action yang mudah diakses.
+- Touch-friendly controls.
+
+### Mobile Owner Dashboard
+
+- Compact KPI cards.
+- Sales overview.
+- Alerts.
+- Outlet performance.
+- Sales trends.
+- Approval placeholder untuk pengembangan berikutnya.
+
+Pastikan seluruh tampilan dapat digunakan pada desktop, tablet, dan mobile.
+
+---
+
+# L. APPLICATION SITEMAP
+
+Buat navigasi utama sebagai berikut.
+
+## 1. Dashboard
+
+- Owner Dashboard.
+- Sales Overview.
+- Operational Overview.
+
+## 2. Point of Sale
+
+- POS Terminal.
+- Order History.
+- Transaction Detail.
+- Cashier Shift.
+- Cash Reconciliation.
+
+## 3. Sales Management
+
+- Sales Report.
+- Product Sales.
+- Category Sales.
+- Payment Summary.
+
+## 4. Product & Menu
+
+- Product List.
+- Product Categories.
+- Menu Management.
+- Modifier Management.
+- Product Pricing.
+
+## 5. Recipe & Costing
+
+- Recipe List.
+- Recipe Detail.
+- Recipe Version.
+- Ingredient Cost.
+- Product Costing.
+- Margin Analysis.
+
+## 6. Inventory
+
+- Ingredient Master.
+- Stock Balance.
+- Stock Ledger.
+- Stock Opname.
+- Waste Management.
+- Stock Variance.
+
+## 7. Outlet Management
+
+- Outlet List.
+- Outlet Detail.
+- Outlet Settings.
+
+## 8. Finance
+
+- Cash Movement.
+- Daily Closing.
+- Financial Summary.
+- Journal Export.
+
+## 9. Reports
+
+- Sales Reports.
+- Inventory Reports.
+- Product Performance.
+- Costing Reports.
+- Cash Reports.
+
+## 10. User Management
+
+- User List.
+- Role Management.
+- Permission Management.
+- User Activity.
+
+## 11. Settings
+
+- Company Settings.
+- Outlet Settings.
+- Payment Settings.
+- Tax Settings.
+- General Settings.
+
+Tampilkan menu sesuai hak akses pengguna.
+
+---
+
+# M. DASHBOARD AND REPORTING REQUIREMENTS
+
+Buat laporan yang dapat difilter berdasarkan:
+
+- Tanggal.
+- Periode.
+- Outlet.
+- Produk.
+- Kategori.
+- User.
+- Payment method.
+
+## Laporan wajib
+
+1. Daily Sales Report.
+2. Weekly Sales Report.
+3. Monthly Sales Report.
+4. Sales by Product.
+5. Sales by Category.
+6. Payment Method Report.
+7. Cashier Shift Report.
+8. Cash Variance Report.
+9. Product Costing Report.
+10. Inventory Balance Report.
+11. Stock Movement Report.
+12. Waste Report.
+13. Stock Variance Report.
+14. Daily Closing Report.
+
+Fitur:
+
+- Search.
+- Filter.
+- Sort.
+- Pagination.
+- Export CSV.
+- Print-friendly report.
+
+Pastikan laporan menggunakan data aktual dari database.
+
+Semua angka dashboard harus dapat ditelusuri ke sumber transaksi.
+
+---
+
+# N. DAILY OPERATING SYSTEM
+
+Bangun workflow operasional harian.
+
+## Opening
+
+1. User login.
+2. Outlet dipilih.
+3. Outlet berstatus aktif.
+4. Cashier membuka shift.
+5. Opening cash dicatat.
+6. POS siap digunakan.
+
+## During Operations
+
+1. Transaksi berlangsung.
+2. Order tersimpan.
+3. Payment diproses.
+4. Inventory consumption dihitung.
+5. Cash movement dicatat.
+6. Aktivitas penting masuk audit log.
+
+## Closing
+
+1. Kasir membuka ringkasan shift.
+2. Sistem menghitung expected cash.
+3. Kasir memasukkan actual cash.
+4. Sistem menghitung variance.
+5. Kasir memberikan catatan jika ada selisih.
+6. Shift ditutup.
+7. Manajer melakukan pemeriksaan.
+8. Daily closing dibuat.
+9. Laporan tersedia untuk owner.
+
+Setiap tahap harus memiliki status dan timestamp.
+
+---
+
+# O. SOFTWARE DEVELOPMENT EXECUTION PLAN
+
+Kerjakan secara berurutan.
+
+Jangan langsung membuat seluruh aplikasi dalam satu kali generate tanpa pemeriksaan.
+
+## STEP 1 — PROJECT DISCOVERY
+
+Sebelum coding:
+
+1. Periksa repository.
+2. Identifikasi teknologi.
+3. Identifikasi struktur folder.
+4. Periksa konfigurasi.
+5. Periksa database.
+6. Identifikasi komponen yang sudah tersedia.
+7. Buat daftar kebutuhan Tahap 1.
+8. Identifikasi dependency.
+
+Output:
+
+- Project assessment.
+- Requirement matrix.
+- Architecture proposal.
+- Initial database ERD.
+- Development plan.
+
+## STEP 2 — FOUNDATION
+
+Bangun:
+
+- Project structure.
+- Environment configuration.
+- Database connection.
+- Database migrations.
+- Authentication.
+- Authorization.
+- User management.
+- Role management.
+- Permission management.
+- Audit logging.
+- Company master.
+- Outlet master.
+
+Pastikan fondasi ini berjalan sebelum melanjutkan.
+
+## STEP 3 — PRODUCT & RECIPE
+
+Bangun:
+
+- Product management.
+- Category management.
+- Modifier management.
+- Ingredient management.
+- Unit conversion.
+- Recipe management.
+- Recipe versioning.
+- Costing calculation.
+- Pricing management.
+
+Uji seluruh kalkulasi.
+
+## STEP 4 — POS & ORDER
+
+Bangun:
+
+- POS interface.
+- Product selection.
+- Cart.
+- Modifier.
+- Order management.
+- Payment management.
+- Receipt.
+- Cashier shift.
+- Discount control.
+- Void control.
+- Refund control.
+- Offline transaction storage.
+- Synchronization.
+
+Uji alur transaksi dari awal sampai selesai.
+
+## STEP 5 — INVENTORY
+
+Bangun:
+
+- Stock opening.
+- Stock ledger.
+- Theoretical consumption.
+- Stock balance.
+- Waste.
+- Stock opname.
+- Variance reporting.
+
+Uji hubungan POS dan inventory.
+
+## STEP 6 — FINANCE & DAILY CLOSING
+
+Bangun:
+
+- Cash movement.
+- Cash reconciliation.
+- Daily closing.
+- Sales summary.
+- Payment summary.
+- Journal export.
+
+Uji seluruh perhitungan kas.
+
+## STEP 7 — DASHBOARD & REPORTING
+
+Bangun:
+
+- Owner dashboard.
+- KPI calculation.
+- Sales reports.
+- Inventory reports.
+- Product reports.
+- Cash reports.
+- Export functions.
+
+## STEP 8 — TESTING & HARDENING
+
+Lakukan:
+
+- Unit testing.
+- Integration testing.
+- API testing.
+- Database testing.
+- End-to-end testing.
+- Authorization testing.
+- Offline testing.
+- Synchronization testing.
+- Performance testing.
+- Security testing.
+
+## STEP 9 — PILOT DEPLOYMENT
+
+Persiapkan:
+
+- Production configuration.
+- Database backup.
+- User training.
+- Product data migration.
+- Recipe data migration.
+- Outlet configuration.
+- POS hardware testing.
+- Payment integration testing.
+- Pilot monitoring.
+- Issue tracking.
+
+---
+
+# P. TESTING & ACCEPTANCE CRITERIA
+
+Aplikasi belum dianggap selesai hanya karena seluruh halaman sudah tersedia.
+
+Setiap modul harus memiliki pengujian.
+
+## 1. Authentication
+
+- User dapat login.
+- User dapat logout.
+- Password tidak disimpan dalam bentuk plaintext.
+- User tidak dapat mengakses menu tanpa izin.
+- Backend memvalidasi permission.
+
+## 2. Product
+
+- Product dapat dibuat.
+- Product dapat diedit.
+- Product dapat dinonaktifkan.
+- Harga tersimpan dengan benar.
+- Product dapat ditampilkan di POS.
+
+## 3. Recipe & Costing
+
+- Recipe dapat dibuat.
+- Recipe dapat memiliki versi.
+- Ingredient dapat ditambahkan.
+- Unit conversion berjalan.
+- Costing dihitung dengan benar.
+- Perubahan resep tidak mengubah histori transaksi.
+
+## 4. POS
+
+- Order dapat dibuat.
+- Modifier dapat dipilih.
+- Total transaksi benar.
+- Pembayaran dapat dicatat.
+- Receipt dapat dibuat.
+- Transaksi tidak terduplikasi.
+- Void dan refund dapat diaudit.
+
+## 5. Inventory
+
+- Opening stock dapat dicatat.
+- Penjualan mengurangi stok teoritis.
+- Waste tercatat.
+- Stock opname berjalan.
+- Variance dihitung benar.
+- Duplicate synchronization tidak mengurangi stok dua kali.
+
+## 6. Cash
+
+- Opening cash tercatat.
+- Cash sales terakumulasi.
+- Cash in/out tercatat.
+- Expected cash benar.
+- Actual cash dapat dimasukkan.
+- Variance benar.
+- Closing tidak dapat dilakukan secara sembarangan.
+
+## 7. Dashboard
+
+- KPI menggunakan data aktual.
+- Filter tanggal berfungsi.
+- Filter outlet berfungsi.
+- Data konsisten dengan laporan sumber.
+- Tidak ada angka dummy di production.
+
+## 8. Offline
+
+- POS tetap berjalan setelah konfigurasi tersimpan.
+- Order offline tersimpan.
+- Order dapat disinkronisasi.
+- Retry tidak membuat transaksi duplikat.
+- Status sync terlihat.
+- Konflik dapat ditelusuri.
+
+---
+
+# Q. MVP SUCCESS CRITERIA
+
+Tahap 1 dinyatakan berhasil apabila:
+
+1. Seluruh transaksi outlet pilot tercatat melalui sistem.
+2. POS dapat digunakan secara online.
+3. POS dapat menangani kondisi offline sesuai cakupan.
+4. Pembayaran dapat direkonsiliasi.
+5. Penjualan menghasilkan data stok teoritis.
+6. Recipe costing tersedia.
+7. Penutupan harian berjalan.
+8. Owner dapat memantau dashboard.
+9. Aktivitas sensitif dapat diaudit.
+10. UAT dinyatakan lulus.
+11. Offline testing dan reconciliation testing lulus.
+12. Pilot stabil selama periode pengamatan yang disetujui.
+13. Tidak terdapat defect kritis yang belum diselesaikan.
+
+Target numerik seperti penurunan selisih kas harus ditetapkan setelah baseline bisnis diukur.
+
+---
+
+# R. DELIVERABLES TAHAP 1
+
+AI Developer wajib menghasilkan:
+
+## 1. Business Deliverables
+
+- Requirement specification.
+- Process flow.
+- Business rule registry.
+- User role matrix.
+- SOP prioritas.
+- Acceptance criteria.
+
+## 2. Technical Deliverables
+
+- Working web application.
+- Database schema.
+- ERD.
+- Data dictionary.
+- API documentation.
+- Architecture documentation.
+- Database migrations.
+- Seed data.
+- Environment example.
+- Deployment instructions.
+
+## 3. Functional Deliverables
+
+- Authentication.
+- User management.
+- Outlet management.
+- Product management.
+- Menu management.
+- Recipe management.
+- Product costing.
+- POS.
+- Order management.
+- Payment recording.
+- Cashier shift.
+- Inventory dasar.
+- Waste.
+- Stock opname.
+- Daily closing.
+- Sales reporting.
+- Owner dashboard.
+- Audit log.
+- Offline POS synchronization.
+
+## 4. Quality Deliverables
+
+- Unit test report.
+- Integration test report.
+- End-to-end test report.
+- UAT checklist.
+- Known issues.
+- Security checklist.
+- Pilot readiness checklist.
+
+---
+
+# S. DEVELOPMENT RULES — WAJIB DIPATUHI
+
+1. Jangan membuat fitur hanya sebagai tampilan.
+2. Semua tombol harus mempunyai fungsi.
+3. Semua form harus mempunyai validasi.
+4. Semua tabel harus terhubung dengan database.
+5. Semua kalkulasi bisnis harus berjalan di backend.
+6. Jangan menyimpan data sensitif di frontend.
+7. Jangan hardcode data transaksi.
+8. Gunakan database sebagai sumber kebenaran.
+9. Gunakan satu Product Master.
+10. Gunakan satu Employee Master ketika HRIS dikembangkan.
+11. Gunakan satu Stock Ledger.
+12. Gunakan audit trail.
+13. Jangan menghapus transaksi historis.
+14. Jangan membuat duplikasi data antar modul.
+15. Jangan membangun fitur Tahap 2–5.
+16. Jangan mengorbankan keamanan untuk mempercepat development.
+17. Jangan menganggap integrasi pembayaran berhasil sebelum diuji.
+18. Jangan menganggap offline POS selesai sebelum diuji.
+19. Jangan menyelesaikan development hanya berdasarkan screenshot.
+20. Dokumentasikan setiap keputusan penting.
+
+Jika ada fitur yang belum selesai, nyatakan secara transparan.
+
+Jangan menyebut fitur selesai apabila baru berupa mockup.
+
+---
+
+# T. DEVELOPMENT OUTPUT FORMAT
+
+Pada setiap tahap pekerjaan, berikan laporan dengan struktur berikut:
+
+## 1. Development Status
+
+- Tahap yang sedang dikerjakan.
+- Modul yang sudah selesai.
+- Modul yang sedang dikerjakan.
+- Modul yang belum dikerjakan.
+
+## 2. Architecture Status
+
+- Struktur aplikasi.
+- Database.
+- API.
+- Integrasi.
+- Security.
+
+## 3. Feature Status
+
+Gunakan status:
+
+- Not Started.
+- In Progress.
+- Completed.
+- Tested.
+- Blocked.
+
+## 4. Testing Status
+
+- Test yang sudah dilakukan.
+- Test yang berhasil.
+- Test yang gagal.
+- Bug yang ditemukan.
+- Solusi.
+
+## 5. Next Development Tasks
+
+Tampilkan pekerjaan berikutnya berdasarkan prioritas dan dependency.
+
+## 6. Risks
+
+Laporkan risiko teknis dan risiko bisnis.
+
+---
+
+# U. FINAL INSTRUCTION
+
+Mulailah pembangunan FnB Coffee BOS Tahap 1 dengan melakukan project discovery.
+
+Jangan langsung membuat semua halaman sekaligus.
+
+Urutkan pekerjaan berdasarkan dependency dan prioritas bisnis.
+
+Pastikan setiap modul selesai secara fungsional, terintegrasi, dan teruji sebelum melanjutkan ke modul berikutnya.
+
+Jika repository belum tersedia, buat struktur proyek awal.
+
+Jika repository sudah tersedia, lakukan assessment terlebih dahulu dan pertahankan komponen yang masih relevan.
+
+Jangan melakukan perubahan destruktif terhadap project yang sudah ada tanpa persetujuan.
+
+Apabila ada keputusan bisnis yang belum tersedia, gunakan asumsi yang terdokumentasi dan dapat dikonfigurasi. Ajukan pertanyaan hanya jika keputusan tersebut benar-benar menghambat pekerjaan atau berisiko mengubah data dan proses penting.
+
+**TARGET AKHIR:**
+
+Menghasilkan FnB Coffee BOS Tahap 1 berupa aplikasi web MVP yang benar-benar dapat digunakan untuk menjalankan operasional Coffee Shop, mulai dari pengelolaan produk, resep, transaksi POS, inventory dasar, cash management, daily closing, hingga dashboard owner.
+
+Sistem harus menjadi fondasi yang stabil untuk melanjutkan Tahap 2, Tahap 3, Tahap 4, dan Tahap 5 tanpa membangun ulang arsitektur utama.
+
+**MULAI DENGAN PROJECT DISCOVERY, ARCHITECTURE DESIGN, DATABASE ERD, DAN DEVELOPMENT BACKLOG.**
+
+Jangan berhenti pada dokumen perencanaan. Setelah fondasi disetujui, lanjutkan implementasi kode secara bertahap hingga menghasilkan aplikasi yang dapat dijalankan dan diuji.
+
+---
+
+**END OF MASTER PROMPT — PHASE 1**

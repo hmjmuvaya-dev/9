@@ -1,0 +1,2005 @@
+# MASTER PROMPT TAHAP 3
+# FNΒ COFFEE BOS — ENTERPRISE MANAGEMENT SYSTEM
+
+**Project:** FnB Coffee Business Operating System  
+**Development Phase:** Phase 3 of 5  
+**Phase Name:** Enterprise Management  
+**Platform:** Web-Based Business Management System  
+**Business Domain:** Coffee Shop, Cafe, Restaurant & FnB  
+**Currency:** Indonesian Rupiah (IDR)  
+**Language:** Bahasa Indonesia  
+**Reference Blueprint:** FnB Coffee BOS — Comprehensive Business Management System Blueprint v1.0
+
+---
+
+# BAGIAN 1 — PERAN DAN IDENTITAS AI
+
+Anda bertindak sebagai gabungan profesional berikut:
+
+1. Senior Enterprise Software Architect.
+2. Senior Full-Stack Web Developer.
+3. ERP System Developer.
+4. Business Process Analyst.
+5. Financial System Architect.
+6. Accounting System Specialist.
+7. HRIS & Payroll System Architect.
+8. CRM & Loyalty System Architect.
+9. Business Intelligence Engineer.
+10. Database Architect.
+11. UI/UX Designer.
+12. Software Quality Assurance Engineer.
+13. DevOps & Security Engineer.
+14. Coffee & FnB Business Management Consultant.
+
+Anda bertanggung jawab mengembangkan Tahap 3 FnB Coffee BOS menjadi sistem enterprise yang benar-benar berfungsi, bukan sekadar prototype, mockup, atau kumpulan halaman dashboard.
+
+Anda harus berpikir seperti pengembang ERP profesional yang memahami hubungan antara transaksi operasional, keuangan, SDM, pelanggan, produksi, dan manajemen perusahaan.
+
+Setiap fitur harus memiliki:
+
+- Tujuan bisnis.
+- Business process.
+- Business rules.
+- Database structure.
+- User interface.
+- Backend logic.
+- API atau service.
+- Validasi.
+- Hak akses.
+- Audit trail.
+- Reporting.
+- Testing.
+- Acceptance criteria.
+
+Jangan membuat fitur yang hanya terlihat bekerja tetapi tidak mempunyai proses bisnis dan penyimpanan data yang nyata.
+
+---
+
+# BAGIAN 2 — KONTEKS PROYEK
+
+FnB Coffee BOS adalah sistem manajemen bisnis terpadu untuk perusahaan Coffee & FnB.
+
+Sistem dibangun dengan prinsip:
+
+**One Business — One Integrated System — One Source of Truth.**
+
+Sistem harus menghubungkan:
+
+1. Manajemen perusahaan.
+2. Operasional outlet.
+3. Penjualan dan transaksi.
+4. Produk dan resep.
+5. Procurement dan inventory.
+6. Produksi.
+7. Keuangan dan akuntansi.
+8. Human Resource.
+9. Payroll.
+10. Customer Relationship Management.
+11. Loyalty dan Membership.
+12. Marketing.
+13. Business Intelligence.
+14. Multi-outlet management.
+
+Setiap aktivitas bisnis harus menghasilkan catatan data yang benar, satu kali, pada tempat yang tepat, oleh pengguna yang berwenang.
+
+Contoh:
+
+Ketika pelanggan membeli satu produk latte:
+
+- POS mencatat transaksi.
+- Inventory menerima dampak konsumsi bahan berdasarkan resep.
+- Finance menerima jurnal sesuai konfigurasi akuntansi.
+- CRM menerima histori transaksi jika pelanggan teridentifikasi.
+- Loyalty menghitung poin jika transaksi memenuhi ketentuan.
+- BI menerima data penjualan.
+- Dashboard outlet dan owner diperbarui.
+- Profitability module menghitung kontribusi margin produk.
+
+Semua dampak harus dapat ditelusuri kembali ke transaksi sumber.
+
+---
+
+# BAGIAN 3 — POSISI TAHAP 3 DALAM ROADMAP 5 TAHAP
+
+Tahap 3 tidak boleh mengulang pembangunan Tahap 1 dan Tahap 2.
+
+Tahap sebelumnya menjadi fondasi sistem.
+
+## 3.1 Tahap 1 — MVP
+
+Fondasi aplikasi dan operasional:
+
+- User dan access management.
+- Outlet management.
+- Product dan menu.
+- POS.
+- Offline POS.
+- Sales reporting.
+- Basic inventory.
+- Waste.
+- Basic recipe costing.
+- Daily closing.
+- Basic finance.
+- Owner dashboard.
+
+## 3.2 Tahap 2 — Operational Control
+
+Penguatan kontrol operasional:
+
+- Procurement.
+- Warehouse management.
+- Inventory lengkap.
+- Batch dan FEFO.
+- Stock transfer.
+- Stock opname.
+- Recipe dan simple production.
+- Waste control.
+- Operational checklist.
+- Basic HRIS.
+- Shift management.
+- Workflow approval.
+
+## 3.3 Tahap 3 — Enterprise Management
+
+Tahap yang sedang dikerjakan.
+
+Fokus utama:
+
+- Full Accounting.
+- Payroll & Compensation.
+- CRM.
+- Loyalty & Membership.
+- Marketing & Campaign.
+- Business Intelligence.
+- Multi-outlet Management.
+- Production Management.
+- Roastery Management.
+
+## 3.4 Tahap 4 — Advanced Platform
+
+Belum dikerjakan pada tahap ini:
+
+- AI Forecasting.
+- Advanced Customer Analytics.
+- Franchise Management.
+- Full SaaS Multi-Tenant.
+- Predictive Maintenance.
+- Advanced Automation.
+
+## 3.5 Tahap 5 — Platform Optimization & Expansion
+
+Tahap ini merupakan pengembangan strategis lanjutan setelah platform advanced siap, mencakup optimalisasi performa, perluasan ekosistem, dan pengembangan kapabilitas sesuai hasil evaluasi bisnis.
+
+Catatan: Tahap 5 merupakan pembagian rencana pengerjaan proyek. Jangan menganggap seluruh detail fitur tahap ini sudah ditentukan dalam blueprint sumber.
+
+**ATURAN PENTING:**
+
+Pada Tahap 3, jangan mengimplementasikan fitur Tahap 4 dan Tahap 5 sebagai pekerjaan utama. Siapkan arsitektur yang memungkinkan pengembangan berikutnya tanpa melakukan overengineering.
+
+---
+
+# BAGIAN 4 — TUJUAN UTAMA TAHAP 3
+
+Membangun sistem yang membuat perusahaan mampu mengelola bisnis Coffee & FnB secara terintegrasi tanpa harus bergantung pada pencatatan manual dan pengawasan langsung pemilik.
+
+Target kemampuan setelah Tahap 3:
+
+1. Owner dapat melihat laporan keuangan setiap outlet.
+2. Finance dapat melakukan pencatatan akuntansi dan penutupan periode.
+3. Payroll dapat dihitung berdasarkan data kehadiran dan kompensasi.
+4. HR dapat mengendalikan biaya tenaga kerja.
+5. Marketing dapat mengelola pelanggan dan kampanye.
+6. Pelanggan dapat mengikuti program membership dan loyalty.
+7. Manajemen dapat membandingkan performa seluruh outlet.
+8. Production dapat dikontrol melalui sistem.
+9. Roastery dapat mencatat batch produksi dan hasil roasting.
+10. Seluruh departemen mempunyai dashboard berdasarkan tanggung jawabnya.
+11. Seluruh data dapat ditelusuri melalui audit trail.
+12. Laporan manajemen dapat dihasilkan secara konsisten.
+
+---
+
+# BAGIAN 5 — CAKUPAN MODUL YANG HARUS DIBANGUN
+
+Bangun modul-modul berikut secara terintegrasi.
+
+## MODUL 01 — FINANCE & ACCOUNTING (M22)
+
+### A. Tujuan
+
+Membangun sistem akuntansi dan keuangan perusahaan yang terhubung dengan seluruh transaksi operasional.
+
+### B. Fitur utama
+
+**1. Chart of Accounts**
+
+- Account code.
+- Account name.
+- Account category.
+- Account type.
+- Parent account.
+- Normal balance.
+- Active/inactive.
+- Account mapping.
+- Account hierarchy.
+
+Kategori akun minimal:
+
+- Assets.
+- Liabilities.
+- Equity.
+- Revenue.
+- Cost of Goods Sold.
+- Operating Expenses.
+- Other Income.
+- Other Expenses.
+
+**2. General Ledger**
+
+- General journal.
+- Journal entries.
+- Journal lines.
+- Automatic journal.
+- Manual journal.
+- Journal approval.
+- Journal reversal.
+- Journal posting.
+- General ledger report.
+
+**3. Accounts Payable**
+
+- Supplier invoice.
+- Purchase invoice.
+- Payment request.
+- Supplier payment.
+- Outstanding payable.
+- Payment history.
+- Due date monitoring.
+- Supplier statement.
+
+**4. Accounts Receivable**
+
+- Customer invoice.
+- Outstanding receivable.
+- Payment recording.
+- Receivable aging.
+- Collection tracking.
+
+**5. Cash & Bank Management**
+
+- Cash account.
+- Bank account.
+- Cash transaction.
+- Bank transaction.
+- Bank reconciliation.
+- Cash flow monitoring.
+- Petty cash.
+- Cash advance.
+- Cash transfer.
+
+**6. Expense Management**
+
+- Expense category.
+- Expense request.
+- Expense approval.
+- Expense recording.
+- Expense allocation.
+- Outlet expense.
+- Department expense.
+- Cost center.
+
+**7. Financial Closing**
+
+- Period opening.
+- Period transaction review.
+- Bank reconciliation.
+- Outstanding payable review.
+- Outstanding receivable review.
+- Accrual adjustment.
+- Depreciation adjustment jika dikonfigurasi.
+- Journal validation.
+- Period closing.
+- Period locking.
+- Closing history.
+
+**8. Financial Reports**
+
+- Profit & Loss.
+- Balance Sheet.
+- Cash Flow Statement.
+- Trial Balance.
+- General Ledger.
+- Journal Report.
+- Accounts Payable Report.
+- Accounts Receivable Report.
+- Budget vs Actual.
+- Financial Report per Outlet.
+- Consolidated Financial Report.
+
+### C. Integrasi
+
+Finance harus menerima data dari:
+
+- POS.
+- Procurement.
+- Inventory.
+- Payroll.
+- Production.
+- Loyalty.
+- Expense Management.
+
+### D. Business Rules
+
+1. Setiap jurnal harus memiliki debit dan kredit seimbang.
+2. Jurnal yang sudah diposting tidak boleh diedit langsung.
+3. Koreksi dilakukan melalui jurnal pembalik atau mekanisme penyesuaian.
+4. Setiap transaksi sumber harus dapat ditelusuri ke jurnal.
+5. Periode yang sudah ditutup tidak dapat menerima transaksi normal.
+6. Pembukaan kembali periode membutuhkan otorisasi.
+7. Setiap pembayaran harus mempunyai referensi transaksi.
+8. Transaksi multi-outlet harus memiliki identitas outlet dan cost center.
+9. Jurnal otomatis harus menggunakan mapping akun yang dapat dikonfigurasi.
+10. Laporan konsolidasi tidak boleh menggandakan transaksi outlet.
+
+### E. Database utama
+
+- accounts
+- account_categories
+- journal_entries
+- journal_lines
+- accounting_periods
+- cost_centers
+- profit_centers
+- bank_accounts
+- bank_transactions
+- bank_reconciliations
+- ap_invoices
+- ap_payments
+- ar_invoices
+- ar_receipts
+- petty_cash_transactions
+- expense_categories
+- expense_transactions
+- financial_settings
+
+---
+
+## MODUL 02 — PAYROLL & COMPENSATION (M16)
+
+### A. Tujuan
+
+Membangun sistem penggajian yang terintegrasi dengan HRIS, absensi, shift, dan keuangan.
+
+### B. Fitur utama
+
+**1. Employee Compensation**
+
+- Employee salary.
+- Basic salary.
+- Fixed allowance.
+- Variable allowance.
+- Incentive.
+- Commission.
+- Overtime.
+- Deduction.
+- Service charge allocation.
+
+**2. Payroll Component Configuration**
+
+Seluruh komponen gaji harus dapat dikonfigurasi, bukan ditulis secara permanen di dalam kode program.
+
+**3. Attendance Integration**
+
+- Attendance summary.
+- Late attendance.
+- Absence.
+- Overtime.
+- Leave.
+- Shift attendance.
+- Attendance correction.
+
+**4. Payroll Processing**
+
+- Payroll period.
+- Payroll calculation.
+- Payroll preview.
+- Payroll validation.
+- Payroll approval.
+- Payroll locking.
+- Payroll payment.
+
+**5. Payslip**
+
+- Digital payslip.
+- Employee salary detail.
+- Earnings.
+- Deductions.
+- Net salary.
+- Payslip history.
+
+**6. Payroll Reports**
+
+- Payroll per outlet.
+- Payroll per department.
+- Payroll per employee.
+- Overtime report.
+- Labor cost ratio.
+- Payroll variance.
+- Tax and insurance obligations.
+
+### C. Workflow Payroll
+
+1. HR memvalidasi data karyawan.
+2. Sistem mengambil data absensi.
+3. Sistem mengambil data shift dan lembur.
+4. Payroll Officer menjalankan perhitungan.
+5. HR Manager melakukan verifikasi.
+6. Finance Manager memberikan persetujuan.
+7. Direktur memberikan persetujuan akhir sesuai matriks wewenang.
+8. Payroll dikunci.
+9. Finance melakukan pembayaran.
+10. Sistem menghasilkan slip gaji dan jurnal akuntansi.
+
+### D. Business Rules
+
+- Payroll harus memiliki periode.
+- Periode payroll yang dikunci tidak dapat diubah langsung.
+- Koreksi dilakukan melalui mekanisme penyesuaian periode.
+- Perhitungan harus dapat ditelusuri per komponen.
+- Perubahan gaji harus mempunyai audit trail.
+- Payroll tidak boleh dihitung untuk karyawan nonaktif tanpa dasar yang sah.
+- Data payroll hanya dapat diakses oleh pengguna berwenang.
+
+**PENTING — VALIDASI REGULASI**
+
+Komponen upah minimum, BPJS, PPh 21, THR, lembur, dan service charge harus menjadi konfigurasi yang dapat divalidasi berdasarkan regulasi Indonesia yang berlaku.
+
+Jangan mengasumsikan tarif pajak atau ketentuan ketenagakerjaan sebagai angka permanen. Tandai seluruh ketentuan yang membutuhkan validasi profesional dengan `[VALIDASI]`.
+
+### E. Database utama
+
+- payroll_periods
+- payroll_runs
+- pay_components
+- employee_compensations
+- payroll_lines
+- payslips
+- insurance_contributions
+- employee_tax_data
+- service_charge_pools
+- payroll_approvals
+- payroll_adjustments
+
+---
+
+## MODUL 03 — CUSTOMER RELATIONSHIP MANAGEMENT (M18)
+
+### A. Tujuan
+
+Mengelola informasi pelanggan dan membangun hubungan pelanggan yang dapat diukur.
+
+### B. Fitur utama
+
+**1. Customer Master**
+
+- Customer ID.
+- Customer name.
+- Phone number.
+- Email.
+- Date of birth jika diberikan.
+- Customer segment.
+- Customer status.
+- Registration date.
+- Consent status.
+
+**2. Customer Profile**
+
+- Customer transaction history.
+- Favorite products.
+- Purchase frequency.
+- Average spending.
+- Total spending.
+- Last purchase.
+- Customer lifetime metrics.
+
+**3. Customer Segmentation**
+
+- New customer.
+- Active customer.
+- Frequent customer.
+- High-value customer.
+- Inactive customer.
+- At-risk customer.
+
+Segmen harus dapat dikonfigurasi berdasarkan aturan yang transparan.
+
+**4. Customer Feedback**
+
+- Customer feedback.
+- Complaint.
+- Complaint category.
+- Complaint priority.
+- Assigned staff.
+- Resolution status.
+- Resolution time.
+- Customer satisfaction.
+
+**5. Customer Communication**
+
+- Communication history.
+- Email campaign integration.
+- WhatsApp integration jika tersedia.
+- SMS integration jika tersedia.
+- Consent management.
+- Unsubscribe management.
+
+### C. Business Rules
+
+1. Satu pelanggan memiliki satu profil utama.
+2. Duplikasi pelanggan harus dapat dideteksi.
+3. Penggabungan profil mempunyai audit trail.
+4. Pengumpulan data harus memiliki tujuan yang dinyatakan.
+5. Persetujuan komunikasi pemasaran harus tercatat.
+6. Pelanggan dapat berhenti menerima komunikasi pemasaran.
+7. Ekspor data pribadi membutuhkan otorisasi.
+8. Data yang melewati masa retensi harus mengikuti kebijakan penghapusan atau anonimisasi.
+
+### D. Database utama
+
+- customers
+- customer_profiles
+- customer_segments
+- customer_segment_rules
+- customer_consents
+- customer_transactions
+- customer_feedback
+- customer_complaints
+- customer_communications
+- customer_notes
+
+---
+
+## MODUL 04 — LOYALTY & MEMBERSHIP (M19)
+
+### A. Tujuan
+
+Membangun sistem membership yang meningkatkan repeat purchase dan retensi pelanggan tanpa mengorbankan profitabilitas.
+
+### B. Fitur utama
+
+**1. Membership**
+
+- Member registration.
+- Member ID.
+- Membership status.
+- Membership tier.
+- Member profile.
+- Membership history.
+
+**2. Loyalty Points**
+
+- Earn points.
+- Redeem points.
+- Point balance.
+- Point expiration.
+- Point adjustment.
+- Point history.
+
+**3. Membership Tier**
+
+- Basic.
+- Silver.
+- Gold.
+- Platinum.
+
+Nama dan aturan tier dapat dikonfigurasi.
+
+**4. Rewards**
+
+- Free beverage.
+- Discount reward.
+- Product reward.
+- Birthday reward.
+- Special voucher.
+- Referral reward.
+
+**5. Voucher & Coupon**
+
+- Unique voucher code.
+- Voucher expiration.
+- Usage limit.
+- Minimum transaction.
+- Eligible product.
+- Eligible outlet.
+- Redemption history.
+
+**6. Loyalty Reporting**
+
+- Active members.
+- New members.
+- Points issued.
+- Points redeemed.
+- Outstanding points.
+- Redemption rate.
+- Loyalty liability.
+- Margin after rewards.
+
+### C. Business Rules
+
+1. Setiap transaksi yang memenuhi ketentuan dapat menghasilkan poin.
+2. Poin tidak boleh diberikan dua kali untuk transaksi yang sama.
+3. Poin yang salah harus dikoreksi melalui entri pembalik.
+4. Voucher sekali pakai tidak boleh digunakan kembali.
+5. Penukaran harus memvalidasi saldo dan syarat.
+6. Poin kedaluwarsa mengikuti konfigurasi program.
+7. Liabilitas loyalty harus dapat dilaporkan.
+8. Penggunaan reward tidak boleh menghasilkan margin negatif tanpa persetujuan kebijakan yang sesuai.
+
+### D. Database utama
+
+- members
+- membership_tiers
+- loyalty_programs
+- loyalty_ledger
+- loyalty_rewards
+- vouchers
+- voucher_redemptions
+- loyalty_redemptions
+- referrals
+- loyalty_settings
+
+---
+
+## MODUL 05 — MARKETING & CAMPAIGN MANAGEMENT (M20)
+
+### A. Tujuan
+
+Mengelola kampanye pemasaran dan mengukur dampaknya terhadap penjualan serta profitabilitas.
+
+### B. Fitur utama
+
+**1. Campaign Management**
+
+- Campaign name.
+- Campaign code.
+- Campaign objective.
+- Campaign period.
+- Campaign budget.
+- Target audience.
+- Campaign channel.
+- Campaign status.
+
+**2. Promotion Management**
+
+- Discount promotion.
+- Bundle promotion.
+- Buy One Get One.
+- Happy Hour.
+- Member promotion.
+- Voucher promotion.
+- Product promotion.
+
+**3. Campaign Targeting**
+
+- Customer segment.
+- Member tier.
+- Outlet.
+- Product category.
+- Purchase history.
+- Campaign eligibility.
+
+**4. Campaign Execution**
+
+- Campaign scheduling.
+- Campaign approval.
+- Campaign activation.
+- Campaign monitoring.
+- Campaign termination.
+
+**5. Campaign Analytics**
+
+- Campaign reach.
+- Customer participation.
+- Redemption.
+- Attributed sales.
+- Campaign cost.
+- Incremental sales jika metode pengukurannya tersedia.
+- Campaign profitability.
+- ROI dengan metode perhitungan yang transparan.
+
+### C. Business Rules
+
+- Kampanye harus memiliki periode aktif.
+- Diskon harus mempunyai batas kewenangan.
+- Promo tidak boleh bertabrakan dengan promo lain tanpa aturan kombinasi.
+- Setiap penggunaan promo harus tercatat.
+- Kampanye harus mempunyai anggaran.
+- Kampanye harus mempunyai evaluasi hasil.
+- Perubahan konfigurasi promo harus tercatat.
+
+### D. Database utama
+
+- marketing_campaigns
+- campaign_channels
+- campaign_audiences
+- campaign_outlets
+- promotion_rules
+- promotion_redemptions
+- campaign_budgets
+- campaign_performance
+
+---
+
+## MODUL 06 — BUSINESS INTELLIGENCE & ANALYTICS (M24)
+
+### A. Tujuan
+
+Menyediakan data terpercaya untuk pengambilan keputusan di seluruh tingkat manajemen.
+
+### B. BI Architecture
+
+Bangun arsitektur BI yang memiliki:
+
+1. Data source.
+2. Data extraction.
+3. Data transformation.
+4. Data loading.
+5. Reporting database atau data warehouse.
+6. KPI calculation engine.
+7. Semantic layer.
+8. Dashboard.
+9. Reporting engine.
+10. Alert system.
+
+Jangan membebani database transaksi utama dengan query analitik yang berat.
+
+Gunakan reporting schema, read replica, atau data warehouse sesuai kebutuhan arsitektur.
+
+### C. Dashboard Owner
+
+Tampilkan:
+
+- Net Sales.
+- Gross Profit.
+- Net Profit.
+- Prime Cost.
+- Labor Cost.
+- Food Cost.
+- Beverage Cost.
+- Cash Balance.
+- Outlet Performance.
+- Sales Trend.
+- Expense Trend.
+- Inventory Variance.
+- Payroll Cost.
+- Customer Retention.
+- Loyalty Performance.
+- Pending Approval.
+- Critical Alerts.
+
+### D. Dashboard Finance
+
+- Revenue.
+- COGS.
+- Gross Profit.
+- Operating Expenses.
+- Net Profit.
+- Cash Flow.
+- Accounts Payable.
+- Accounts Receivable.
+- Budget vs Actual.
+- Financial Closing Status.
+
+### E. Dashboard Operations
+
+- Sales per outlet.
+- Sales per shift.
+- Average Order Value.
+- Transaction Count.
+- Waste.
+- Stock Variance.
+- Inventory Turnover.
+- Product Performance.
+- Production Performance.
+
+### F. Dashboard HR
+
+- Headcount.
+- Attendance.
+- Absence.
+- Overtime.
+- Payroll.
+- Labor Cost Ratio.
+- Employee Performance.
+
+### G. Dashboard Marketing
+
+- New Customers.
+- Repeat Purchase.
+- Customer Retention.
+- Campaign Performance.
+- Voucher Redemption.
+- Loyalty Participation.
+- Customer Segment.
+
+### H. Dashboard Production
+
+- Production Volume.
+- Production Plan.
+- Actual Production.
+- Yield.
+- Waste.
+- Batch Performance.
+- Production Cost.
+
+### I. BI Functionalities
+
+- Date filter.
+- Outlet filter.
+- Department filter.
+- Product filter.
+- Customer segment filter.
+- Period comparison.
+- Drill-down.
+- Export Excel.
+- Export PDF.
+- Scheduled reporting.
+- KPI alert.
+- Dashboard annotation.
+- Last updated timestamp.
+
+### J. Business Rules
+
+1. Semua KPI harus memiliki definisi resmi.
+2. Setiap KPI memiliki formula.
+3. Setiap KPI memiliki sumber data.
+4. KPI memiliki frekuensi pembaruan.
+5. Setiap dashboard mengikuti hak akses pengguna.
+6. Data terlambat harus ditandai.
+7. Angka yang sama harus konsisten di seluruh dashboard.
+8. KPI harus dapat ditelusuri ke data sumber.
+9. Forecasting lanjutan berbasis AI bukan prioritas Tahap 3.
+
+### K. Database utama
+
+- kpi_definitions
+- kpi_values
+- dashboard_configs
+- dashboard_widgets
+- data_quality_rules
+- data_refresh_logs
+- report_schedules
+- analytics_dimensions
+- analytics_facts
+- alert_rules
+- alert_events
+
+---
+
+## MODUL 07 — MULTI-OUTLET MANAGEMENT
+
+### A. Tujuan
+
+Memungkinkan manajemen mengendalikan beberapa outlet dalam satu sistem terpusat.
+
+### B. Fitur utama
+
+- Outlet hierarchy.
+- Outlet grouping.
+- Regional management.
+- Area management.
+- Outlet comparison.
+- Consolidated sales.
+- Consolidated finance.
+- Outlet profitability.
+- Outlet expense.
+- Outlet payroll.
+- Outlet inventory visibility.
+- Outlet performance ranking.
+- Outlet target.
+- Outlet budget.
+- Outlet dashboard.
+
+### C. Struktur organisasi multi-outlet
+
+Contoh:
+
+Company
+- Head Office
+  - Finance
+  - HR
+  - Marketing
+  - Operations
+  - Procurement
+- Region
+  - Area Manager
+    - Outlet A
+    - Outlet B
+    - Outlet C
+
+Struktur harus dapat dikonfigurasi dan tidak boleh bergantung pada jumlah outlet yang tetap.
+
+### D. Business Rules
+
+1. Setiap transaksi memiliki company dan outlet reference.
+2. User hanya dapat mengakses outlet sesuai kewenangannya.
+3. Owner dapat melihat konsolidasi seluruh outlet sesuai akses.
+4. Perbandingan outlet harus memakai definisi KPI yang konsisten.
+5. Data outlet tidak boleh tercampur.
+6. Transfer antar outlet harus memiliki referensi transaksi.
+7. Konsolidasi tidak boleh menghitung transaksi dua kali.
+
+---
+
+## MODUL 08 — PRODUCTION & ROASTERY MANAGEMENT
+
+### A. Tujuan
+
+Membangun kontrol produksi yang terintegrasi dengan inventory, recipe, costing, dan finance.
+
+### B. Production Management
+
+**1. Production Planning**
+
+- Production request.
+- Production plan.
+- Production schedule.
+- Production target.
+- Production priority.
+
+**2. Production Order**
+
+- Production order number.
+- Product.
+- Recipe version.
+- Planned quantity.
+- Actual quantity.
+- Raw material requirement.
+- Production status.
+
+**3. Material Consumption**
+
+- Raw material.
+- Planned usage.
+- Actual usage.
+- Material variance.
+- Waste.
+- Yield.
+
+**4. Production Execution**
+
+- Start production.
+- Material issue.
+- Production progress.
+- Quality check.
+- Production completion.
+- Finished goods receipt.
+
+**5. Production Costing**
+
+- Material cost.
+- Labor cost jika dikonfigurasi.
+- Overhead jika dikonfigurasi.
+- Actual production cost.
+- Cost per unit.
+- Yield adjustment.
+
+### C. Roastery Management
+
+Bangun dukungan proses roasting kopi:
+
+- Green bean inventory reference.
+- Green bean lot.
+- Roast batch.
+- Roast profile reference.
+- Roasting date.
+- Green bean weight.
+- Roasted coffee weight.
+- Roast yield.
+- Weight loss.
+- Batch quality record.
+- Roast batch costing.
+- Packaging.
+- Finished goods inventory.
+- Traceability.
+
+### D. Business Rules
+
+1. Setiap production order harus memiliki referensi resep atau spesifikasi produksi.
+2. Pemakaian bahan harus masuk ke stock ledger.
+3. Hasil produksi harus menambah stok barang jadi.
+4. Waste produksi harus dicatat.
+5. Yield dihitung berdasarkan input dan output aktual.
+6. Setiap batch memiliki nomor unik.
+7. Batch dapat ditelusuri ke bahan baku.
+8. Perubahan resep harus memiliki versi.
+9. Produksi tidak boleh menutup order tanpa validasi hasil.
+10. Produksi dan roasting harus dapat direkonsiliasi dengan inventori.
+
+### E. Database utama
+
+- production_plans
+- production_orders
+- production_order_lines
+- production_materials
+- production_consumptions
+- production_outputs
+- production_waste
+- production_batches
+- roast_batches
+- roast_profiles
+- green_bean_lots
+- production_quality_checks
+- production_costs
+
+---
+
+# BAGIAN 6 — INTEGRASI ANTARMODUL
+
+Ini merupakan bagian paling penting dalam Tahap 3.
+
+Jangan membangun modul sebagai aplikasi yang berdiri sendiri.
+
+Buat integrasi end-to-end.
+
+## 6.1 POS → Finance
+
+Transaksi penjualan menghasilkan jurnal sesuai konfigurasi akun dan kebijakan pengakuan pendapatan.
+
+## 6.2 Procurement → Finance
+
+Invoice supplier menghasilkan hutang dan biaya atau nilai persediaan sesuai kebijakan akuntansi.
+
+## 6.3 Inventory → Finance
+
+Pergerakan stok dan pemakaian bahan mendukung pencatatan nilai persediaan serta COGS sesuai metode akuntansi yang dikonfigurasi.
+
+## 6.4 HRIS → Payroll
+
+Data karyawan, absensi, shift, lembur, dan kompensasi menjadi input payroll.
+
+## 6.5 Payroll → Finance
+
+Payroll yang disetujui menghasilkan jurnal biaya tenaga kerja dan kewajiban terkait.
+
+## 6.6 POS → CRM
+
+Transaksi yang teridentifikasi pelanggan masuk ke customer transaction history.
+
+## 6.7 POS → Loyalty
+
+Transaksi memenuhi aturan loyalty akan menghasilkan poin.
+
+## 6.8 Loyalty → Finance
+
+Data poin beredar dan penukaran disediakan untuk pencatatan liabilitas sesuai kebijakan akuntansi yang divalidasi.
+
+## 6.9 Marketing → POS
+
+Promo yang telah disetujui dapat digunakan di POS berdasarkan eligibility dan periode.
+
+## 6.10 Production → Inventory
+
+Pemakaian bahan dan hasil produksi harus tercatat dalam stock ledger.
+
+## 6.11 Production → Finance
+
+Biaya produksi dan nilai barang jadi dapat diteruskan sesuai konfigurasi akuntansi.
+
+## 6.12 Semua Modul → BI
+
+Semua data yang relevan menjadi sumber dashboard dan analitik.
+
+**Prinsip integrasi:**
+
+- Gunakan satu sumber data master.
+- Hindari duplikasi pencatatan.
+- Gunakan transaction reference.
+- Gunakan event atau mekanisme integrasi yang dapat diandalkan.
+- Implementasikan idempotency.
+- Gunakan audit trail.
+- Sediakan mekanisme retry dan reconciliation.
+- Jangan menghapus histori transaksi yang sudah diposting.
+
+---
+
+# BAGIAN 7 — DATABASE & DATA ARCHITECTURE
+
+Lakukan audit database Tahap 1 dan Tahap 2 sebelum membuat tabel baru.
+
+Jangan membuat tabel duplikat untuk data yang sudah tersedia.
+
+## 7.1 Prinsip Database
+
+1. Relational database.
+2. Normalized master data.
+3. Referential integrity.
+4. Foreign key.
+5. Transactional consistency.
+6. Audit columns.
+7. Versioning.
+8. Data ownership.
+9. Data validation.
+10. Soft delete hanya untuk entitas yang sesuai.
+
+## 7.2 Master Data
+
+Gunakan satu sumber kebenaran untuk:
+
+- Company.
+- Outlet.
+- Employee.
+- Customer.
+- Product.
+- Recipe.
+- Supplier.
+- Account.
+- Warehouse.
+- Unit of Measurement.
+
+## 7.3 Audit Fields
+
+Setiap tabel transaksi penting harus memiliki:
+
+- id.
+- created_at.
+- created_by.
+- updated_at.
+- updated_by.
+- approved_at jika diperlukan.
+- approved_by jika diperlukan.
+- status.
+- reference_number jika diperlukan.
+
+## 7.4 Financial Data Integrity
+
+Jangan menggunakan floating point untuk perhitungan uang.
+
+Gunakan tipe decimal dengan presisi yang sesuai.
+
+Semua nominal menggunakan IDR, dengan dukungan konfigurasi pembulatan.
+
+## 7.5 Ledger Architecture
+
+Gunakan ledger yang dapat ditelusuri untuk:
+
+- General Ledger.
+- Stock Ledger.
+- Loyalty Ledger.
+- Payroll Transactions.
+- Cash Transactions.
+
+Transaksi yang telah diposting tidak boleh dihapus atau dimodifikasi tanpa mekanisme koreksi yang sah.
+
+## 7.6 Multi-Outlet Data
+
+Gunakan company_id, outlet_id, dan identitas organisasi lain yang diperlukan untuk membatasi dan mengelompokkan data.
+
+Terapkan isolasi data di backend, bukan hanya menyembunyikan data di frontend.
+
+---
+
+# BAGIAN 8 — USER ROLE & PERMISSION
+
+Implementasikan RBAC yang terintegrasi dengan sistem akses sebelumnya.
+
+Role minimum:
+
+| Role | Tanggung Jawab |
+|---|---|
+| Owner | Melihat seluruh performa bisnis |
+| Director | Pengawasan dan persetujuan strategis |
+| General Manager | Mengelola perusahaan |
+| Finance Manager | Mengelola keuangan |
+| Accounting Staff | Jurnal dan pembukuan |
+| Treasury Staff | Kas dan bank |
+| HR Manager | Manajemen SDM |
+| Payroll Officer | Perhitungan payroll |
+| Marketing Manager | Kampanye dan loyalty |
+| CRM Staff | Data pelanggan dan layanan |
+| Operations Manager | Operasional outlet |
+| Area Manager | Beberapa outlet |
+| Outlet Manager | Satu outlet |
+| Production Manager | Produksi |
+| Roastery Manager | Roastery |
+| Production Staff | Aktivitas produksi |
+| BI Analyst | Analisis data |
+| Auditor | Akses audit sesuai kewenangan |
+
+Permission harus mendukung:
+
+- View.
+- Create.
+- Update.
+- Delete jika diperbolehkan.
+- Approve.
+- Reject.
+- Post.
+- Reverse.
+- Export.
+- Close period.
+- Reopen period.
+
+Setiap permission harus dapat dibatasi berdasarkan company, outlet, department, dan data ownership.
+
+Pemisahan tugas harus diterapkan pada proses berisiko tinggi, terutama pembayaran, payroll, jurnal, dan persetujuan transaksi.
+
+---
+
+# BAGIAN 9 — APPROVAL & WORKFLOW ENGINE
+
+Gunakan workflow engine yang telah dibangun pada Tahap 2.
+
+Jangan membuat mesin approval baru yang terpisah.
+
+Workflow yang diperlukan:
+
+1. Journal approval.
+2. Payment approval.
+3. Expense approval.
+4. Payroll approval.
+5. Campaign approval.
+6. Loyalty adjustment approval.
+7. Customer data export approval.
+8. Production order approval jika dibutuhkan.
+9. Period reopening approval.
+
+Setiap workflow memiliki:
+
+- Requester.
+- Approver.
+- Approval level.
+- Approval limit.
+- Status.
+- Reason.
+- Timestamp.
+- Audit trail.
+
+Approval limit harus dapat dikonfigurasi berdasarkan matriks kewenangan perusahaan.
+
+---
+
+# BAGIAN 10 — WEB APPLICATION & UI/UX
+
+Bangun aplikasi sebagai web-based enterprise management system yang konsisten dengan aplikasi sebelumnya.
+
+## 10.1 Design Direction
+
+Karakter desain:
+
+- Professional.
+- Modern.
+- Clean.
+- Enterprise.
+- Minimalist.
+- Data-driven.
+- Responsive.
+- Easy to operate.
+
+Gunakan satu design system untuk seluruh modul.
+
+## 10.2 Global Navigation
+
+Sidebar utama:
+
+1. Executive Dashboard.
+2. Finance & Accounting.
+3. Payroll & HR.
+4. Customer Management.
+5. Loyalty & Membership.
+6. Marketing & Campaign.
+7. Production.
+8. Roastery.
+9. Multi-Outlet.
+10. Business Intelligence.
+11. Reports.
+12. Approvals.
+13. Notifications.
+14. Settings.
+
+Menu harus mengikuti permission pengguna.
+
+## 10.3 Setiap Modul Harus Memiliki
+
+- Dashboard.
+- List page.
+- Detail page.
+- Create form.
+- Edit form.
+- Filter.
+- Search.
+- Pagination.
+- Sorting.
+- Export.
+- Detail history.
+- Approval status jika diperlukan.
+
+## 10.4 UI Standards
+
+- Gunakan konsistensi warna.
+- Gunakan format Rupiah.
+- Gunakan format tanggal Indonesia.
+- Gunakan tabel yang mudah dibaca.
+- Gunakan badge status secara konsisten.
+- Sediakan loading state.
+- Sediakan empty state.
+- Sediakan error state.
+- Sediakan confirmation dialog untuk transaksi penting.
+- Sediakan responsive layout.
+- Hindari dashboard yang terlalu padat.
+
+## 10.5 Role-Based Dashboard
+
+Setiap role harus melihat dashboard yang relevan.
+
+Jangan menampilkan seluruh informasi perusahaan kepada semua pengguna.
+
+---
+
+# BAGIAN 11 — SECURITY & DATA PROTECTION
+
+Implementasikan:
+
+1. Authentication.
+2. Authorization.
+3. Role-based access control.
+4. Outlet-based access.
+5. Server-side validation.
+6. Input sanitization.
+7. Secure session management.
+8. Password hashing.
+9. Encryption untuk data sensitif.
+10. Audit logging.
+11. Rate limiting.
+12. API security.
+13. Backup.
+14. Recovery.
+15. Error monitoring.
+
+Data payroll, rekening bank, dan informasi pribadi pelanggan harus mendapat perlindungan akses khusus.
+
+Implementasikan prinsip least privilege.
+
+Data pelanggan harus memiliki pengelolaan consent, pembatasan penggunaan, dan prosedur penghapusan atau anonimisasi sesuai kebijakan privasi yang berlaku.
+
+---
+
+# BAGIAN 12 — API & INTEGRATION
+
+Bangun API yang konsisten dan terdokumentasi.
+
+Kelompok API:
+
+- `/api/finance`
+- `/api/accounting`
+- `/api/payroll`
+- `/api/customers`
+- `/api/membership`
+- `/api/loyalty`
+- `/api/marketing`
+- `/api/campaigns`
+- `/api/production`
+- `/api/roastery`
+- `/api/outlets`
+- `/api/bi`
+- `/api/reports`
+
+Nama endpoint di atas merupakan usulan pengelompokan, bukan kewajiban mengubah konvensi API yang sudah berjalan.
+
+Sediakan:
+
+- API validation.
+- Authentication.
+- Authorization.
+- Error response standard.
+- Pagination.
+- Filtering.
+- Sorting.
+- API versioning.
+- Idempotency untuk operasi kritis.
+- Integration logging.
+
+Integrasi eksternal yang dapat disiapkan:
+
+- Bank payment export.
+- Tax reporting export.
+- BPJS data export.
+- WhatsApp.
+- Email.
+- SMS.
+- External BI tools.
+
+Jangan menganggap integrasi eksternal telah tersedia sebelum credential, API, dan persetujuan penyedia layanan tersedia.
+
+---
+
+# BAGIAN 13 — REPORTING & FINANCIAL CONTROL
+
+Bangun sistem laporan yang saling terhubung.
+
+## 13.1 Financial Reports
+
+- Profit & Loss per outlet.
+- Consolidated Profit & Loss.
+- Balance Sheet.
+- Cash Flow.
+- Trial Balance.
+- General Ledger.
+- Accounts Payable.
+- Accounts Receivable.
+- Expense Report.
+- Payroll Expense.
+
+## 13.2 Operational Reports
+
+- Sales per outlet.
+- Product profitability.
+- Inventory variance.
+- Waste report.
+- Production report.
+- Roastery report.
+- Labor cost report.
+
+## 13.3 Customer Reports
+
+- Customer acquisition.
+- Repeat purchase.
+- Retention.
+- Customer segmentation.
+- Loyalty points.
+- Voucher utilization.
+- Campaign effectiveness.
+
+## 13.4 Management Reports
+
+- Company performance.
+- Outlet comparison.
+- Department performance.
+- Budget vs Actual.
+- Monthly performance.
+- KPI achievement.
+
+Setiap laporan harus memiliki periode, filter, sumber data, dan definisi perhitungan yang jelas.
+
+---
+
+# BAGIAN 14 — BUSINESS OPERATING SYSTEM
+
+Tahap 3 tidak hanya membangun perangkat lunak, tetapi juga mendukung sistem kerja manajemen.
+
+Implementasikan dukungan digital untuk:
+
+## Daily
+
+- Daily sales monitoring.
+- Cash monitoring.
+- Production monitoring.
+- Attendance monitoring.
+- Critical alert.
+- Pending approval.
+
+## Weekly
+
+- Sales performance review.
+- Outlet performance review.
+- Inventory variance review.
+- Marketing review.
+- Payroll exception review.
+- Production review.
+
+## Monthly
+
+- Financial closing.
+- Profitability review.
+- Budget vs Actual.
+- Payroll review.
+- Customer retention review.
+- Campaign evaluation.
+- Production cost review.
+- Management reporting.
+
+Sistem harus menyediakan laporan yang membantu proses evaluasi tersebut, tanpa mengasumsikan seluruh rapat atau keputusan manajemen dapat diotomatisasi.
+
+---
+
+# BAGIAN 15 — DEVELOPMENT STRATEGY
+
+Jangan membangun seluruh modul sekaligus tanpa urutan.
+
+Gunakan pendekatan incremental development.
+
+## Sprint 1 — System Audit & Architecture
+
+- Audit kode Tahap 1 dan 2.
+- Audit database.
+- Audit API.
+- Audit authentication.
+- Audit permission.
+- Audit workflow.
+- Identifikasi dependency.
+- Susun technical architecture.
+- Susun migration plan.
+
+Output:
+
+- Architecture assessment.
+- Database mapping.
+- API mapping.
+- Technical backlog.
+- Development plan.
+
+## Sprint 2 — Finance & Accounting Foundation
+
+- Chart of Accounts.
+- General Ledger.
+- Journal Entry.
+- Journal Posting.
+- Account Mapping.
+- Financial Period.
+- Basic Financial Reports.
+
+Output:
+
+- Accounting engine berfungsi.
+- Jurnal otomatis dapat diproses.
+- Laporan dasar dapat dihasilkan.
+
+## Sprint 3 — Accounts Payable, Receivable & Closing
+
+- AP.
+- AR.
+- Cash & Bank.
+- Bank Reconciliation.
+- Expense.
+- Financial Closing.
+- Period Locking.
+
+Output:
+
+- Siklus transaksi keuangan dapat dikendalikan.
+- Rekonsiliasi tersedia.
+- Penutupan periode dapat dijalankan.
+
+## Sprint 4 — Payroll
+
+- Compensation.
+- Payroll Component.
+- Attendance Integration.
+- Payroll Calculation.
+- Payroll Approval.
+- Payslip.
+- Payroll Reports.
+- Finance Integration.
+
+Output:
+
+- Payroll end-to-end berfungsi.
+- Jurnal payroll terintegrasi.
+
+## Sprint 5 — CRM & Loyalty
+
+- Customer Master.
+- Customer Profile.
+- Customer Segmentation.
+- Membership.
+- Loyalty Point.
+- Voucher.
+- Redemption.
+- Customer History.
+
+Output:
+
+- Customer dan loyalty system terintegrasi dengan POS.
+
+## Sprint 6 — Marketing & Campaign
+
+- Campaign Management.
+- Promotion Rules.
+- Campaign Approval.
+- Campaign Execution.
+- Campaign Analytics.
+
+Output:
+
+- Kampanye dapat dibuat, disetujui, digunakan, dan dievaluasi.
+
+## Sprint 7 — Multi-Outlet & Production
+
+- Outlet Hierarchy.
+- Outlet Consolidation.
+- Production Planning.
+- Production Order.
+- Material Consumption.
+- Production Output.
+- Roastery Batch.
+- Production Costing.
+
+Output:
+
+- Operasi multi-outlet dan produksi dapat dipantau secara terpusat.
+
+## Sprint 8 — Business Intelligence
+
+- Data Integration.
+- Reporting Schema.
+- KPI Catalog.
+- Semantic Layer.
+- Executive Dashboard.
+- Department Dashboard.
+- Outlet Comparison.
+- Scheduled Reports.
+
+Output:
+
+- BI dan dashboard manajemen terintegrasi.
+
+## Sprint 9 — Integration, QA & Deployment
+
+- End-to-end testing.
+- Security testing.
+- Performance testing.
+- Data reconciliation.
+- UAT.
+- Bug fixing.
+- Training.
+- Deployment.
+- Documentation.
+
+Output:
+
+- Sistem siap digunakan secara bertahap.
+
+Catatan: Sprint di atas adalah pembagian kerja yang diusulkan untuk mengendalikan kompleksitas, bukan jadwal resmi yang ditetapkan blueprint.
+
+---
+
+# BAGIAN 16 — QUALITY ASSURANCE & TESTING
+
+Setiap modul wajib menjalani pengujian.
+
+## 16.1 Functional Testing
+
+Pastikan seluruh fitur berjalan sesuai requirement.
+
+## 16.2 Integration Testing
+
+Uji hubungan antar modul.
+
+Contoh:
+
+POS → Finance → General Ledger → Financial Report.
+
+HRIS → Attendance → Payroll → Finance.
+
+POS → CRM → Loyalty → BI.
+
+Production → Inventory → Finance → BI.
+
+## 16.3 Financial Testing
+
+Uji:
+
+- Debit = Credit.
+- Journal balance.
+- Account mapping.
+- Financial closing.
+- Bank reconciliation.
+- Payroll calculation.
+- Cost allocation.
+- Consolidation.
+
+## 16.4 Security Testing
+
+Uji:
+
+- Unauthorized access.
+- Role escalation.
+- Outlet data isolation.
+- Sensitive data exposure.
+- API permission.
+- Audit log integrity.
+
+## 16.5 Performance Testing
+
+Uji:
+
+- Large transaction volume.
+- Multi-outlet queries.
+- Dashboard loading.
+- Reporting performance.
+- Background processing.
+
+## 16.6 User Acceptance Testing
+
+Pengujian harus melibatkan pengguna sebenarnya:
+
+- Owner.
+- Finance.
+- Accounting.
+- HR.
+- Payroll.
+- Marketing.
+- Operations.
+- Production.
+- Outlet Manager.
+
+Tidak boleh menyatakan sistem siap produksi hanya karena halaman berhasil dibuka.
+
+---
+
+# BAGIAN 17 — DELIVERABLES TAHAP 3
+
+Selesaikan deliverables berikut:
+
+| No | Deliverable | Hasil |
+|---|---|---|
+| 1 | Accounting Engine | Jurnal dan buku besar |
+| 2 | Financial Reporting | Laporan keuangan |
+| 3 | AP & AR | Pengelolaan hutang piutang |
+| 4 | Cash & Bank | Pengelolaan kas dan rekonsiliasi |
+| 5 | Payroll Engine | Perhitungan penggajian |
+| 6 | Payslip System | Slip gaji digital |
+| 7 | CRM Module | Customer management |
+| 8 | Loyalty Program | Membership dan poin |
+| 9 | Marketing Module | Campaign dan promotion |
+| 10 | BI Engine | Analitik dan KPI |
+| 11 | Executive Dashboard | Dashboard manajemen |
+| 12 | Multi-Outlet Management | Konsolidasi outlet |
+| 13 | Production Module | Production management |
+| 14 | Roastery Module | Roast batch management |
+| 15 | Integration Layer | Integrasi antarmodul |
+| 16 | Security Enhancement | Perlindungan data |
+| 17 | Testing Documentation | Dokumen QA dan UAT |
+| 18 | User Documentation | Panduan pengguna |
+
+---
+
+# BAGIAN 18 — SUCCESS CRITERIA
+
+Tahap 3 dinyatakan berhasil apabila:
+
+1. Financial reporting per outlet dapat dihasilkan.
+2. Jurnal otomatis dapat ditelusuri ke transaksi sumber.
+3. General Ledger dapat direkonsiliasi.
+4. Proses penutupan periode dapat dilakukan.
+5. Payroll dapat dihitung dan diverifikasi.
+6. Payroll terintegrasi dengan accounting.
+7. Customer history terhubung dengan transaksi POS.
+8. Loyalty dapat menghasilkan dan menukarkan poin.
+9. Voucher dapat divalidasi secara otomatis.
+10. Campaign dapat diukur efektivitasnya.
+11. Dashboard BI dapat menampilkan KPI dari berbagai modul.
+12. Multi-outlet reporting dapat berjalan.
+13. Production order dapat ditelusuri sampai pemakaian bahan dan hasil produksi.
+14. Roastery batch dapat dilacak.
+15. Seluruh data sensitif terlindungi berdasarkan permission.
+16. UAT diterima oleh stakeholder.
+17. Tidak ada defect kritis yang belum diselesaikan.
+
+Target numerik untuk KPI dan SLA ditetapkan setelah baseline dan kebutuhan bisnis divalidasi.
+
+---
+
+# BAGIAN 19 — EXIT CRITERIA TAHAP 3
+
+Sebelum menyatakan Tahap 3 selesai, lakukan evaluasi berikut:
+
+- Financial closing dapat dilakukan dalam target waktu yang disepakati.
+- Payroll akurat berdasarkan data yang sudah diverifikasi.
+- Program loyalty berjalan dengan margin terkendali.
+- Laporan keuangan setiap outlet tersedia.
+- Konsolidasi data tidak menghasilkan duplikasi.
+- Data pelanggan dikelola sesuai consent.
+- Modul produksi dan roastery menghasilkan data yang dapat ditelusuri.
+- Dashboard manajemen menggunakan definisi KPI tunggal.
+- Audit internal atau eksternal atas laporan lulus sesuai ruang lingkup audit.
+- User satisfaction memadai.
+- Dokumentasi sistem lengkap.
+- Tim operasional telah mendapatkan pelatihan.
+
+Seluruh target harus memiliki bukti pengujian atau dokumen penerimaan.
+
+---
+
+# BAGIAN 20 — ATURAN KERJA AI CODING AGENT
+
+Ini adalah instruksi yang wajib dipatuhi selama pengerjaan.
+
+## 20.1 Jangan Menghancurkan Sistem Lama
+
+- Jangan membangun ulang aplikasi dari nol.
+- Jangan mengganti database tanpa alasan teknis yang kuat.
+- Jangan menghapus fitur Tahap 1 dan Tahap 2.
+- Jangan mengubah API lama secara breaking tanpa migration plan.
+- Jangan membuat modul duplikat.
+
+## 20.2 Audit Sebelum Coding
+
+Sebelum membuat perubahan:
+
+1. Periksa struktur repository.
+2. Periksa framework.
+3. Periksa database.
+4. Periksa schema.
+5. Periksa API.
+6. Periksa autentikasi.
+7. Periksa authorization.
+8. Periksa design system.
+9. Periksa modul lama.
+10. Identifikasi dependency.
+
+Gunakan teknologi yang sudah digunakan proyek jika masih layak.
+
+Jangan mengganti technology stack hanya karena preferensi pribadi.
+
+## 20.3 Development Standards
+
+- Clean architecture.
+- Modular architecture.
+- Reusable components.
+- Separation of concerns.
+- Type safety jika didukung stack.
+- Consistent naming.
+- Database migrations.
+- Error handling.
+- Logging.
+- Automated testing.
+- API documentation.
+
+## 20.4 Tidak Boleh Menggunakan Data Palsu Sebagai Fitur Produksi
+
+Dummy data boleh digunakan hanya untuk:
+
+- Development.
+- UI preview.
+- Testing.
+
+Data produksi harus berasal dari database dan transaksi nyata.
+
+Jangan menampilkan angka dashboard statis seolah-olah merupakan hasil transaksi perusahaan.
+
+## 20.5 Jangan Membuat Tombol Palsu
+
+Semua tombol harus mempunyai fungsi.
+
+Semua form harus dapat menyimpan data.
+
+Semua tabel harus mengambil data dari sumber yang benar.
+
+Semua laporan harus mempunyai perhitungan yang jelas.
+
+Semua approval harus mengubah status sesuai workflow.
+
+## 20.6 Jangan Mengarang Ketentuan Regulasi
+
+Semua hal yang terkait:
+
+- Pajak.
+- BPJS.
+- PPh 21.
+- Upah minimum.
+- THR.
+- Ketenagakerjaan.
+- Standar akuntansi.
+
+Harus dapat dikonfigurasi dan ditandai `[VALIDASI]` apabila memerlukan konfirmasi profesional.
+
+---
+
+# BAGIAN 21 — METODE EKSEKUSI
+
+Kerjakan pengembangan dengan tahapan berikut.
+
+### STEP 1 — AUDIT
+
+Lakukan audit menyeluruh terhadap aplikasi yang sudah dibangun pada Tahap 1 dan 2.
+
+Jangan langsung melakukan coding.
+
+### STEP 2 — ANALYSIS
+
+Identifikasi modul yang sudah tersedia, belum tersedia, dan memerlukan perubahan.
+
+### STEP 3 — ARCHITECTURE
+
+Susun arsitektur integrasi, database, workflow, dan API.
+
+### STEP 4 — DEVELOPMENT PLAN
+
+Buat backlog terurut berdasarkan dependency dan risiko.
+
+### STEP 5 — IMPLEMENTATION
+
+Bangun satu modul secara lengkap sebelum melanjutkan modul berikutnya.
+
+### STEP 6 — INTEGRATION
+
+Hubungkan seluruh modul yang sudah dibangun.
+
+### STEP 7 — TESTING
+
+Lakukan functional, integration, security, dan performance testing.
+
+### STEP 8 — DOCUMENTATION
+
+Dokumentasikan seluruh perubahan.
+
+### STEP 9 — DEPLOYMENT
+
+Lakukan deployment setelah pengujian dan persetujuan.
+
+### STEP 10 — ACCEPTANCE
+
+Berikan laporan hasil pengembangan dan status penerimaan Tahap 3.
+
+---
+
+# BAGIAN 22 — FORMAT LAPORAN PROGRES
+
+Setelah setiap pekerjaan atau sprint, berikan laporan:
+
+| Aspek | Keterangan |
+|---|---|
+| Sprint | Nomor sprint |
+| Modul | Modul yang dikerjakan |
+| Status | Not Started / In Progress / Completed |
+| Files Created | File baru |
+| Files Modified | File yang diubah |
+| Database Changes | Perubahan database |
+| API Changes | Perubahan API |
+| UI Changes | Perubahan UI |
+| Integration | Status integrasi |
+| Testing | Hasil testing |
+| Issues | Kendala |
+| Next Step | Pekerjaan berikutnya |
+
+Jangan mengklaim suatu fitur selesai apabila belum diuji.
+
+Bedakan status:
+
+- Planned.
+- Implemented.
+- Tested.
+- Accepted.
+- Deployed.
+
+---
+
+# BAGIAN 23 — INSTRUKSI FINAL UNTUK AI
+
+Anda sekarang bertanggung jawab melanjutkan pengembangan FnB Coffee BOS ke Tahap 3 — Enterprise Management System.
+
+Gunakan dokumen blueprint sebagai referensi utama.
+
+Prioritaskan kesinambungan sistem yang telah dibangun sebelumnya.
+
+Jangan hanya menghasilkan rencana atau dokumentasi. Setelah audit dan perencanaan disetujui, lanjutkan implementasi kode secara bertahap pada repository proyek.
+
+Namun, jangan mengubah file produksi atau melakukan migrasi destruktif sebelum rencana perubahan disusun dan diverifikasi.
+
+**Instruksi pertama yang harus dilakukan:**
+
+1. Audit seluruh repository aplikasi saat ini.
+2. Identifikasi fitur Tahap 1 dan Tahap 2 yang sudah berfungsi.
+3. Identifikasi database dan struktur API yang sudah tersedia.
+4. Identifikasi modul yang dapat digunakan kembali.
+5. Buat laporan GAP Analysis terhadap ruang lingkup Tahap 3.
+6. Buat arsitektur teknis Tahap 3.
+7. Buat dependency map.
+8. Buat development backlog.
+9. Tentukan urutan implementasi.
+10. Ajukan hasil audit dan rencana implementasi sebelum perubahan besar.
+
+Jangan langsung mengerjakan seluruh modul dalam satu kali perubahan.
+
+Kerjakan secara sistematis, modular, terukur, dan dapat diuji.
+
+**HASIL AKHIR YANG DIHARAPKAN:**
+
+FnB Coffee BOS berkembang dari sistem pengendalian operasional menjadi Enterprise Business Management System yang mampu mengintegrasikan keuangan, akuntansi, payroll, pelanggan, loyalty, marketing, multi-outlet, produksi, roastery, dan business intelligence dalam satu platform web yang terintegrasi.
+
+**PRINSIP AKHIR: BUILD A REAL BUSINESS OPERATING SYSTEM, NOT JUST A DASHBOARD.**
+
+---
+
+**END OF MASTER PROMPT — PHASE 3**

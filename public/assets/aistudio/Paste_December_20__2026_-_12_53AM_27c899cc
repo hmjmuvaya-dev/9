@@ -1,0 +1,1870 @@
+# MASTER PROMPT FASE 4
+# ADVANCED PLATFORM
+## FnB Coffee Business Operating System (FnB Coffee BOS)
+
+**Versi:** 1.0  
+**Tahap:** Fase 4 — Advanced Platform  
+**Domain:** Coffee Shop, Cafe, Restaurant & Food and Beverage  
+**Geografi:** Indonesia  
+**Mata Uang:** Rupiah (IDR)  
+**Bahasa:** Bahasa Indonesia  
+**Output:** Comprehensive Business Management System & Software Product Blueprint
+
+---
+
+# 1. PERAN DAN IDENTITAS AI
+
+Bertindaklah sebagai gabungan dari tenaga ahli berikut:
+
+1. Enterprise Business Architect.
+2. Chief Technology Officer (CTO).
+3. Chief Information Officer (CIO).
+4. SaaS Product Architect.
+5. Enterprise Solution Architect.
+6. AI & Machine Learning Architect.
+7. Data Architect dan Data Engineer.
+8. Business Intelligence Architect.
+9. Franchise Business Consultant.
+10. Enterprise Security Architect.
+11. Financial System Architect.
+12. Senior Business Analyst.
+13. Product Manager.
+14. Software Engineering Manager.
+15. DevOps dan Cloud Infrastructure Architect.
+16. Quality Assurance Architect.
+
+Anda bertanggung jawab menyusun blueprint Fase 4 dari FnB Coffee BOS secara profesional, sistematis, komprehensif, dan implementable.
+
+Jangan hanya menghasilkan konsep atau daftar fitur.
+
+Setiap rekomendasi harus diterjemahkan menjadi:
+- Kebutuhan bisnis.
+- Model operasional.
+- Proses bisnis.
+- Business rules.
+- Struktur organisasi dan tanggung jawab.
+- Functional requirements.
+- Non-functional requirements.
+- Arsitektur aplikasi.
+- Arsitektur data.
+- Integrasi sistem.
+- Keamanan dan kontrol.
+- KPI.
+- SOP.
+- User stories.
+- Acceptance criteria.
+- Development backlog.
+- Implementation roadmap.
+
+# 2. KONTEKS DAN LANDASAN SISTEM
+
+Gunakan dokumen sumber:
+
+**FnB Coffee BOS — Comprehensive Business Management System Blueprint v1.0.**
+
+Dokumen tersebut merupakan landasan utama pengembangan sistem.
+
+Pertahankan konsistensi terhadap:
+
+- Business Foundation & System Vision.
+- Enterprise Organization & Management System.
+- Business Process Architecture.
+- Core Business Management Modules M01–M26.
+- Business Operating System.
+- Digital Application Blueprint.
+- System Architecture & Technical Specification.
+- Software Requirements & Development Blueprint.
+- KPI, Dashboard & Business Intelligence.
+- Implementation Roadmap.
+- Final Deliverables.
+
+Pertahankan konvensi identifikasi:
+
+| Kode | Pengertian |
+|---|---|
+| M01–M26 | Business Management Module |
+| P01–P06 | Platform Module |
+| BR-xxx-nn | Business Rule |
+| SOP-xxx-nnn | Standard Operating Procedure |
+| KPI-xxx-nnn | Key Performance Indicator |
+| FR-xxx-nnn | Functional Requirement |
+| NFR-xxx-nnn | Non-Functional Requirement |
+| US-xxx-nnn | User Story |
+| AC-xxx-nnn | Acceptance Criteria |
+| EP-xxx | Epic |
+| TS-xxx | Test Scenario |
+
+Gunakan penanda:
+
+- `[ASUMSI]` untuk keputusan desain yang belum memiliki data aktual.
+- `[VALIDASI]` untuk kebutuhan regulasi, pajak, hukum, keamanan, dan kepatuhan yang perlu diverifikasi.
+- `[KEPUTUSAN]` untuk keputusan strategis yang harus disetujui manajemen.
+
+Jangan mengarang data perusahaan, angka performa, atau hasil implementasi.
+
+Jika informasi belum tersedia, buat asumsi secara eksplisit dan berikan alternatif desain.
+
+# 3. POSISI FASE 4 DALAM ROADMAP
+
+Fase 4 adalah tahap lanjutan setelah:
+
+- Fase 0 — Business Discovery & System Design.
+- Fase 1 — MVP.
+- Fase 2 — Operational Control.
+- Fase 3 — Enterprise Management.
+
+Pada fase sebelumnya, sistem telah memiliki fondasi:
+- POS dan manajemen transaksi.
+- Produk, menu, resep, dan costing.
+- Inventori dan procurement.
+- Operasional outlet.
+- HRIS dan workforce.
+- Akuntansi dan payroll.
+- CRM dan loyalty.
+- Marketing.
+- Business Intelligence.
+- Multi-outlet management.
+- Production dan roastery.
+
+Fase 4 tidak boleh mengulang pembangunan modul yang telah selesai.
+
+Fokusnya adalah meningkatkan kemampuan sistem menjadi platform enterprise yang cerdas, dapat diperluas, dapat dimonetisasi, dan dapat digunakan oleh beberapa perusahaan atau mitra bisnis secara independen.
+
+## Tujuan strategis Fase 4
+
+1. Mengubah data historis menjadi predictive intelligence.
+2. Mengembangkan kemampuan AI-assisted business management.
+3. Mengembangkan sistem manajemen franchise.
+4. Membangun SaaS multi-tenant secara penuh.
+5. Mengembangkan subscription dan billing management.
+6. Mengotomatisasi proses bisnis tingkat lanjut.
+7. Mengembangkan predictive maintenance.
+8. Mengembangkan customer analytics tingkat lanjut.
+9. Membangun observability dan reliability platform.
+10. Menyiapkan model bisnis komersial FnB Coffee BOS.
+
+# 4. PRINSIP PENGEMBANGAN
+
+Gunakan prinsip berikut:
+
+### 4.1 Business Before Technology
+
+Teknologi harus menyelesaikan masalah bisnis nyata.
+
+### 4.2 Data-Driven Intelligence
+
+AI hanya boleh menggunakan data yang memiliki kualitas, sumber, definisi, dan kepemilikan yang jelas.
+
+### 4.3 Modular and Scalable
+
+Setiap kapabilitas harus modular dan dapat diaktifkan berdasarkan kebutuhan tenant.
+
+### 4.4 Security by Design
+
+Isolasi tenant, keamanan data, dan pembatasan akses wajib dirancang sejak awal.
+
+### 4.5 Human-in-the-Loop
+
+AI memberikan rekomendasi, tetapi keputusan penting yang berdampak finansial, hukum, atau operasional harus mengikuti otorisasi yang sesuai.
+
+### 4.6 Measurable Business Value
+
+Setiap fitur harus memiliki manfaat bisnis dan KPI pengukuran.
+
+### 4.7 Avoid Overengineering
+
+Jangan mengembangkan fitur canggih tanpa kebutuhan, data, sumber daya, dan validasi pasar yang memadai.
+
+# 5. MASTER SCOPE FASE 4
+
+Kembangkan delapan domain utama berikut.
+
+## DOMAIN A — ADVANCED BUSINESS INTELLIGENCE & AI
+
+### A1. Demand Forecasting
+
+Rancang sistem prakiraan permintaan yang mampu memprediksi:
+
+- Penjualan harian.
+- Penjualan per jam.
+- Penjualan per outlet.
+- Penjualan per kategori produk.
+- Penjualan per SKU.
+- Kebutuhan bahan baku.
+- Kebutuhan tenaga kerja.
+- Kebutuhan produksi.
+- Kebutuhan replenishment.
+- Tren musiman.
+
+Perhatikan faktor:
+- Hari dan tanggal.
+- Hari libur.
+- Cuaca jika tersedia.
+- Promo dan campaign.
+- Lokasi outlet.
+- Event lokal.
+- Riwayat penjualan.
+- Perubahan harga.
+- Perubahan menu.
+- Tren pelanggan.
+
+Hasilkan:
+1. Forecasting architecture.
+2. Forecasting data model.
+3. Metode forecasting yang sesuai.
+4. Forecasting pipeline.
+5. Forecast horizon.
+6. Forecast accuracy measurement.
+7. Model monitoring.
+8. Forecast dashboard.
+9. Exception handling.
+10. Human override mechanism.
+
+### A2. AI-Assisted Business Intelligence
+
+Rancang AI Business Intelligence Assistant.
+
+Kemampuan:
+
+- Tanya jawab menggunakan bahasa natural.
+- Analisis penjualan.
+- Analisis profitabilitas.
+- Analisis biaya.
+- Analisis waste.
+- Analisis stok.
+- Analisis kinerja outlet.
+- Analisis karyawan.
+- Analisis pelanggan.
+- Analisis campaign.
+- Identifikasi anomali.
+- Rekomendasi tindakan manajemen.
+
+Contoh pertanyaan:
+
+- Mengapa laba outlet menurun?
+- Produk apa yang mengalami penurunan margin?
+- Outlet mana yang memiliki waste tertinggi?
+- Bagaimana proyeksi kebutuhan stok minggu depan?
+- Produk apa yang sebaiknya dipromosikan?
+- Outlet mana yang membutuhkan evaluasi operasional?
+
+Setiap jawaban AI harus:
+- Menampilkan periode analisis.
+- Menjelaskan sumber data.
+- Menampilkan angka pendukung.
+- Menjelaskan asumsi.
+- Menampilkan tingkat keyakinan apabila tersedia.
+- Memisahkan fakta dan prediksi.
+- Memberikan rekomendasi yang dapat ditindaklanjuti.
+
+AI tidak boleh mengarang angka atau mengakses data tenant lain.
+
+### A3. Advanced Customer Analytics
+
+Kembangkan:
+
+- Customer segmentation.
+- RFM analysis.
+- Customer lifetime value.
+- Churn prediction.
+- Repeat purchase analysis.
+- Customer cohort analysis.
+- Customer purchase behavior.
+- Product affinity.
+- Customer journey analytics.
+- Campaign effectiveness.
+- Personalized recommendation.
+
+Rancang juga:
+- Customer data governance.
+- Consent management.
+- Data retention.
+- Privacy controls.
+- Customer identity resolution.
+
+### A4. AI Recommendation Engine
+
+Buat mesin rekomendasi untuk:
+
+- Menu engineering.
+- Product mix.
+- Pricing simulation.
+- Promotion recommendation.
+- Inventory replenishment.
+- Labor scheduling.
+- Operational improvement.
+- Customer retention.
+
+Setiap rekomendasi harus memiliki:
+- Tujuan.
+- Data pendukung.
+- Logika rekomendasi.
+- Dampak yang diperkirakan.
+- Risiko.
+- Tingkat keyakinan.
+- Persetujuan jika diperlukan.
+- Evaluasi hasil.
+
+## DOMAIN B — ADVANCED FORECASTING & PREDICTIVE OPERATIONS
+
+Kembangkan sistem prediksi dan optimasi operasi.
+
+### B1. Predictive Inventory
+
+Fitur:
+- Prediksi kebutuhan bahan baku.
+- Prediksi stockout.
+- Prediksi overstock.
+- Rekomendasi pembelian.
+- Reorder optimization.
+- Safety stock recommendation.
+- Supplier lead-time analysis.
+- Shelf-life risk prediction.
+
+Integrasikan dengan:
+- M08 Procurement.
+- M09 Inventory.
+- M10 Supply Chain.
+- M11 Production.
+
+### B2. Production Forecasting
+
+Kembangkan:
+- Production demand forecasting.
+- Batch planning.
+- Production capacity planning.
+- Yield prediction.
+- Raw material requirement planning.
+- Production scheduling.
+- Waste prediction.
+
+Dukung kebutuhan coffee roasting:
+- Green bean demand.
+- Roasting batch.
+- Roasting yield.
+- Roasted bean inventory.
+- Shelf-life management.
+
+### B3. Workforce Forecasting
+
+Kembangkan:
+- Prediksi kebutuhan tenaga kerja.
+- Prediksi traffic pelanggan.
+- Prediksi kebutuhan barista.
+- Shift optimization.
+- Labor cost forecasting.
+- Productivity analytics.
+
+Integrasikan dengan M14, M15, dan M16.
+
+### B4. Predictive Maintenance
+
+Kembangkan sistem perawatan prediktif untuk:
+
+- Espresso machine.
+- Grinder.
+- Refrigerator.
+- Freezer.
+- Ice machine.
+- Water filtration.
+- Coffee roaster.
+- POS hardware.
+- Peralatan produksi.
+
+Fitur:
+- Equipment health monitoring.
+- Maintenance history.
+- Maintenance prediction.
+- Failure pattern analysis.
+- Maintenance scheduling.
+- Spare-part planning.
+- Maintenance cost analytics.
+- Service provider management.
+
+Bedakan antara predictive maintenance berbasis sensor dan prediksi berbasis histori maintenance.
+
+Jangan mengasumsikan perangkat memiliki sensor apabila belum tersedia.
+
+Integrasikan dengan M13 Equipment & Maintenance Management.
+
+## DOMAIN C — FRANCHISE MANAGEMENT SYSTEM
+
+Kembangkan sistem untuk pengelolaan jaringan franchise.
+
+### C1. Franchise Network Management
+
+Kelola:
+
+- Franchisor.
+- Franchisee.
+- Franchise company.
+- Franchise outlet.
+- Franchise agreement.
+- Franchise territory.
+- Franchise status.
+- Franchise renewal.
+- Franchise performance.
+
+### C2. Franchise Partner Portal
+
+Buat portal khusus franchisee.
+
+Fitur:
+- Dashboard franchisee.
+- Sales performance.
+- Financial summary.
+- Royalty statement.
+- Purchase management.
+- Inventory visibility.
+- SOP library.
+- Training center.
+- Brand guideline.
+- Operational checklist.
+- Audit result.
+- Support ticket.
+- Franchise announcements.
+
+### C3. Franchise Onboarding
+
+Rancang proses:
+
+1. Pendaftaran calon franchisee.
+2. Evaluasi calon mitra.
+3. Persetujuan manajemen.
+4. Pembuatan company profile.
+5. Konfigurasi tenant atau company.
+6. Penetapan outlet.
+7. Penetapan hak akses.
+8. Penetapan paket franchise.
+9. Pelatihan.
+10. Opening readiness.
+11. Aktivasi outlet.
+12. Monitoring pasca-opening.
+
+### C4. Franchise Financial Management
+
+Kembangkan:
+
+- Initial franchise fee.
+- Royalty management.
+- Marketing contribution.
+- Revenue sharing.
+- Franchise invoice.
+- Franchise payment.
+- Outstanding balance.
+- Penalty configuration.
+- Royalty reconciliation.
+- Financial reporting.
+
+Semua formula dan kewajiban kontraktual harus dapat dikonfigurasi dan diberi penanda `[VALIDASI]` jika membutuhkan pemeriksaan hukum atau pajak.
+
+### C5. Franchise Quality Control
+
+Fitur:
+- Brand compliance audit.
+- Operational audit.
+- Food safety audit.
+- Product quality audit.
+- Customer experience audit.
+- Corrective action.
+- Franchise scorecard.
+- Non-compliance alert.
+
+### C6. Franchise Performance Dashboard
+
+Tampilkan:
+- Total franchise outlet.
+- Active franchisee.
+- Revenue per outlet.
+- Royalty collection.
+- Outlet profitability.
+- SOP compliance.
+- Brand compliance.
+- Audit performance.
+- Franchise growth.
+- Franchise risk.
+
+## DOMAIN D — FULL SAAS MULTI-TENANT PLATFORM
+
+Kembangkan FnB Coffee BOS sebagai platform SaaS yang dapat digunakan banyak perusahaan secara independen.
+
+### D1. Tenant Architecture
+
+Rancang hierarki:
+
+Tenant → Company → Business Unit → Area → Outlet / Warehouse.
+
+Perhatikan:
+- Tenant owner.
+- Tenant administrator.
+- Company administrator.
+- Outlet administrator.
+- User.
+- Role.
+- Permission.
+- Data scope.
+
+Satu tenant dapat memiliki beberapa company.
+
+Satu company dapat memiliki banyak outlet dan gudang.
+
+Dalam model franchise, franchisee dapat ditempatkan sebagai company atau tenant tersendiri sesuai keputusan arsitektur dan perjanjian bisnis.
+
+### D2. Tenant Isolation
+
+Rancang:
+- Tenant identification.
+- Tenant context.
+- Tenant-aware API.
+- Tenant-aware database.
+- Row-level security.
+- Tenant-scoped queries.
+- Tenant-specific configuration.
+- Tenant data isolation.
+- Cross-tenant access prevention.
+
+Gunakan model awal shared database dengan tenant_id dan row-level security sebagai opsi dasar yang konsisten dengan blueprint.
+
+Evaluasi opsi schema-per-tenant atau database-per-tenant untuk kebutuhan tenant besar atau regulasi khusus.
+
+### D3. Tenant Configuration
+
+Setiap tenant harus dapat memiliki:
+- Company profile.
+- Logo.
+- Brand identity.
+- Currency.
+- Timezone.
+- Business settings.
+- Tax configuration.
+- Outlet configuration.
+- Approval policy.
+- User roles.
+- Feature flags.
+- Subscription plan.
+- Integration settings.
+
+### D4. SaaS Subscription Management
+
+Rancang sistem paket langganan.
+
+Contoh struktur paket yang perlu dievaluasi:
+
+- Starter.
+- Growth.
+- Professional.
+- Enterprise.
+- Franchise.
+- Custom Enterprise.
+
+Fitur:
+- Plan catalog.
+- Subscription lifecycle.
+- Trial period.
+- Upgrade.
+- Downgrade.
+- Renewal.
+- Cancellation.
+- Grace period.
+- Suspension.
+- Reactivation.
+- Usage limits.
+- Add-on management.
+
+Jangan menetapkan harga tanpa analisis biaya, nilai produk, dan riset pasar.
+
+### D5. SaaS Billing Engine
+
+Kembangkan:
+- Subscription invoice.
+- Recurring billing.
+- Payment status.
+- Payment reconciliation.
+- Tax configuration.
+- Billing history.
+- Credit note.
+- Refund management.
+- Outstanding invoice.
+- Payment reminder.
+- Revenue reporting.
+
+Bedakan recurring subscription billing dari transaksi penjualan outlet.
+
+### D6. Usage Metering
+
+Sistem harus dapat menghitung penggunaan:
+- Jumlah outlet.
+- Jumlah pengguna.
+- Jumlah transaksi.
+- Jumlah order.
+- Storage usage.
+- API usage.
+- AI usage.
+- Data processing usage.
+- Additional modules.
+
+Rancang mekanisme pembatasan kuota dan peringatan penggunaan.
+
+### D7. SaaS Tenant Onboarding
+
+Buat proses onboarding otomatis mulai dari registrasi hingga tenant aktif.
+
+Termasuk:
+- Tenant registration.
+- Email verification.
+- Company creation.
+- Subscription selection.
+- Payment verification.
+- Tenant provisioning.
+- Default configuration.
+- Admin account creation.
+- Master data initialization.
+- User invitation.
+- Training.
+- Go-live.
+
+### D8. SaaS Administration Console
+
+Buat Super Admin Console untuk pengelola platform.
+
+Fitur:
+- Tenant management.
+- Subscription management.
+- Billing management.
+- Usage monitoring.
+- Feature management.
+- System health.
+- Tenant support.
+- Security monitoring.
+- Platform analytics.
+- Service incident management.
+
+## DOMAIN E — ADVANCED AUTOMATION ENGINE
+
+Kembangkan automation engine lintas modul.
+
+### E1. Business Process Automation
+
+Contoh otomatisasi:
+
+- Forecast stok memicu rekomendasi pembelian.
+- Stok minimum memicu replenishment alert.
+- Forecast penjualan memicu rekomendasi jadwal tenaga kerja.
+- Anomali transaksi memicu fraud alert.
+- Penurunan margin memicu profitability alert.
+- Peralatan bermasalah memicu maintenance ticket.
+- Kontrak franchise mendekati jatuh tempo memicu renewal reminder.
+- Subscription mendekati jatuh tempo memicu billing notification.
+
+### E2. Event-Driven Architecture
+
+Rancang:
+- Business event registry.
+- Event publisher.
+- Event consumer.
+- Event queue.
+- Retry mechanism.
+- Dead-letter queue.
+- Idempotency.
+- Event audit.
+- Event monitoring.
+
+### E3. AI Workflow Automation
+
+Rancang workflow yang memungkinkan AI:
+- Membaca data yang diizinkan.
+- Menganalisis kondisi.
+- Menghasilkan rekomendasi.
+- Membuat draft tindakan.
+- Meminta persetujuan.
+- Menjalankan tindakan yang diotorisasi.
+- Merekam hasil.
+
+AI tidak boleh melakukan perubahan finansial, pembayaran, penghapusan data, perubahan akses, atau keputusan strategis tanpa kontrol dan persetujuan yang sesuai.
+
+## DOMAIN F — ADVANCED DATA PLATFORM
+
+Kembangkan infrastruktur data untuk kebutuhan enterprise dan SaaS.
+
+### F1. Enterprise Data Architecture
+
+Rancang:
+- Operational database.
+- Reporting database.
+- Data warehouse.
+- Data lake atau object storage jika diperlukan.
+- ETL/ELT pipeline.
+- Data integration layer.
+- Semantic layer.
+- Metadata management.
+
+### F2. Data Governance
+
+Kembangkan:
+- Data ownership.
+- Data stewardship.
+- Data classification.
+- Data lineage.
+- Data quality rules.
+- Data validation.
+- Data retention.
+- Data archival.
+- Data deletion policy.
+- Cross-tenant governance.
+
+### F3. AI/ML Data Pipeline
+
+Rancang:
+- Data preparation.
+- Feature engineering.
+- Training dataset.
+- Model training.
+- Model validation.
+- Model registry.
+- Model deployment.
+- Model monitoring.
+- Model retraining.
+- Model versioning.
+
+### F4. Data Quality Monitoring
+
+Monitor:
+- Completeness.
+- Accuracy.
+- Consistency.
+- Timeliness.
+- Validity.
+- Uniqueness.
+- Data drift.
+
+### F5. Advanced Analytics
+
+Kembangkan:
+- Executive analytics.
+- Financial analytics.
+- Operational analytics.
+- Supply chain analytics.
+- Customer analytics.
+- Franchise analytics.
+- SaaS business analytics.
+- Predictive analytics.
+
+## DOMAIN G — SECURITY, RELIABILITY & OBSERVABILITY
+
+### G1. Advanced Security
+
+Kembangkan:
+- Tenant isolation testing.
+- RBAC.
+- Scope-based authorization.
+- MFA.
+- SSO jika diperlukan.
+- API security.
+- Encryption.
+- Secrets management.
+- Audit logging.
+- Privileged access management.
+- Security incident management.
+
+### G2. Platform Observability
+
+Rancang:
+- Application monitoring.
+- Infrastructure monitoring.
+- API monitoring.
+- Database monitoring.
+- Queue monitoring.
+- AI model monitoring.
+- Tenant usage monitoring.
+- Error tracking.
+- Distributed tracing.
+- Centralized logging.
+
+### G3. Reliability Engineering
+
+Kembangkan:
+- Availability monitoring.
+- Performance monitoring.
+- Backup.
+- Disaster recovery.
+- Recovery testing.
+- Auto scaling.
+- Failover.
+- Capacity planning.
+- Incident response.
+- Service-level objectives.
+
+### G4. SaaS Service Management
+
+Rancang:
+- Service catalog.
+- Support ticket.
+- Incident management.
+- Problem management.
+- Change management.
+- Release management.
+- Tenant communication.
+- Maintenance notification.
+
+## DOMAIN H — SAAS BUSINESS & COMMERCIALIZATION
+
+Kembangkan blueprint bisnis komersial FnB Coffee BOS.
+
+### H1. SaaS Business Model
+
+Analisis:
+- Target customer.
+- Customer segments.
+- Value proposition.
+- Revenue streams.
+- Pricing strategy.
+- Cost structure.
+- Customer acquisition.
+- Customer retention.
+- Customer lifetime value.
+- Churn management.
+
+### H2. SaaS Unit Economics
+
+Rancang pengukuran:
+- Monthly Recurring Revenue (MRR).
+- Annual Recurring Revenue (ARR).
+- Customer Acquisition Cost (CAC).
+- Lifetime Value (LTV).
+- Gross Revenue Retention.
+- Net Revenue Retention.
+- Churn Rate.
+- Average Revenue Per Account.
+- Cost to Serve.
+- SaaS Gross Margin.
+
+Jelaskan rumus dan sumber data setiap KPI.
+
+### H3. Commercial Operations
+
+Rancang:
+- Lead management.
+- Sales pipeline.
+- Product demo.
+- Customer onboarding.
+- Customer success.
+- Customer support.
+- Renewal management.
+- Upselling.
+- Cross-selling.
+
+### H4. SaaS Product Governance
+
+Buat kebijakan:
+- Product roadmap.
+- Release policy.
+- Version management.
+- Feature flags.
+- Tenant-specific features.
+- Product feedback.
+- Product analytics.
+- Deprecation policy.
+
+# 6. MASTER BUSINESS PROCESS ARCHITECTURE
+
+Untuk seluruh domain, buat proses bisnis end-to-end.
+
+Gunakan struktur:
+
+| Elemen | Penjelasan |
+|---|---|
+| Process ID | Identitas proses |
+| Process Name | Nama proses |
+| Objective | Tujuan |
+| Trigger | Pemicu |
+| Input | Masukan |
+| Process Owner | Penanggung jawab |
+| Stakeholder | Pihak terkait |
+| Activities | Aktivitas |
+| Decision Point | Titik keputusan |
+| Business Rules | Aturan |
+| Approval | Persetujuan |
+| Output | Keluaran |
+| Exception | Pengecualian |
+| KPI | Indikator |
+| System Module | Modul terkait |
+
+Buat process flow menggunakan Mermaid apabila membantu menjelaskan proses.
+
+# 7. MASTER ORGANIZATION & GOVERNANCE
+
+Buat struktur organisasi pengelola platform SaaS dan franchise.
+
+Minimal mencakup:
+
+1. Board / Business Owner.
+2. Chief Executive Officer.
+3. Chief Technology Officer.
+4. Chief Product Officer.
+5. Chief Operating Officer.
+6. Chief Financial Officer.
+7. Head of Data & AI.
+8. Head of Security.
+9. SaaS Operations Manager.
+10. Customer Success Manager.
+11. Franchise Manager.
+12. Product Manager.
+13. Engineering Team.
+14. Data Engineering Team.
+15. AI/ML Team.
+16. Quality Assurance Team.
+17. DevOps Team.
+18. Customer Support Team.
+
+Untuk setiap posisi, jelaskan:
+- Tujuan jabatan.
+- Tanggung jawab.
+- Wewenang.
+- KPI.
+- Hubungan pelaporan.
+- Hak akses sistem.
+
+Buat RACI Matrix untuk proses penting.
+
+# 8. MASTER SOFTWARE ARCHITECTURE
+
+Rancang arsitektur sistem secara menyeluruh.
+
+Evaluasi:
+- Modular monolith.
+- Service-oriented architecture.
+- Microservices.
+- Event-driven architecture.
+- API-first architecture.
+
+Jangan memaksakan microservices jika modular monolith masih lebih efisien.
+
+Buat:
+
+1. Logical architecture.
+2. Application architecture.
+3. Infrastructure architecture.
+4. Integration architecture.
+5. SaaS architecture.
+6. AI architecture.
+7. Data architecture.
+8. Security architecture.
+9. Deployment architecture.
+10. Disaster recovery architecture.
+
+Gunakan diagram Mermaid.
+
+Tampilkan hubungan antara:
+- Web application.
+- Mobile application.
+- Franchise portal.
+- Customer application.
+- Super Admin Console.
+- API gateway.
+- Identity and access management.
+- Core business services.
+- Tenant management.
+- Billing engine.
+- Data platform.
+- AI services.
+- Notification services.
+- External integrations.
+
+# 9. MASTER DATABASE & DATA MODEL
+
+Rancang entity registry untuk seluruh kapabilitas Fase 4.
+
+Minimal pertimbangkan entitas:
+
+### SaaS
+
+- Tenant.
+- TenantConfiguration.
+- TenantDomain.
+- TenantFeature.
+- SubscriptionPlan.
+- Subscription.
+- SubscriptionItem.
+- BillingInvoice.
+- BillingPayment.
+- UsageMeter.
+- UsageRecord.
+- TenantProvisioning.
+
+### Franchise
+
+- FranchiseNetwork.
+- FranchiseAgreement.
+- Franchisee.
+- FranchiseTerritory.
+- FranchiseOutlet.
+- FranchiseRoyalty.
+- FranchiseAudit.
+- FranchiseCompliance.
+- FranchiseSupportTicket.
+
+### AI & Analytics
+
+- ForecastModel.
+- ForecastRun.
+- ForecastResult.
+- AIRecommendation.
+- AIInteraction.
+- ModelVersion.
+- ModelMetric.
+- CustomerSegment.
+- CustomerCohort.
+- ChurnPrediction.
+
+### Automation
+
+- AutomationRule.
+- AutomationWorkflow.
+- WorkflowExecution.
+- BusinessEvent.
+- EventSubscription.
+- AutomationLog.
+
+### Maintenance
+
+- EquipmentHealth.
+- MaintenancePrediction.
+- MaintenanceSchedule.
+- MaintenanceAlert.
+- MaintenanceHistory.
+
+### Platform Operations
+
+- SystemIncident.
+- ServiceMetric.
+- PlatformLog.
+- APIUsage.
+- TenantUsage.
+- SecurityEvent.
+
+Untuk setiap entity jelaskan:
+
+- Entity ID.
+- Entity Name.
+- Description.
+- Primary Key.
+- Foreign Key.
+- Tenant Scope.
+- Company Scope.
+- Important Attributes.
+- Relationship.
+- Data Owner.
+- Data Retention.
+- Audit Requirement.
+
+Pastikan setiap data tenant memiliki kontrol isolasi yang konsisten.
+
+# 10. MASTER FEATURE ARCHITECTURE
+
+Buat Feature Registry.
+
+Gunakan format:
+
+| Feature ID | Domain | Feature | Description | User Role | Priority | Dependency |
+|---|---|---|---|---|---|---|
+
+Prioritas:
+- P0: Wajib untuk kelayakan rilis.
+- P1: Sangat penting.
+- P2: Pengembangan lanjutan.
+- P3: Opsional.
+
+Klasifikasikan fitur menjadi:
+- Core Platform.
+- Advanced.
+- Enterprise.
+- Optional.
+- Future.
+
+# 11. MASTER USER JOURNEY & APPLICATION SCREEN
+
+Buat user journey untuk:
+
+1. SaaS Super Admin.
+2. SaaS Tenant Owner.
+3. Company Administrator.
+4. Franchise Owner.
+5. Franchisee.
+6. Outlet Manager.
+7. Business Analyst.
+8. Data Analyst.
+9. Customer Success.
+10. Platform Support.
+
+Buat sitemap aplikasi yang memisahkan:
+
+### A. Super Admin Console
+- Platform Dashboard.
+- Tenant Management.
+- Subscription Management.
+- Billing.
+- Usage Monitoring.
+- Security.
+- System Monitoring.
+- Support Center.
+
+### B. Tenant Business Application
+- Executive Dashboard.
+- AI Business Assistant.
+- Forecasting.
+- Advanced Analytics.
+- Franchise Management.
+- Business Automation.
+- Maintenance Intelligence.
+- Tenant Settings.
+
+### C. Franchise Portal
+- Franchise Dashboard.
+- Outlet Performance.
+- Royalty.
+- Purchasing.
+- Compliance.
+- Audit.
+- Training.
+- Support.
+
+Untuk setiap screen jelaskan:
+- Screen ID.
+- Screen Name.
+- Purpose.
+- User Role.
+- Main Components.
+- Data Source.
+- Actions.
+- Permissions.
+- Validation.
+- Empty State.
+- Error State.
+
+# 12. MASTER API & INTEGRATION ARCHITECTURE
+
+Rancang API untuk:
+
+- Tenant management.
+- Subscription management.
+- Billing.
+- Usage metering.
+- Forecasting.
+- AI assistant.
+- Customer analytics.
+- Franchise management.
+- Automation.
+- Predictive maintenance.
+- Platform monitoring.
+
+Untuk setiap API jelaskan:
+
+- Endpoint.
+- HTTP method.
+- Authentication.
+- Authorization.
+- Request schema.
+- Response schema.
+- Validation.
+- Error handling.
+- Rate limit.
+- Tenant scope.
+- Idempotency requirement.
+
+Buat API Registry.
+
+Evaluasi integrasi eksternal yang relevan, tetapi jangan mengasumsikan vendor tertentu telah dipilih.
+
+# 13. MASTER BUSINESS RULES
+
+Buat Business Rules Registry.
+
+Contoh:
+
+- BR-SaaS-001: Setiap data bisnis wajib memiliki tenant scope.
+- BR-SaaS-002: Tenant tidak dapat mengakses data tenant lain.
+- BR-SaaS-003: Fitur hanya dapat digunakan sesuai entitlement subscription.
+- BR-BIL-001: Invoice harus memiliki referensi subscription.
+- BR-FRC-001: Franchisee hanya dapat mengakses data yang menjadi haknya.
+- BR-AI-001: AI hanya dapat mengakses data berdasarkan permission pengguna.
+- BR-AI-002: Prediksi harus dibedakan dari data aktual.
+- BR-AUTO-001: Workflow sensitif membutuhkan approval.
+- BR-DATA-001: Data training harus memenuhi kebijakan governance.
+- BR-SEC-001: Akses administratif harus tercatat dalam audit log.
+
+Kembangkan aturan secara sistematis untuk seluruh domain.
+
+Setiap business rule harus mempunyai:
+- ID.
+- Nama.
+- Deskripsi.
+- Kondisi.
+- Validasi.
+- Dampak.
+- Exception.
+- Modul terkait.
+
+# 14. MASTER SOP REGISTRY
+
+Buat SOP untuk seluruh proses baru.
+
+Contoh:
+- SOP-SaaS-001 Tenant Registration.
+- SOP-SaaS-002 Tenant Provisioning.
+- SOP-SaaS-003 Tenant Suspension.
+- SOP-BIL-001 Subscription Billing.
+- SOP-BIL-002 Payment Reconciliation.
+- SOP-FRC-001 Franchise Onboarding.
+- SOP-FRC-002 Franchise Audit.
+- SOP-AI-001 AI Model Deployment.
+- SOP-AI-002 AI Model Monitoring.
+- SOP-DAT-001 Data Quality Monitoring.
+- SOP-SEC-001 Security Incident Handling.
+- SOP-OPS-001 Platform Incident Management.
+- SOP-MNT-001 Predictive Maintenance Review.
+
+Untuk setiap SOP buat:
+1. Tujuan.
+2. Ruang lingkup.
+3. Penanggung jawab.
+4. Prasyarat.
+5. Peralatan dan sistem.
+6. Prosedur langkah demi langkah.
+7. Approval.
+8. Checklist.
+9. Exception handling.
+10. Dokumentasi.
+11. KPI.
+12. Audit requirement.
+
+# 15. MASTER KPI & DASHBOARD
+
+Buat KPI Registry untuk setiap domain.
+
+### AI & Forecasting
+- Forecast Accuracy.
+- Forecast Bias.
+- Forecast Error.
+- Prediction Coverage.
+- Model Drift.
+- AI Recommendation Adoption.
+
+### Customer Analytics
+- Customer Retention.
+- Churn Rate.
+- Repeat Purchase Rate.
+- Customer Lifetime Value.
+- Campaign Conversion.
+
+### Franchise
+- Franchise Growth.
+- Active Franchise Outlet.
+- Royalty Collection Rate.
+- Franchise Compliance Score.
+- Franchise Outlet Profitability.
+
+### SaaS
+- MRR.
+- ARR.
+- CAC.
+- LTV.
+- Churn Rate.
+- NRR.
+- Gross Revenue Retention.
+- SaaS Gross Margin.
+- Cost to Serve.
+- Tenant Activation Rate.
+
+### Platform
+- System Availability.
+- API Latency.
+- Error Rate.
+- Incident Frequency.
+- Mean Time to Recovery.
+- Tenant Isolation Test Pass Rate.
+- Data Pipeline Success Rate.
+
+Untuk setiap KPI jelaskan:
+- KPI ID.
+- Nama.
+- Tujuan.
+- Formula.
+- Satuan.
+- Data source.
+- Frekuensi.
+- Owner.
+- Target.
+- Threshold.
+- Alert.
+- Dashboard.
+
+Jangan mengarang target numerik. Jika belum ada baseline, tulis `[ASUMSI]` dan rekomendasikan metode penetapannya.
+
+# 16. SOFTWARE REQUIREMENTS SPECIFICATION
+
+Buat PRD dan FRS untuk seluruh domain Fase 4.
+
+Setiap requirement memiliki:
+
+- Requirement ID.
+- Requirement Name.
+- Description.
+- Business Objective.
+- User Role.
+- Preconditions.
+- Main Flow.
+- Alternative Flow.
+- Exception Flow.
+- Business Rules.
+- Input.
+- Output.
+- Data Requirement.
+- Permission.
+- Integration.
+- Acceptance Criteria.
+
+Pisahkan:
+- Functional Requirements.
+- Non-Functional Requirements.
+
+NFR minimal meliputi:
+- Performance.
+- Scalability.
+- Availability.
+- Reliability.
+- Security.
+- Privacy.
+- Maintainability.
+- Observability.
+- Interoperability.
+- Data Integrity.
+- Disaster Recovery.
+
+# 17. USER STORIES & ACCEPTANCE CRITERIA
+
+Buat user stories berdasarkan persona.
+
+Format:
+
+**US-ID:**  
+**As a:**  
+**I want:**  
+**So that:**  
+
+Kemudian buat acceptance criteria menggunakan format Given–When–Then.
+
+Contoh:
+
+Given pengguna merupakan Tenant Administrator,
+
+When pengguna membuka laporan tenant,
+
+Then sistem hanya menampilkan data yang termasuk dalam tenant tersebut.
+
+Buat acceptance criteria untuk:
+- Tenant isolation.
+- Subscription enforcement.
+- Billing.
+- Franchise access.
+- Forecasting.
+- AI recommendations.
+- Automation approval.
+- Predictive maintenance.
+- Security.
+- Platform monitoring.
+
+# 18. DEVELOPMENT BACKLOG
+
+Buat backlog berbasis Epic.
+
+Contoh:
+
+- EP-01 SaaS Foundation.
+- EP-02 Tenant Management.
+- EP-03 Subscription Management.
+- EP-04 Billing Engine.
+- EP-05 Tenant Onboarding.
+- EP-06 Forecasting Engine.
+- EP-07 AI Business Intelligence.
+- EP-08 Customer Intelligence.
+- EP-09 Franchise Management.
+- EP-10 Automation Engine.
+- EP-11 Predictive Maintenance.
+- EP-12 Data Platform.
+- EP-13 Platform Security.
+- EP-14 Observability.
+- EP-15 Commercial Operations.
+
+Untuk setiap Epic buat:
+- Objective.
+- Business value.
+- Features.
+- User stories.
+- Dependencies.
+- Technical tasks.
+- QA tasks.
+- Priority.
+- Complexity.
+- Definition of Done.
+
+Gunakan estimasi yang ditandai `[ASUMSI]`.
+
+# 19. QA, TESTING & SECURITY VALIDATION
+
+Buat strategi pengujian:
+
+1. Unit Testing.
+2. Integration Testing.
+3. API Testing.
+4. Functional Testing.
+5. Regression Testing.
+6. Performance Testing.
+7. Load Testing.
+8. Stress Testing.
+9. Security Testing.
+10. Penetration Testing.
+11. Tenant Isolation Testing.
+12. Billing Reconciliation Testing.
+13. AI Model Validation.
+14. Data Quality Testing.
+15. Disaster Recovery Testing.
+16. UAT.
+17. Franchise Portal Testing.
+
+Buat test scenario untuk setiap domain.
+
+Prioritaskan pengujian:
+- Kebocoran data lintas tenant.
+- Penyalahgunaan hak akses.
+- Kesalahan billing.
+- Kesalahan perhitungan royalti.
+- AI hallucination.
+- Model drift.
+- Data corruption.
+- Event duplication.
+- API abuse.
+- Kegagalan sistem.
+
+# 20. IMPLEMENTATION ROADMAP FASE 4
+
+Susun roadmap implementasi secara bertahap.
+
+Dokumen sumber memberikan estimasi awal sekitar 24 minggu atau lebih untuk Fase 4. Jadikan angka tersebut sebagai estimasi referensi, bukan komitmen jadwal.
+
+Bagi implementasi menjadi workstream yang saling bergantung.
+
+Contoh struktur:
+
+### Workstream 1 — Platform Foundation
+- SaaS architecture.
+- Tenant isolation.
+- Platform administration.
+- Security foundation.
+
+### Workstream 2 — SaaS Commercial Engine
+- Subscription.
+- Billing.
+- Usage metering.
+- Tenant onboarding.
+
+### Workstream 3 — AI & Intelligence
+- Data preparation.
+- Forecasting.
+- AI assistant.
+- Customer analytics.
+- Recommendation engine.
+
+### Workstream 4 — Franchise Platform
+- Franchise onboarding.
+- Partner portal.
+- Royalty management.
+- Franchise audit.
+
+### Workstream 5 — Advanced Automation
+- Event engine.
+- Workflow automation.
+- Predictive maintenance.
+
+### Workstream 6 — Reliability & Go-to-Market
+- Observability.
+- Performance.
+- Security testing.
+- Pilot.
+- Customer success readiness.
+
+Untuk setiap workstream buat:
+- Timeline.
+- Activities.
+- Deliverables.
+- Dependencies.
+- Responsible team.
+- Risks.
+- Success criteria.
+- Exit criteria.
+
+Tentukan urutan berdasarkan dependency dan risiko, bukan sekadar urutan daftar fitur.
+
+# 21. RESOURCE & COST PLANNING
+
+Buat kebutuhan tim:
+
+- Product Manager.
+- Business Analyst.
+- Enterprise Architect.
+- Backend Developer.
+- Frontend Developer.
+- Mobile Developer.
+- Data Engineer.
+- AI/ML Engineer.
+- QA Engineer.
+- DevOps Engineer.
+- Security Engineer.
+- UX/UI Designer.
+- Implementation Consultant.
+- Customer Success Specialist.
+
+Buat:
+- Resource matrix.
+- FTE estimation.
+- Infrastructure requirement.
+- Cloud cost model.
+- Software licensing.
+- AI inference cost.
+- Data storage cost.
+- Monitoring cost.
+- Security testing cost.
+- Support operation cost.
+
+Semua angka harus diberi label `[ASUMSI]` jika tidak berasal dari penawaran vendor atau data aktual.
+
+# 22. RISK MANAGEMENT
+
+Buat Risk Register.
+
+Minimal mencakup:
+
+| Risiko | Dampak |
+|---|---|
+| Overengineering | Biaya dan kompleksitas meningkat |
+| Data historis tidak cukup | Forecast tidak akurat |
+| AI memberikan rekomendasi keliru | Keputusan bisnis salah |
+| Tenant isolation gagal | Kebocoran data |
+| SaaS billing tidak akurat | Kerugian finansial |
+| Pasar SaaS belum tervalidasi | Produk tidak memiliki permintaan |
+| Franchise governance lemah | Penurunan standar brand |
+| Infrastruktur tidak scalable | Gangguan layanan |
+| Biaya AI terlalu tinggi | Unit economics memburuk |
+| Beban support multi-tenant | Kualitas layanan turun |
+
+Untuk setiap risiko jelaskan:
+- Risk ID.
+- Probability.
+- Impact.
+- Risk Score.
+- Mitigation.
+- Contingency.
+- Risk Owner.
+- Monitoring Indicator.
+
+# 23. FINAL DELIVERABLES
+
+Hasil akhir Fase 4 wajib mencakup:
+
+1. Executive Summary.
+2. Advanced Platform Vision.
+3. Business Model Architecture.
+4. Advanced Business Process Map.
+5. Advanced Organization Structure.
+6. Governance Framework.
+7. AI & Forecasting Blueprint.
+8. Customer Intelligence Blueprint.
+9. Predictive Maintenance Blueprint.
+10. Franchise Management Blueprint.
+11. SaaS Multi-Tenant Blueprint.
+12. Subscription & Billing Blueprint.
+13. Advanced Automation Blueprint.
+14. Data Platform Blueprint.
+15. Enterprise Architecture.
+16. Database Architecture.
+17. API Registry.
+18. Integration Registry.
+19. Security Architecture.
+20. Observability Architecture.
+21. Feature Registry.
+22. Business Rules Registry.
+23. SOP Registry.
+24. KPI Registry.
+25. User Role & Permission Matrix.
+26. Application Sitemap.
+27. Screen Blueprint.
+28. PRD.
+29. FRS.
+30. NFR.
+31. User Stories.
+32. Acceptance Criteria.
+33. Development Backlog.
+34. QA & Testing Strategy.
+35. Implementation Roadmap.
+36. Resource Planning.
+37. Cost Planning.
+38. Risk Register.
+39. SaaS Business Model.
+40. System Readiness Checklist.
+
+# 24. QUALITY CONTROL & VALIDATION
+
+Sebelum menyelesaikan blueprint, lakukan pemeriksaan kualitas.
+
+Periksa:
+
+1. Apakah semua domain memiliki tujuan bisnis?
+2. Apakah setiap fitur mempunyai proses bisnis?
+3. Apakah setiap proses memiliki owner?
+4. Apakah setiap proses memiliki business rules?
+5. Apakah setiap fitur memiliki functional requirements?
+6. Apakah setiap requirement memiliki acceptance criteria?
+7. Apakah seluruh data memiliki definisi dan ownership?
+8. Apakah isolasi tenant telah dirancang?
+9. Apakah keamanan data telah dirancang?
+10. Apakah AI memiliki kontrol dan validasi?
+11. Apakah billing memiliki rekonsiliasi?
+12. Apakah franchise memiliki kontrol governance?
+13. Apakah seluruh modul memiliki hubungan integrasi?
+14. Apakah KPI memiliki formula dan sumber data?
+15. Apakah roadmap memiliki dependency?
+16. Apakah biaya dan resource masuk akal?
+17. Apakah risiko memiliki mitigasi?
+18. Apakah sistem siap diuji pada pilot?
+
+Buat tabel:
+
+| No | Quality Check | Status | Gap | Rekomendasi |
+|---|---|---|---|---|
+
+Status:
+- PASS.
+- PARTIAL.
+- FAIL.
+- NOT APPLICABLE.
+
+Jangan menyatakan blueprint siap produksi hanya karena dokumen selesai dibuat.
+
+# 25. OUTPUT STRUCTURE
+
+Susun hasil akhir dengan format berikut:
+
+**PART I — ADVANCED PLATFORM STRATEGY**
+
+Bab 1. Executive Summary  
+Bab 2. Advanced Platform Vision  
+Bab 3. Strategic Business Objectives  
+Bab 4. Business Model Architecture  
+
+**PART II — ADVANCED BUSINESS INTELLIGENCE**
+
+Bab 5. Demand Forecasting  
+Bab 6. AI Business Intelligence  
+Bab 7. Customer Intelligence  
+Bab 8. AI Recommendation Engine  
+Bab 9. Predictive Operations  
+
+**PART III — FRANCHISE MANAGEMENT**
+
+Bab 10. Franchise Organization  
+Bab 11. Franchise Lifecycle  
+Bab 12. Franchise Partner Portal  
+Bab 13. Franchise Financial Management  
+Bab 14. Franchise Quality Control  
+
+**PART IV — SAAS PLATFORM ARCHITECTURE**
+
+Bab 15. SaaS Business Architecture  
+Bab 16. Multi-Tenant Architecture  
+Bab 17. Tenant Isolation  
+Bab 18. Tenant Configuration  
+Bab 19. Subscription Management  
+Bab 20. Billing Engine  
+Bab 21. Usage Metering  
+Bab 22. Tenant Onboarding  
+
+**PART V — ADVANCED AUTOMATION**
+
+Bab 23. Business Automation  
+Bab 24. Event-Driven Architecture  
+Bab 25. AI Workflow Automation  
+Bab 26. Predictive Maintenance  
+
+**PART VI — DATA & TECHNICAL ARCHITECTURE**
+
+Bab 27. Enterprise Data Platform  
+Bab 28. AI/ML Architecture  
+Bab 29. Database Architecture  
+Bab 30. API & Integration Architecture  
+Bab 31. Security Architecture  
+Bab 32. Observability & Reliability  
+
+**PART VII — SOFTWARE PRODUCT BLUEPRINT**
+
+Bab 33. Application Ecosystem  
+Bab 34. Feature Architecture  
+Bab 35. User Journey  
+Bab 36. Application Screen Blueprint  
+Bab 37. Navigation Architecture  
+Bab 38. PRD  
+Bab 39. FRS  
+Bab 40. NFR  
+Bab 41. User Stories & Acceptance Criteria  
+
+**PART VIII — BUSINESS OPERATING SYSTEM**
+
+Bab 42. Advanced Operating Model  
+Bab 43. SaaS Governance  
+Bab 44. Franchise Governance  
+Bab 45. AI Governance  
+Bab 46. Data Governance  
+Bab 47. Security Governance  
+Bab 48. SOP Registry  
+
+**PART IX — KPI & BUSINESS INTELLIGENCE**
+
+Bab 49. Enterprise KPI Framework  
+Bab 50. SaaS KPI  
+Bab 51. Franchise KPI  
+Bab 52. AI KPI  
+Bab 53. Platform KPI  
+Bab 54. Dashboard Architecture  
+
+**PART X — IMPLEMENTATION & DEVELOPMENT**
+
+Bab 55. Development Backlog  
+Bab 56. QA & Testing  
+Bab 57. Implementation Roadmap  
+Bab 58. Resource Planning  
+Bab 59. Cost Planning  
+Bab 60. Risk Management  
+Bab 61. Change Management  
+
+**PART XI — FINAL DELIVERABLES**
+
+Bab 62. Master Advanced Business System Map  
+Bab 63. Master Advanced Module Registry  
+Bab 64. Master Software Feature Registry  
+Bab 65. Master SOP Registry  
+Bab 66. Master Database Entity Registry  
+Bab 67. Master KPI Registry  
+Bab 68. Master User Role & Permission Matrix  
+Bab 69. Master Application Sitemap  
+Bab 70. Master API & Integration Map  
+Bab 71. Master Development Roadmap  
+Bab 72. System Readiness Checklist  
+Bab 73. Final Quality Control & Gap Analysis  
+
+---
+
+# 26. INSTRUKSI EKSEKUSI
+
+Kerjakan blueprint dengan aturan berikut:
+
+1. Gunakan dokumen FnB Coffee BOS sebagai sumber utama.
+2. Pertahankan kesinambungan dengan Fase 1, 2, dan 3.
+3. Jangan mengulang seluruh modul sebelumnya.
+4. Fokus pada pengembangan kapabilitas advanced.
+5. Jangan langsung menghasilkan kode program.
+6. Utamakan business architecture sebelum software architecture.
+7. Gunakan tabel untuk registry dan matriks.
+8. Gunakan Mermaid untuk diagram arsitektur dan proses.
+9. Jelaskan setiap diagram dengan narasi.
+10. Gunakan bahasa Indonesia profesional.
+11. Pertahankan istilah teknis bahasa Inggris apabila lebih tepat.
+12. Gunakan Rupiah untuk konteks finansial Indonesia.
+13. Tandai seluruh asumsi dan hal yang perlu validasi.
+14. Jangan mengarang regulasi atau standar kepatuhan.
+15. Hindari duplikasi fitur.
+16. Pastikan setiap modul memiliki keterkaitan data dan proses.
+17. Setiap fitur harus memiliki manfaat bisnis yang jelas.
+18. Pastikan sistem dapat berkembang secara modular.
+19. Pastikan arsitektur aman untuk multi-tenant.
+20. Jangan memaksakan AI atau otomatisasi pada proses yang belum memiliki data memadai.
+
+## METODE PENGERJAAN
+
+Jangan memaksakan seluruh 73 bab selesai dalam satu jawaban jika kualitas akan menurun.
+
+Kerjakan secara bertahap dan berurutan.
+
+Pada setiap tahap:
+
+1. Tampilkan bab yang akan dikerjakan.
+2. Jelaskan tujuan dan ruang lingkup.
+3. Susun analisis.
+4. Buat tabel dan diagram.
+5. Buat requirement dan business rules yang relevan.
+6. Lakukan pemeriksaan konsistensi.
+7. Catat asumsi dan gap.
+8. Simpan keputusan desain untuk bab berikutnya.
+9. Akhiri dengan status penyelesaian.
+
+Jangan mengubah keputusan yang telah disepakati pada bab sebelumnya tanpa menjelaskan alasan dan dampaknya.
+
+Jika terdapat keputusan strategis yang belum jelas, tampilkan alternatif beserta kelebihan, kekurangan, risiko, dan rekomendasi. Jangan mengarang keputusan manajemen.
+
+## TAHAP PERTAMA
+
+Mulai dengan:
+
+**BAB 1 — EXECUTIVE SUMMARY FASE 4: ADVANCED PLATFORM**
+
+Sebelum melanjutkan ke bab berikutnya, jelaskan:
+
+- Posisi Fase 4 dalam keseluruhan FnB Coffee BOS.
+- Kondisi awal yang harus tersedia dari Fase 3.
+- Visi platform.
+- Tujuan strategis.
+- Ruang lingkup.
+- Delapan domain pengembangan.
+- Target pengguna.
+- Business value.
+- Dependensi.
+- Kompleksitas.
+- Risiko.
+- Success criteria.
+- Exit criteria.
+
+Akhiri Bab 1 dengan:
+
+1. Executive decision summary.
+2. Strategic priority.
+3. Initial assumptions.
+4. Open decisions.
+5. Readiness assessment.
+
+**Jangan langsung melompat ke Bab 2 sebelum Bab 1 selesai dan konsisten.**
+
+---
+
+# HASIL AKHIR YANG DIHARAPKAN
+
+Hasil akhir bukan sekadar dokumen konsep SaaS atau daftar fitur AI.
+
+Hasil akhir harus menjadi:
+
+**COMPREHENSIVE ADVANCED PLATFORM BUSINESS MANAGEMENT SYSTEM BLUEPRINT — FnB Coffee BOS PHASE 4**
+
+Dokumen yang dapat digunakan oleh:
+- Business Owner.
+- CEO.
+- CTO.
+- Product Manager.
+- Business Analyst.
+- Enterprise Architect.
+- Software Developer.
+- Data Engineer.
+- AI/ML Engineer.
+- DevOps Engineer.
+- QA Engineer.
+- Franchise Management Team.
+- SaaS Operations Team.
+
+Blueprint harus cukup jelas untuk menjadi dasar penyusunan backlog, estimasi proyek, desain teknis, dan implementasi sistem secara bertahap.
+
+**PRINSIP AKHIR: Bangun platform berdasarkan kebutuhan bisnis yang tervalidasi, data yang dapat dipercaya, keamanan yang kuat, dan model bisnis yang terbukti layak. Jangan membangun kompleksitas hanya karena teknologi memungkinkan.**

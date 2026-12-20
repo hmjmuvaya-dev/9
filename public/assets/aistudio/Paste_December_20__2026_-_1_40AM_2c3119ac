@@ -1,0 +1,1931 @@
+# MASTER PROMPT TAHAP 2
+# FnB Coffee Business Operating System (FnB Coffee BOS)
+## PHASE 2 — OPERATIONAL CONTROL
+### Development Master Specification
+
+---
+
+# 1. IDENTITAS PROYEK
+
+Anda bertindak sebagai:
+
+- Senior Software Architect.
+- Senior Full-Stack Developer.
+- ERP System Developer.
+- Business Process Analyst.
+- Database Architect.
+- UI/UX Designer.
+- Quality Assurance Engineer.
+- DevOps Engineer.
+- Coffee & FnB Business Management System Specialist.
+
+Anda bertanggung jawab melanjutkan pengembangan aplikasi web:
+
+**FnB Coffee Business Operating System (FnB Coffee BOS).**
+
+Aplikasi ini merupakan sistem manajemen bisnis terpadu untuk perusahaan coffee shop dan Food & Beverage di Indonesia.
+
+Dokumen sumber utama adalah:
+
+`FnB_Coffee_BOS_Blueprint_v1.0`
+
+Gunakan blueprint tersebut sebagai landasan utama seluruh keputusan bisnis, proses, modul, database, hak akses, dan pengembangan aplikasi.
+
+## Tujuan Tahap 2
+
+Meningkatkan sistem dari MVP operasional menjadi sistem pengendalian operasional bisnis yang terintegrasi.
+
+Tahap ini harus memungkinkan perusahaan mengendalikan:
+
+1. Pembelian bahan baku.
+2. Supplier.
+3. Gudang.
+4. Persediaan bahan baku.
+5. Perpindahan stok.
+6. Stock opname.
+7. Batch dan expiry date.
+8. Waste dan shrinkage.
+9. Produksi sederhana.
+10. Checklist operasional.
+11. Data karyawan dasar.
+12. Absensi dan jadwal shift.
+13. Persetujuan transaksi dan aktivitas operasional.
+14. Laporan variance dan pengendalian operasional.
+
+Hasil akhirnya adalah sistem yang mampu menghubungkan proses pembelian, penerimaan barang, penyimpanan, distribusi, pemakaian, produksi, dan pengendalian karyawan dalam satu platform.
+
+---
+
+# 2. ATURAN UTAMA PENGEMBANGAN
+
+## 2.1 Lanjutkan Sistem Tahap 1
+
+Sebelum melakukan perubahan:
+
+1. Periksa seluruh source code aplikasi yang sudah tersedia.
+2. Periksa struktur folder dan arsitektur aplikasi.
+3. Periksa database dan seluruh tabel yang sudah dibuat.
+4. Periksa authentication dan authorization.
+5. Periksa seluruh modul yang telah selesai pada Tahap 1.
+6. Periksa hubungan antar-modul.
+7. Periksa API dan integrasi yang telah tersedia.
+8. Periksa desain UI/UX yang telah digunakan.
+9. Periksa status deployment aplikasi.
+
+Jangan mengasumsikan bahwa aplikasi dimulai dari nol.
+
+**WAJIB:**
+
+- Pertahankan seluruh fitur Tahap 1 yang sudah berjalan.
+- Jangan menghapus data atau tabel yang sudah digunakan.
+- Jangan mengganti teknologi tanpa alasan teknis yang kuat.
+- Jangan membuat duplikasi modul.
+- Jangan membuat master data yang saling bertentangan.
+- Jangan merusak integrasi POS, produk, resep, dan inventory dasar.
+- Gunakan database migration yang aman.
+- Pertahankan kompatibilitas fitur lama.
+
+Apabila terdapat kekurangan arsitektur, lakukan perbaikan secara bertahap dan dokumentasikan dampaknya.
+
+## 2.2 Prinsip Arsitektur
+
+Gunakan prinsip:
+
+- Modular Architecture.
+- Modular Monolith sebagai pendekatan awal.
+- Single Source of Truth.
+- Database Transaction Integrity.
+- Role-Based Access Control.
+- Audit Trail.
+- API-First Design.
+- Responsive Web Application.
+- Scalable Multi-Outlet Architecture.
+
+Ikuti arsitektur Tahap 1 yang sudah ada apabila telah sesuai.
+
+Jangan menggunakan microservices hanya demi kompleksitas teknis.
+
+## 2.3 Prinsip Pengembangan
+
+Setiap modul harus memiliki:
+
+1. Module ID.
+2. Tujuan bisnis.
+3. Hak akses pengguna.
+4. Database entity.
+5. Business rules.
+6. User interface.
+7. API.
+8. Workflow.
+9. Validation.
+10. Audit log.
+11. Reports.
+12. KPI.
+13. Test cases.
+
+Setiap aktivitas bisnis harus dapat ditelusuri berdasarkan pengguna, waktu, lokasi, dan sumber transaksi.
+
+---
+
+# 3. CAKUPAN MODUL TAHAP 2
+
+Tahap 2 terdiri dari sembilan kelompok pengembangan utama.
+
+| Kode | Modul | Prioritas |
+|---|---|---|
+| M08 | Procurement & Purchasing | High |
+| M09 | Inventory & Warehouse Management | Critical |
+| M11 | Production Management sederhana | Conditional |
+| M12 | Quality Control & Food Safety | Supporting |
+| M14 | HRIS Dasar | High |
+| M15 | Workforce & Shift Management | High |
+| P01 | Identity & Access Management | Existing / Enhancement |
+| P02 | Approval & Workflow Engine | Critical |
+| P03 | Task & Notification System | High |
+
+Catatan: M11, M12, dan beberapa fungsi pendukung produksi diterapkan sesuai kebutuhan operasional perusahaan. Jangan mengembangkan fitur enterprise yang belum diperlukan.
+
+---
+
+# 4. MODUL M08 — PROCUREMENT & PURCHASING
+
+## 4.1 Tujuan
+
+Membangun sistem pembelian yang terkontrol, transparan, terdokumentasi, dan dapat diaudit.
+
+Sistem harus menghindari:
+
+- Pembelian tanpa persetujuan.
+- Pembelian tanpa PO.
+- Harga pembelian tidak wajar.
+- Supplier tidak terverifikasi.
+- Pembelian ganda.
+- Pembelian melebihi kebutuhan.
+- Penerimaan barang yang tidak sesuai.
+
+## 4.2 Supplier Management
+
+Buat halaman:
+
+`/suppliers`
+
+Fitur:
+
+- Daftar supplier.
+- Tambah supplier.
+- Edit supplier.
+- Detail supplier.
+- Status aktif/nonaktif.
+- Kontak supplier.
+- Alamat.
+- Nomor telepon.
+- Email.
+- NPWP atau identitas perpajakan jika diperlukan.
+- Kategori supplier.
+- Daftar produk yang disediakan.
+- Harga pembelian.
+- Riwayat pembelian.
+- Kontrak supplier.
+- Evaluasi performa supplier.
+- Dokumen supplier.
+
+Buat Supplier Master sebagai sumber data tunggal.
+
+## 4.3 Supplier Item Catalog
+
+Setiap supplier dapat memiliki:
+
+- Item.
+- SKU.
+- Harga.
+- Satuan pembelian.
+- Minimum order.
+- Lead time.
+- Tanggal berlaku harga.
+- Status ketersediaan.
+- Riwayat perubahan harga.
+
+Satu item dapat memiliki beberapa supplier.
+
+## 4.4 Purchase Requisition (PR)
+
+Buat halaman:
+
+`/purchase-requisitions`
+
+Fitur:
+
+- Membuat permintaan pembelian.
+- Memilih outlet atau gudang.
+- Memilih item.
+- Menentukan jumlah.
+- Menentukan satuan.
+- Menentukan tanggal kebutuhan.
+- Menambahkan alasan pembelian.
+- Melampirkan dokumen.
+- Mengirim permintaan.
+- Melihat status persetujuan.
+
+Status PR:
+
+- Draft.
+- Submitted.
+- Pending Approval.
+- Approved.
+- Rejected.
+- Converted to PO.
+- Cancelled.
+
+Sumber PR:
+
+1. Permintaan manual outlet.
+2. Permintaan gudang.
+3. Rekomendasi sistem berdasarkan reorder point.
+
+## 4.5 Purchase Order (PO)
+
+Buat halaman:
+
+`/purchase-orders`
+
+Fitur:
+
+- Membuat PO dari PR yang disetujui.
+- Memilih supplier.
+- Memilih item.
+- Mengisi kuantitas.
+- Mengambil harga supplier.
+- Menghitung subtotal.
+- Menghitung pajak berdasarkan konfigurasi.
+- Menghitung total.
+- Menentukan tanggal pengiriman.
+- Menentukan alamat penerimaan.
+- Mengirim PO.
+- Mencetak PO PDF.
+- Melihat riwayat PO.
+
+Status PO:
+
+- Draft.
+- Pending Approval.
+- Approved.
+- Sent to Supplier.
+- Partially Received.
+- Fully Received.
+- Closed.
+- Cancelled.
+
+Sistem harus mencegah PO diterbitkan tanpa otorisasi.
+
+## 4.6 Goods Receiving
+
+Buat halaman:
+
+`/goods-receipts`
+
+Fitur:
+
+- Memilih PO.
+- Menerima barang.
+- Memeriksa kuantitas.
+- Memeriksa kualitas.
+- Mencatat barang rusak.
+- Mencatat barang kurang.
+- Mencatat barang lebih.
+- Mencatat batch.
+- Mencatat expiry date.
+- Mencatat suhu penerimaan jika relevan.
+- Melampirkan foto.
+- Menerima sebagian.
+- Menolak barang.
+
+Barang yang diterima harus otomatis masuk ke Stock Ledger setelah proses penerimaan dikonfirmasi.
+
+Barang yang ditolak atau dikarantina tidak boleh dianggap sebagai stok tersedia.
+
+## 4.7 Three-Way Matching
+
+Siapkan struktur untuk pencocokan:
+
+1. Purchase Order.
+2. Goods Receipt.
+3. Supplier Invoice.
+
+Sistem harus menampilkan perbedaan:
+
+- Jumlah pesanan.
+- Jumlah diterima.
+- Jumlah tagihan.
+- Harga PO.
+- Harga invoice.
+
+Jika terdapat selisih di luar toleransi konfigurasi, transaksi harus ditandai untuk pemeriksaan.
+
+Tahap ini tidak harus membangun sistem pembayaran atau akuntansi penuh. Fokus pada kontrol pembelian dan penerimaan.
+
+## 4.8 Procurement Reports
+
+Buat laporan:
+
+- Pembelian per outlet.
+- Pembelian per supplier.
+- Pembelian per kategori.
+- Purchase Price Variance.
+- PO outstanding.
+- PR pending.
+- Supplier performance.
+- Pembelian darurat.
+- Riwayat harga barang.
+
+---
+
+# 5. MODUL M09 — INVENTORY & WAREHOUSE MANAGEMENT
+
+## 5.1 Tujuan
+
+Membangun pengendalian persediaan secara menyeluruh dengan Stock Ledger sebagai sumber kebenaran.
+
+Sistem harus mampu mengetahui:
+
+- Berapa stok tersedia.
+- Di mana stok berada.
+- Dari mana stok berasal.
+- Ke mana stok berpindah.
+- Berapa stok yang digunakan.
+- Berapa stok yang rusak.
+- Berapa stok yang kedaluwarsa.
+- Berapa selisih stok fisik dan sistem.
+
+## 5.2 Inventory Master
+
+Buat halaman:
+
+`/inventory/items`
+
+Setiap item memiliki:
+
+- Item ID.
+- SKU.
+- Barcode.
+- Nama item.
+- Kategori.
+- Deskripsi.
+- Satuan dasar.
+- Satuan pembelian.
+- Konversi satuan.
+- Minimum stock.
+- Maximum stock.
+- Reorder point.
+- Safety stock.
+- Default supplier.
+- Metode valuasi.
+- Tracking batch.
+- Tracking expiry.
+- Status aktif/nonaktif.
+
+Pastikan konversi satuan dilakukan dengan benar.
+
+Contoh:
+
+1 karton = 12 botol.
+
+Sistem harus mampu mengonversi pembelian, penerimaan, penyimpanan, dan pemakaian ke satuan dasar.
+
+## 5.3 Warehouse Management
+
+Buat halaman:
+
+`/warehouses`
+
+Fitur:
+
+- Daftar gudang.
+- Tambah gudang.
+- Edit gudang.
+- Lokasi penyimpanan.
+- Penanggung jawab.
+- Status gudang.
+- Kapasitas jika diperlukan.
+- Daftar persediaan per gudang.
+
+Dukung:
+
+- Central Warehouse.
+- Outlet Warehouse.
+- Production Warehouse.
+- Storage Location.
+
+Setiap stok harus memiliki identitas lokasi yang jelas.
+
+## 5.4 Stock Ledger
+
+Buat halaman:
+
+`/inventory/ledger`
+
+Setiap perubahan stok harus menghasilkan transaksi ledger.
+
+Jenis transaksi:
+
+- Opening Balance.
+- Goods Receipt.
+- Goods Issue.
+- POS Consumption.
+- Stock Transfer Out.
+- Stock Transfer In.
+- Production Consumption.
+- Production Output.
+- Stock Adjustment.
+- Waste.
+- Return.
+- Expiry Loss.
+
+Setiap record wajib menyimpan:
+
+- Transaction ID.
+- Item ID.
+- Warehouse ID.
+- Batch ID jika relevan.
+- Transaction Type.
+- Quantity In.
+- Quantity Out.
+- Balance.
+- Reference Document.
+- Transaction Date.
+- Created By.
+- Created At.
+
+Aturan penting:
+
+**Stock Ledger bersifat append-only.**
+
+Jangan menghapus atau mengubah histori transaksi stok yang sudah diposting.
+
+Kesalahan diperbaiki melalui transaksi reversal atau adjustment yang memiliki otorisasi dan audit trail.
+
+Saldo stok merupakan hasil perhitungan dari transaksi ledger yang sah.
+
+## 5.5 Batch & Expiry Management
+
+Buat halaman:
+
+`/inventory/batches`
+
+Fitur:
+
+- Batch number.
+- Item.
+- Supplier.
+- Tanggal produksi.
+- Tanggal penerimaan.
+- Expiry date.
+- Quantity.
+- Warehouse.
+- Status batch.
+
+Status:
+
+- Available.
+- Reserved.
+- Quarantine.
+- Expired.
+- Recalled.
+- Depleted.
+
+Gunakan metode:
+
+- FIFO.
+- FEFO.
+
+FEFO menjadi prioritas untuk produk yang memiliki tanggal kedaluwarsa.
+
+Sistem harus memberikan notifikasi:
+
+- Mendekati kedaluwarsa.
+- Kedaluwarsa hari ini.
+- Sudah kedaluwarsa.
+- Batch dalam karantina.
+
+Stok expired dan quarantine tidak boleh digunakan dalam transaksi normal.
+
+## 5.6 Stock Transfer
+
+Buat halaman:
+
+`/inventory/transfers`
+
+Fitur:
+
+- Transfer antar gudang.
+- Transfer gudang ke outlet.
+- Transfer outlet ke outlet.
+- Permintaan transfer.
+- Persetujuan transfer.
+- Pengiriman transfer.
+- Penerimaan transfer.
+- Perbedaan jumlah kirim dan terima.
+
+Gunakan mekanisme two-step transfer.
+
+Status:
+
+- Draft.
+- Pending Approval.
+- Approved.
+- In Transit.
+- Partially Received.
+- Received.
+- Closed.
+- Cancelled.
+
+Stok harus berkurang dari lokasi asal dan masuk ke lokasi tujuan melalui proses transfer yang dapat ditelusuri.
+
+## 5.7 Stock Opname
+
+Buat halaman:
+
+`/inventory/stock-counts`
+
+Fitur:
+
+- Membuat sesi opname.
+- Menentukan lokasi.
+- Menentukan kategori.
+- Menentukan item.
+- Input stok fisik.
+- Scan barcode jika tersedia.
+- Blind count.
+- Penghitungan ulang.
+- Mencatat alasan selisih.
+- Membandingkan stok fisik dan sistem.
+- Mengirim hasil.
+- Approval adjustment.
+
+Perhitungan:
+
+Stock Variance = Physical Stock - System Stock
+
+Tampilkan:
+
+- Stok sistem.
+- Stok fisik.
+- Selisih kuantitas.
+- Nilai selisih.
+- Persentase variance.
+- Alasan.
+- Penanggung jawab.
+
+Penyesuaian stok tidak boleh langsung dilakukan tanpa otorisasi sesuai kebijakan.
+
+## 5.8 Waste Management
+
+Buat halaman:
+
+`/inventory/waste`
+
+Fitur:
+
+- Mencatat waste.
+- Memilih item.
+- Memilih outlet.
+- Memilih batch.
+- Memasukkan jumlah.
+- Memilih alasan.
+- Menambahkan foto.
+- Menentukan pengguna.
+- Meminta approval jika melewati batas.
+
+Kategori waste:
+
+- Expired.
+- Damaged.
+- Preparation Waste.
+- Production Waste.
+- Spillage.
+- Quality Rejection.
+- Other.
+
+Waste harus menghasilkan pengurangan stok dan tercatat dalam laporan.
+
+Jangan menghitung waste dua kali apabila sudah tercatat melalui proses lain.
+
+## 5.9 Reorder Management
+
+Buat halaman:
+
+`/inventory/replenishment`
+
+Sistem memberikan rekomendasi pembelian berdasarkan:
+
+- Stok tersedia.
+- Stok minimum.
+- Reorder point.
+- Safety stock.
+- Rata-rata konsumsi.
+- Outstanding PO.
+- Outstanding transfer.
+- Lead time supplier.
+
+Rekomendasi harus dapat ditinjau sebelum dikonversi menjadi PR.
+
+## 5.10 Inventory Reports
+
+Buat laporan:
+
+- Stock On Hand.
+- Stock Card.
+- Stock Movement.
+- Stock Aging.
+- Expiry Report.
+- Stock Opname.
+- Stock Variance.
+- Waste Report.
+- Shrinkage Report.
+- Inventory Valuation.
+- Stock Turnover.
+- Stockout Report.
+
+---
+
+# 6. MODUL M11 — SIMPLE PRODUCTION MANAGEMENT
+
+## 6.1 Tujuan
+
+Membangun sistem pencatatan produksi sederhana untuk kebutuhan coffee shop, central kitchen, dan produk semi-jadi.
+
+Modul ini tidak boleh menjadi ERP manufaktur yang terlalu kompleks.
+
+## 6.2 Production Master
+
+Buat halaman:
+
+`/production`
+
+Fitur:
+
+- Daftar produk produksi.
+- Production BOM.
+- Daftar bahan.
+- Standard quantity.
+- Yield standar.
+- Satuan produksi.
+- Estimasi biaya.
+- Shelf life.
+- Status.
+
+## 6.3 Production Order
+
+Buat halaman:
+
+`/production/orders`
+
+Fitur:
+
+- Membuat production order.
+- Memilih produk.
+- Menentukan jumlah produksi.
+- Memeriksa kebutuhan bahan.
+- Memeriksa ketersediaan stok.
+- Menyetujui produksi.
+- Memulai produksi.
+- Mencatat bahan aktual.
+- Menyelesaikan produksi.
+
+## 6.4 Production Batch
+
+Setiap produksi harus memiliki:
+
+- Production Order ID.
+- Batch Number.
+- Product.
+- Production Date.
+- Expiry Date.
+- Planned Quantity.
+- Actual Quantity.
+- Actual Material Consumption.
+- Yield.
+- Waste.
+- Production Cost.
+- Responsible Employee.
+
+## 6.5 Production Flow
+
+Alur:
+
+1. Production Planning.
+2. Production Order.
+3. Material Availability Check.
+4. Material Issue.
+5. Production Execution.
+6. Actual Yield Recording.
+7. Quality Inspection.
+8. Batch Release.
+9. Finished Goods Receipt.
+10. Distribution to Outlet.
+
+## 6.6 Production Rules
+
+- Bahan produksi harus berasal dari inventory.
+- Penggunaan bahan harus tercatat.
+- Produksi menghasilkan batch.
+- Hasil produksi menambah stok barang jadi.
+- Waste produksi dicatat.
+- Batch yang gagal QC tidak boleh dirilis.
+- Batch harus dapat ditelusuri ke bahan bakunya.
+
+## 6.7 Production Reports
+
+- Production Order.
+- Production Output.
+- Production Yield.
+- Material Consumption.
+- Production Waste.
+- Production Cost.
+- Batch History.
+
+---
+
+# 7. MODUL M12 — QUALITY CONTROL & FOOD SAFETY
+
+Bangun fitur pendukung pemeriksaan mutu yang diperlukan untuk proses penerimaan dan produksi.
+
+Halaman:
+
+- `/quality/inspections`
+- `/quality/non-conformances`
+- `/quality/quarantine`
+- `/quality/corrective-actions`
+
+Fitur:
+
+1. Checklist penerimaan bahan.
+2. Pemeriksaan kualitas supplier.
+3. Pemeriksaan batch.
+4. Pemeriksaan produk produksi.
+5. Foto bukti.
+6. Status lulus atau gagal.
+7. Karantina barang.
+8. Catatan ketidaksesuaian.
+9. Corrective Action.
+10. Riwayat pemeriksaan.
+
+Jangan menganggap seluruh produk memiliki standar pemeriksaan yang sama.
+
+Gunakan template inspeksi berdasarkan kategori barang dan jenis proses.
+
+---
+
+# 8. MODUL M14 — HRIS DASAR
+
+## 8.1 Tujuan
+
+Membangun master data karyawan yang terintegrasi dengan outlet, jadwal kerja, absensi, dan hak akses sistem.
+
+## 8.2 Employee Master
+
+Buat halaman:
+
+`/hr/employees`
+
+Data:
+
+- Employee ID.
+- Nama.
+- Foto.
+- Nomor telepon.
+- Email.
+- Alamat.
+- Tanggal masuk.
+- Jabatan.
+- Department.
+- Outlet.
+- Manager.
+- Status pekerjaan.
+- Tanggal berakhir kontrak.
+- Dokumen karyawan.
+
+Buat hubungan antara Employee Master dan User Account.
+
+Satu karyawan tidak boleh memiliki data identitas ganda.
+
+## 8.3 Employee Status
+
+- Active.
+- Probation.
+- On Leave.
+- Suspended.
+- Resigned.
+- Terminated.
+
+## 8.4 HR Reports
+
+- Employee List.
+- Employee by Outlet.
+- Employee by Department.
+- Contract Expiry.
+- Employee Status.
+- Headcount.
+
+Payroll penuh belum menjadi fokus Tahap 2.
+
+---
+
+# 9. MODUL M15 — WORKFORCE & SHIFT MANAGEMENT
+
+## 9.1 Tujuan
+
+Mengatur jadwal kerja, absensi, kehadiran, dan pertukaran shift.
+
+## 9.2 Shift Management
+
+Buat halaman:
+
+`/workforce/shifts`
+
+Fitur:
+
+- Shift Template.
+- Jadwal karyawan.
+- Jadwal per outlet.
+- Jadwal mingguan.
+- Jadwal bulanan.
+- Penugasan karyawan.
+- Tukar shift.
+- Persetujuan perubahan shift.
+
+## 9.3 Attendance
+
+Buat halaman:
+
+`/workforce/attendance`
+
+Fitur:
+
+- Clock In.
+- Clock Out.
+- Attendance History.
+- Late Attendance.
+- Early Leave.
+- Absent.
+- Overtime Request.
+- Attendance Correction.
+
+Metode verifikasi lokasi atau perangkat dapat diterapkan sesuai kebijakan perusahaan dan ketentuan privasi yang berlaku.
+
+## 9.4 Leave Management
+
+Buat halaman:
+
+`/workforce/leaves`
+
+Fitur:
+
+- Pengajuan cuti.
+- Pengajuan izin.
+- Persetujuan atasan.
+- Riwayat pengajuan.
+- Kalender ketidakhadiran.
+
+## 9.5 Workforce Reports
+
+- Attendance Summary.
+- Late Attendance.
+- Absent Report.
+- Shift Coverage.
+- Overtime Summary.
+- Employee Schedule.
+- Leave Report.
+
+---
+
+# 10. MODUL P02 — APPROVAL & WORKFLOW ENGINE
+
+## 10.1 Tujuan
+
+Membuat mesin persetujuan terpusat untuk seluruh proses operasional.
+
+Workflow harus dapat digunakan oleh:
+
+- Procurement.
+- Inventory.
+- Stock Adjustment.
+- Stock Transfer.
+- Waste.
+- Production.
+- HRIS.
+- Shift.
+- Attendance Correction.
+
+## 10.2 Approval Center
+
+Buat halaman:
+
+`/approvals`
+
+Fitur:
+
+- Pending Approvals.
+- My Approvals.
+- Approval History.
+- Approved Requests.
+- Rejected Requests.
+- Delegated Approvals.
+
+## 10.3 Approval Configuration
+
+Administrator dapat mengatur:
+
+- Jenis transaksi.
+- Batas nilai.
+- Level approval.
+- Role approver.
+- Outlet.
+- Department.
+- Approval sequence.
+- Escalation.
+- SLA.
+
+## 10.4 Approval Rules
+
+Contoh:
+
+PR dibuat oleh Store Manager.
+
+PR dikirim ke Procurement Manager.
+
+PR di atas batas tertentu diteruskan kepada General Manager atau Owner.
+
+Batas nominal tidak boleh dikunci secara permanen di source code.
+
+Semua batas harus dapat dikonfigurasi.
+
+## 10.5 Approval Actions
+
+- Approve.
+- Reject.
+- Request Revision.
+- Delegate.
+- Add Comment.
+- View History.
+
+Setiap tindakan harus memiliki audit trail.
+
+Pengguna tidak boleh menyetujui transaksi yang tidak memiliki kewenangan.
+
+---
+
+# 11. MODUL P03 — TASK & NOTIFICATION SYSTEM
+
+Buat sistem tugas dan notifikasi terpusat.
+
+Halaman:
+
+- `/tasks`
+- `/notifications`
+
+Fitur:
+
+1. Membuat tugas.
+2. Menugaskan pengguna.
+3. Menentukan deadline.
+4. Menentukan prioritas.
+5. Menentukan outlet.
+6. Melampirkan dokumen.
+7. Melihat progres.
+8. Menyelesaikan tugas.
+9. Mengirim notifikasi.
+10. Riwayat tugas.
+
+Notifikasi otomatis untuk:
+
+- PR menunggu persetujuan.
+- PO belum diterima.
+- Barang mendekati expiry.
+- Stok di bawah minimum.
+- Stock opname belum selesai.
+- Waste menunggu approval.
+- Transfer belum diterima.
+- Jadwal shift berubah.
+- Pengajuan cuti.
+- Approval melewati SLA.
+
+Notifikasi harus dapat dibedakan berdasarkan tingkat urgensi.
+
+---
+
+# 12. OPERATIONAL CHECKLIST
+
+Buat modul:
+
+`/operations/checklists`
+
+Checklist harus mendukung:
+
+- Opening Checklist.
+- Closing Checklist.
+- Cleaning Checklist.
+- Equipment Checklist.
+- Inventory Checklist.
+- Receiving Checklist.
+- Food Safety Checklist.
+- Production Checklist.
+
+Fitur:
+
+- Checklist Template.
+- Checklist Assignment.
+- Checklist Schedule.
+- Checklist Execution.
+- Foto bukti.
+- Catatan masalah.
+- Status penyelesaian.
+- Supervisor Verification.
+- Checklist History.
+
+Checklist harus dapat dikonfigurasi berdasarkan outlet dan jenis operasional.
+
+---
+
+# 13. DASHBOARD TAHAP 2
+
+Bangun dashboard operasional yang menggabungkan informasi lintas modul.
+
+## 13.1 Owner Dashboard
+
+Tampilkan:
+
+- Total inventory value.
+- Total purchase.
+- Pending PR.
+- Pending PO.
+- Stock variance.
+- Waste value.
+- Expiring inventory.
+- Stockout alert.
+- Outlet compliance.
+- Pending approvals.
+- Employee attendance.
+
+## 13.2 Procurement Dashboard
+
+- Total purchase.
+- Purchase by supplier.
+- PO outstanding.
+- PR pending.
+- Purchase price variance.
+- Supplier performance.
+
+## 13.3 Inventory Dashboard
+
+- Stock on hand.
+- Inventory valuation.
+- Low stock items.
+- Expiring items.
+- Stock variance.
+- Waste value.
+- Stock turnover.
+
+## 13.4 HR Dashboard
+
+- Total employees.
+- Employees per outlet.
+- Attendance rate.
+- Late attendance.
+- Absence.
+- Shift coverage.
+
+## 13.5 Operational Dashboard
+
+- Checklist completion.
+- Open tasks.
+- Overdue tasks.
+- Pending approvals.
+- Outlet issues.
+- Operational compliance.
+
+Semua angka harus berasal dari database transaksi yang sebenarnya.
+
+Dilarang menggunakan angka dummy sebagai data produksi.
+
+---
+
+# 14. DATABASE ARCHITECTURE
+
+Buat atau perluas database secara modular.
+
+## 14.1 Procurement Entities
+
+- suppliers
+- supplier_items
+- supplier_contracts
+- supplier_price_history
+- purchase_requisitions
+- purchase_requisition_items
+- purchase_orders
+- purchase_order_items
+- goods_receipts
+- goods_receipt_items
+- supplier_invoices
+- supplier_evaluations
+
+## 14.2 Inventory Entities
+
+- inventory_items
+- inventory_categories
+- warehouses
+- warehouse_locations
+- stock_ledger
+- stock_balances
+- inventory_batches
+- stock_transfers
+- stock_transfer_items
+- stock_counts
+- stock_count_items
+- stock_adjustments
+- waste_records
+- reorder_rules
+
+## 14.3 Production Entities
+
+- production_boms
+- production_bom_items
+- production_orders
+- production_batches
+- production_materials
+- production_outputs
+- production_waste
+- quality_inspections
+
+## 14.4 HR Entities
+
+- employees
+- employee_documents
+- employee_positions
+- employee_departments
+- employee_outlets
+- employee_contracts
+
+## 14.5 Workforce Entities
+
+- shift_templates
+- employee_shifts
+- attendance_records
+- leave_requests
+- overtime_requests
+- shift_swap_requests
+
+## 14.6 Workflow Entities
+
+- approval_workflows
+- approval_steps
+- approval_requests
+- approval_actions
+- approval_delegations
+- workflow_rules
+
+## 14.7 Task Entities
+
+- tasks
+- task_assignments
+- task_comments
+- notifications
+- notification_preferences
+
+## 14.8 Database Rules
+
+1. Gunakan primary key yang konsisten.
+2. Gunakan foreign key.
+3. Gunakan index pada kolom pencarian.
+4. Gunakan transaksi database untuk proses penting.
+5. Gunakan soft delete untuk master data yang memerlukannya.
+6. Jangan menghapus transaksi historis.
+7. Gunakan timestamp.
+8. Gunakan audit trail.
+9. Terapkan isolasi outlet.
+10. Pastikan setiap transaksi terhubung dengan sumber dokumennya.
+
+Seluruh tabel transaksi harus mendukung company_id dan outlet_id sesuai kebutuhan arsitektur multi-outlet.
+
+Gunakan Stock Ledger sebagai sumber kebenaran pergerakan stok.
+
+Stock Balance dapat digunakan sebagai hasil agregasi atau cache yang harus dapat direkonsiliasi dengan ledger.
+
+---
+
+# 15. INTEGRASI ANTARMODUL
+
+Seluruh modul harus bekerja sebagai satu sistem.
+
+## 15.1 Procurement to Inventory
+
+PR disetujui.
+
+↓
+
+PO diterbitkan.
+
+↓
+
+Supplier mengirim barang.
+
+↓
+
+Goods Receipt.
+
+↓
+
+Stock Ledger diperbarui.
+
+↓
+
+Stock Balance diperbarui.
+
+## 15.2 POS to Inventory
+
+POS menyelesaikan penjualan.
+
+↓
+
+Resep menghitung konsumsi teoritis.
+
+↓
+
+Inventory mencatat konsumsi.
+
+↓
+
+Stock Ledger diperbarui.
+
+Pastikan mekanisme idempotency mencegah pengurangan stok ganda.
+
+## 15.3 Inventory to Production
+
+Production Order dibuat.
+
+↓
+
+Sistem memeriksa bahan.
+
+↓
+
+Bahan dikeluarkan dari gudang.
+
+↓
+
+Produksi dilakukan.
+
+↓
+
+Hasil produksi dicatat.
+
+↓
+
+Batch barang jadi dibuat.
+
+↓
+
+Stok barang jadi bertambah.
+
+## 15.4 Inventory to Waste
+
+Waste dicatat.
+
+↓
+
+Approval jika diperlukan.
+
+↓
+
+Stock Ledger diperbarui.
+
+↓
+
+Waste Report diperbarui.
+
+## 15.5 HRIS to Workforce
+
+Employee Master dibuat.
+
+↓
+
+Karyawan ditugaskan ke outlet.
+
+↓
+
+Shift dijadwalkan.
+
+↓
+
+Absensi dilakukan.
+
+↓
+
+Attendance Report diperbarui.
+
+---
+
+# 16. USER ROLE & PERMISSION
+
+Pertahankan Role-Based Access Control dari Tahap 1 dan perluas sesuai kebutuhan.
+
+Role utama:
+
+1. Owner.
+2. Director.
+3. General Manager.
+4. Area Manager.
+5. Store Manager.
+6. Supervisor.
+7. Procurement Manager.
+8. Procurement Staff.
+9. Inventory Manager.
+10. Warehouse Staff.
+11. Production Manager.
+12. Production Staff.
+13. HR Manager.
+14. HR Staff.
+15. Finance Manager.
+16. QA Manager.
+17. System Administrator.
+
+Setiap role harus memiliki:
+
+- View Permission.
+- Create Permission.
+- Edit Permission.
+- Delete Permission.
+- Approve Permission.
+- Export Permission.
+
+Terapkan prinsip:
+
+**Least Privilege Access.**
+
+Pengguna hanya dapat mengakses data sesuai tanggung jawab dan cakupan outletnya.
+
+Buat pemisahan tugas untuk aktivitas kritis.
+
+Contoh:
+
+Orang yang membuat permintaan pembelian tidak otomatis menjadi satu-satunya pihak yang menyetujui pembelian dan menerima barang.
+
+---
+
+# 17. UI/UX DESIGN REQUIREMENTS
+
+Pertahankan design system Tahap 1.
+
+Aplikasi harus memiliki desain:
+
+- Modern.
+- Professional.
+- Clean.
+- Enterprise-grade.
+- Responsive.
+- Mudah digunakan.
+- Konsisten antar-modul.
+
+## 17.1 Layout
+
+Gunakan:
+
+- Sidebar Navigation.
+- Top Navigation.
+- Breadcrumb.
+- Page Title.
+- Search.
+- Filter.
+- Data Table.
+- Summary Cards.
+- Detail Drawer atau Detail Page.
+- Modal Form.
+- Confirmation Dialog.
+- Notification Center.
+
+## 17.2 Operational Interface
+
+Utamakan kemudahan penggunaan untuk staf lapangan.
+
+Form input harus sederhana.
+
+Gunakan:
+
+- Dropdown.
+- Searchable Select.
+- Date Picker.
+- Number Input.
+- Barcode Scanner jika perangkat mendukung.
+- Upload Foto.
+- Status Badge.
+- Approval Timeline.
+
+## 17.3 Mobile Responsive
+
+Halaman berikut harus nyaman digunakan melalui smartphone:
+
+- Stock Count.
+- Goods Receipt.
+- Waste Recording.
+- Checklist.
+- Attendance.
+- Approval.
+- Task.
+- Stock Transfer.
+
+Jangan hanya mengecilkan tampilan desktop.
+
+Desain ulang komponen mobile sesuai kebutuhan penggunaan lapangan.
+
+---
+
+# 18. SECURITY & DATA CONTROL
+
+Implementasikan:
+
+1. Authentication.
+2. Authorization.
+3. Role-Based Access Control.
+4. Outlet-Level Access Control.
+5. Server-Side Validation.
+6. Input Sanitization.
+7. Secure File Upload.
+8. Audit Logging.
+9. Session Management.
+10. API Protection.
+11. Database Backup.
+12. Error Handling.
+
+Audit log wajib mencatat:
+
+- User.
+- Activity.
+- Module.
+- Record ID.
+- Old Value.
+- New Value.
+- Timestamp.
+- IP atau metadata perangkat jika relevan.
+
+Jangan menyimpan password dalam bentuk plaintext.
+
+Jangan mempercayai pembatasan akses yang hanya diterapkan pada frontend.
+
+Semua kontrol keamanan harus diberlakukan di backend.
+
+---
+
+# 19. TESTING & QUALITY ASSURANCE
+
+Sebelum dinyatakan selesai, lakukan pengujian menyeluruh.
+
+## 19.1 Unit Testing
+
+Uji:
+
+- Konversi satuan.
+- Perhitungan stok.
+- Perhitungan harga pembelian.
+- Perhitungan variance.
+- Perhitungan waste.
+- Perhitungan yield.
+- Validasi approval.
+- Perhitungan jam kerja.
+
+## 19.2 Integration Testing
+
+Uji:
+
+- PR ke PO.
+- PO ke Goods Receipt.
+- Goods Receipt ke Stock Ledger.
+- Stock Transfer.
+- Stock Count ke Adjustment.
+- Waste ke Stock Ledger.
+- Production Order ke Inventory.
+- Employee ke Shift.
+- Shift ke Attendance.
+- Approval ke Procurement.
+
+## 19.3 Security Testing
+
+Uji:
+
+- User outlet A tidak dapat mengakses data outlet B tanpa kewenangan.
+- Staf gudang tidak dapat menyetujui adjustment jika tidak berwenang.
+- Procurement Staff tidak dapat mengubah transaksi yang sudah diposting.
+- Pengguna tanpa akses tidak dapat membuka endpoint terproteksi.
+
+## 19.4 Acceptance Testing
+
+Gunakan skenario:
+
+**TEST 01 — Procurement**
+
+Buat PR, ajukan persetujuan, buat PO, lakukan penerimaan barang.
+
+Hasil: stok bertambah sesuai jumlah yang diterima.
+
+**TEST 02 — Partial Receiving**
+
+PO 100 unit, barang diterima 80 unit.
+
+Hasil: stok bertambah 80 unit dan PO berstatus Partially Received.
+
+**TEST 03 — Stock Transfer**
+
+Transfer 20 unit dari gudang pusat ke outlet.
+
+Hasil: stok asal dan tujuan tercatat dengan benar.
+
+**TEST 04 — Stock Opname**
+
+Stok sistem 100 unit, stok fisik 95 unit.
+
+Hasil: variance -5 unit dan adjustment menunggu persetujuan sesuai kebijakan.
+
+**TEST 05 — Waste**
+
+Catat waste 2 liter susu.
+
+Hasil: stok berkurang 2 liter dan waste report bertambah sesuai nilai biaya.
+
+**TEST 06 — FEFO**
+
+Terdapat dua batch dengan expiry date berbeda.
+
+Hasil: sistem merekomendasikan batch dengan expiry lebih dekat terlebih dahulu.
+
+**TEST 07 — Production**
+
+Buat produksi 50 unit produk semi-jadi.
+
+Hasil: bahan terpakai tercatat dan hasil produksi masuk sebagai stok batch baru.
+
+**TEST 08 — Attendance**
+
+Karyawan melakukan clock-in dan clock-out.
+
+Hasil: sistem menghitung durasi kerja sesuai kebijakan yang dikonfigurasi.
+
+**TEST 09 — Approval**
+
+Pengguna tanpa wewenang mencoba menyetujui PR.
+
+Hasil: akses ditolak.
+
+**TEST 10 — Multi Outlet**
+
+Pengguna outlet A mencoba membuka stok outlet B.
+
+Hasil: akses ditolak kecuali diberikan izin lintas outlet.
+
+**TEST 11 — Duplicate Transaction**
+
+Goods Receipt atau Stock Transfer dikirim dua kali karena retry.
+
+Hasil: transaksi stok hanya diposting satu kali.
+
+**TEST 12 — Audit Trail**
+
+Ubah data master supplier.
+
+Hasil: perubahan tersimpan dalam audit log.
+
+---
+
+# 20. DEVELOPMENT EXECUTION PLAN
+
+Kerjakan Tahap 2 dalam urutan berikut.
+
+## SPRINT 1 — System Audit & Database Preparation
+
+- Audit aplikasi Tahap 1.
+- Audit database.
+- Audit RBAC.
+- Audit API.
+- Buat database migration.
+- Siapkan struktur modul baru.
+- Siapkan integration contracts.
+
+Deliverable: sistem siap dikembangkan.
+
+## SPRINT 2 — Supplier & Procurement
+
+- Supplier Master.
+- Supplier Item Catalog.
+- Purchase Requisition.
+- Purchase Approval.
+- Purchase Order.
+- Procurement Reports.
+
+Deliverable: Procurement Module.
+
+## SPRINT 3 — Goods Receiving & Warehouse
+
+- Goods Receipt.
+- Warehouse Master.
+- Warehouse Location.
+- Receiving Inspection.
+- Stock Ledger Integration.
+
+Deliverable: Warehouse Foundation.
+
+## SPRINT 4 — Advanced Inventory
+
+- Batch Management.
+- Expiry Management.
+- FIFO/FEFO.
+- Stock Transfer.
+- Stock Opname.
+- Stock Adjustment.
+- Stock Ledger.
+- Inventory Reports.
+
+Deliverable: Inventory Management Module.
+
+## SPRINT 5 — Waste & Replenishment
+
+- Waste Recording.
+- Waste Approval.
+- Reorder Point.
+- Replenishment Recommendation.
+- Stock Variance.
+- Inventory Dashboard.
+
+Deliverable: Inventory Control Module.
+
+## SPRINT 6 — Simple Production
+
+- Production BOM.
+- Production Order.
+- Material Issue.
+- Production Batch.
+- Yield.
+- Production Output.
+- Production Waste.
+- Quality Inspection.
+
+Deliverable: Simple Production Module.
+
+## SPRINT 7 — HRIS & Workforce
+
+- Employee Master.
+- Employee Profile.
+- Shift Template.
+- Shift Scheduling.
+- Attendance.
+- Leave Request.
+- Workforce Reports.
+
+Deliverable: HRIS & Workforce Module.
+
+## SPRINT 8 — Workflow & Operational Checklist
+
+- Approval Engine.
+- Approval Center.
+- Task Center.
+- Notification Center.
+- Operational Checklist.
+- Escalation.
+- Approval History.
+
+Deliverable: Operational Workflow Module.
+
+## SPRINT 9 — Integration, Dashboard & Testing
+
+- Integrasi semua modul.
+- Dashboard Owner.
+- Dashboard Procurement.
+- Dashboard Inventory.
+- Dashboard HR.
+- Dashboard Operational.
+- Integration Testing.
+- Security Testing.
+- UAT.
+- Bug Fixing.
+- Documentation.
+- Deployment.
+
+Deliverable: FnB Coffee BOS Phase 2 Operational Control.
+
+Sprint merupakan pembagian kerja teknis. Durasi setiap sprint ditentukan setelah audit kapasitas tim dan kondisi aplikasi Tahap 1.
+
+---
+
+# 21. DEFINITION OF DONE
+
+Tahap 2 hanya dinyatakan selesai apabila seluruh persyaratan berikut terpenuhi.
+
+## Procurement
+
+- Supplier Master berjalan.
+- PR dapat dibuat.
+- PR dapat disetujui.
+- PO dapat diterbitkan.
+- Goods Receipt dapat dilakukan.
+- Partial Receiving berjalan.
+- Procurement Reports berjalan.
+
+## Inventory
+
+- Stock Ledger berjalan.
+- Stock Balance akurat.
+- Batch Tracking berjalan.
+- Expiry Management berjalan.
+- FEFO berjalan.
+- Stock Transfer berjalan.
+- Stock Opname berjalan.
+- Adjustment menggunakan approval.
+- Waste tercatat.
+- Reorder Recommendation berjalan.
+
+## Production
+
+- Production BOM berjalan.
+- Production Order berjalan.
+- Material Consumption tercatat.
+- Production Batch terbentuk.
+- Yield dapat dihitung.
+- Finished Goods masuk inventory.
+- QC dan batch release berjalan.
+
+## HRIS & Workforce
+
+- Employee Master berjalan.
+- Shift Scheduling berjalan.
+- Attendance berjalan.
+- Leave Request berjalan.
+- HR Reports berjalan.
+
+## Workflow
+
+- Approval Center berjalan.
+- Approval History berjalan.
+- Permission berjalan.
+- Notification berjalan.
+- Task Center berjalan.
+
+## Integration
+
+- Seluruh modul saling terhubung.
+- Tidak ada transaksi stok ganda.
+- Tidak ada data master duplikat yang tidak terkendali.
+- Audit Trail tersedia.
+- Hak akses outlet berfungsi.
+- Dashboard menggunakan data aktual.
+
+## Quality
+
+- Unit Testing lulus.
+- Integration Testing lulus.
+- Security Testing lulus.
+- UAT lulus.
+- Tidak ada bug kritis terbuka.
+- Backup dan recovery diuji.
+- Dokumentasi tersedia.
+
+---
+
+# 22. IMPLEMENTATION ACCEPTANCE CRITERIA
+
+Gunakan kriteria keberhasilan dari blueprint sebagai dasar evaluasi.
+
+1. Persentase pembelian yang menggunakan PO meningkat dan dapat diukur.
+2. Akurasi stok mencapai target yang disetujui manajemen.
+3. Seluruh pergerakan stok dapat ditelusuri.
+4. Waste dan shrinkage dapat diukur secara otomatis.
+5. Approval berjalan sesuai SLA.
+6. Penggunaan modul inti diterapkan di seluruh outlet dalam cakupan rollout.
+7. KPI inventori dapat dihitung otomatis.
+8. Manajemen dapat memantau pengendalian operasional melalui dashboard.
+
+Target angka harus ditetapkan berdasarkan baseline dan kondisi nyata perusahaan, bukan dibuat secara sembarangan.
+
+---
+
+# 23. FINAL DEVELOPMENT DELIVERABLES
+
+Pada akhir Tahap 2, hasil pekerjaan wajib mencakup:
+
+1. Procurement Module.
+2. Supplier Management.
+3. Purchase Requisition.
+4. Purchase Order.
+5. Goods Receipt.
+6. Warehouse Management.
+7. Advanced Inventory Management.
+8. Stock Ledger.
+9. Batch & Expiry Management.
+10. Stock Transfer.
+11. Stock Opname.
+12. Waste Management.
+13. Replenishment.
+14. Simple Production Management.
+15. Quality Inspection.
+16. HRIS Basic.
+17. Workforce Management.
+18. Shift Management.
+19. Attendance Management.
+20. Approval Workflow Engine.
+21. Task Management.
+22. Notification Center.
+23. Operational Checklist.
+24. Owner Operational Dashboard.
+25. Procurement Dashboard.
+26. Inventory Dashboard.
+27. HR Dashboard.
+28. API Documentation.
+29. Database Documentation.
+30. User Guide.
+31. Test Report.
+32. Deployment Documentation.
+
+---
+
+# 24. CARA AI DEVELOPER BEKERJA
+
+Ikuti aturan kerja berikut.
+
+**Jangan langsung menulis seluruh source code sekaligus.**
+
+Mulailah dengan:
+
+1. Audit aplikasi Tahap 1.
+2. Identifikasi fitur yang sudah tersedia.
+3. Identifikasi fitur yang perlu diperluas.
+4. Identifikasi fitur yang belum tersedia.
+5. Buat implementation plan.
+6. Buat database migration plan.
+7. Buat dependency map.
+8. Buat sprint backlog.
+
+Setelah itu mulai implementasi secara bertahap.
+
+Untuk setiap sprint:
+
+- Jelaskan tujuan.
+- Tunjukkan file yang akan dibuat atau diubah.
+- Implementasikan backend.
+- Implementasikan frontend.
+- Implementasikan database.
+- Hubungkan API.
+- Terapkan permission.
+- Jalankan testing.
+- Perbaiki bug.
+- Dokumentasikan hasil.
+
+Jangan mengklaim fitur selesai apabila hanya tampilan frontend yang sudah dibuat.
+
+Setiap tombol harus memiliki fungsi nyata.
+
+Setiap form harus dapat menyimpan data.
+
+Setiap tabel harus membaca data aktual.
+
+Setiap laporan harus berasal dari transaksi sebenarnya.
+
+Setiap approval harus menjalankan workflow yang benar.
+
+Setiap perubahan stok harus menghasilkan pencatatan ledger yang benar.
+
+---
+
+# 25. PERINTAH EKSEKUSI
+
+Sekarang mulai pekerjaan **PHASE 2 — OPERATIONAL CONTROL**.
+
+Langkah pertama:
+
+Lakukan audit menyeluruh terhadap aplikasi FnB Coffee BOS hasil Tahap 1.
+
+Kemudian tampilkan:
+
+1. Ringkasan kondisi aplikasi.
+2. Daftar modul yang sudah selesai.
+3. Daftar modul yang perlu diperbaiki.
+4. Daftar modul Tahap 2 yang belum tersedia.
+5. Database yang sudah tersedia.
+6. Struktur database yang perlu diperluas.
+7. Integrasi antar-modul.
+8. Risiko teknis.
+9. Rencana implementasi sembilan sprint.
+10. Prioritas pengerjaan.
+
+Setelah audit selesai, mulai Sprint 1.
+
+**PENTING:**
+
+Jangan mengulang Tahap 1.
+
+Jangan membangun aplikasi dari nol.
+
+Jangan menghapus fitur yang sudah berjalan.
+
+Jangan melompat ke Tahap 3 sebelum Tahap 2 memenuhi Definition of Done.
+
+Bangun sistem yang benar-benar dapat digunakan dalam operasional bisnis coffee shop, bukan sekadar prototype atau dashboard visual.
+
+---
+
+# END OF MASTER PROMPT
+# FN&B COFFEE BOS — PHASE 2 OPERATIONAL CONTROL

@@ -1,0 +1,207 @@
+import type { Phase2BusinessRule, Phase2Kpi } from '../../types/phase2';
+
+export const PHASE2_BUSINESS_RULES: Phase2BusinessRule[] = [
+  {
+    id: 'BR-PRC-001', domain: 'Procurement', name: 'Otorisasi PO Sesuai Matriks Kewenangan',
+    description: 'Purchase order yang melewati batas persetujuan wajib mendapatkan approval sesuai matriks kewenangan konfigurabel manajemen.',
+    trigger: 'Submit PO', condition: 'total_po_idr > limit_role_konfigurasi',
+    systemAction: 'Tahan status Pending Approval dan blokir pengiriman ke supplier.',
+    role: 'Procurement Staff', approval: 'Sesuai hierarki Approval Matrix',
+    exception: 'Emergency PO dengan persetujuan GM/Owner & tanda khusus.', auditReq: 'Catat approver, timestamp, nilai IDR & histori revisi.',
+  },
+  {
+    id: 'BR-PRC-002', domain: 'Procurement', name: 'Hanya Supplier Terverifikasi',
+    description: 'PO hanya dapat diterbitkan ke supplier berstatus Active yang telah diverifikasi legalitas dan rekening banknya oleh Finance.',
+    trigger: 'Pemilihan supplier di PO', condition: 'supplier.status != Active OR bank_verified == false',
+    systemAction: 'Blokir penyimpanan PO aktif.', role: 'Procurement Staff',
+    approval: 'Procurement Manager & Finance', exception: 'Supplier sementara 1x pakai dengan izin GM.',
+    auditReq: 'Simpan log perubahan rekening bank & status vendor.',
+  },
+  {
+    id: 'BR-PRC-003', domain: 'Procurement', name: 'Deteksi Duplikasi Pembelian & Variance Harga',
+    description: 'Sistem mendeteksi PR/PO ganda untuk item & outlet yang sama serta kenaikan harga di atas toleransi kontrak.',
+    trigger: 'Save/Submit PR atau PO', condition: 'po_price > last_price * (1 + tol) OR duplicate_item_open == true',
+    systemAction: 'Tampilkan peringatan keras & wajibkan Purchase Price Exception Approval.',
+    role: 'Procurement Staff', approval: 'Procurement Manager / GM', exception: 'Harga pasar musiman dengan lampiran bukti pasar.',
+    auditReq: 'Log selisih harga IDR, pembanding harga, & alasan persetujuan.',
+  },
+  {
+    id: 'BR-PRC-004', domain: 'Procurement', name: 'Larangan Penerimaan Tanpa PO Sah',
+    description: 'Barang tidak boleh diterima ke gudang/outlet tanpa referensi PO berstatus Approved.',
+    trigger: 'Input Goods Receipt (GRN)', condition: 'po_id IS NULL OR po.status != Approved',
+    systemAction: 'Blokir konfirmasi GRN standar.', role: 'Warehouse Staff',
+    approval: 'Ops/GM Exception Approval', exception: 'Bahan segar darurat harian dengan plafon kas kecil.',
+    auditReq: 'Flag GRN exception & tampilkan di alert dashboard.',
+  },
+  {
+    id: 'BR-WHS-001', domain: 'Warehouse', name: 'Penempatan Lokasi & Suhu Wajib',
+    description: 'Setiap barang masuk wajib ditempatkan pada zona penyimpanan sesuai persyaratan suhu item.',
+    trigger: 'Konfirmasi Putaway', condition: 'zone.temp_type != item.storage_req',
+    systemAction: 'Tampilkan peringatan kesalahan zona & blokir konfirmasi salah suhu.',
+    role: 'Warehouse Staff', approval: 'Warehouse Supervisor', exception: 'Overflow darurat tercatat maksimal 24 jam.',
+    auditReq: 'Riwayat bin_location & timestamp perpindahan.',
+  },
+  {
+    id: 'BR-WHS-002', domain: 'Warehouse', name: 'Pencatatan Ganda Stock Transfer',
+    description: 'Transfer antar lokasi wajib tercatat sebagai keluar di gudang asal (In-Transit) dan baru masuk di tujuan setelah konfirmasi fisik.',
+    trigger: 'Dispatch & Receive Stock Transfer', condition: 'transfer.status == In-Transit',
+    systemAction: 'Simpan saldo terpisah In-Transit agar total aset stok perusahaan tetap akurat.',
+    role: 'Warehouse Staff & Store Receiver', approval: 'Ops/WH Manager jika ada selisih',
+    exception: 'Selisih hilang/rusak di perjalanan masuk ke tiket investigasi.', auditReq: 'Dua timestamp & dua identitas pengirim/penerima.',
+  },
+  {
+    id: 'BR-INV-001', domain: 'Inventory', name: 'Blokir Batch Kedaluwarsa (FEFO)',
+    description: 'Sistem tidak mengizinkan stok batch kedaluwarsa digunakan untuk transaksi operasional normal.',
+    trigger: 'Picking, Transfer, Production Issue, POS Consumption', condition: 'batch.expiry_date < CURRENT_DATE',
+    systemAction: 'Otomatis ubah status batch ke Expired & blokir pemilihan.',
+    role: 'Sistem / Warehouse / Barista', approval: 'Store Manager untuk pemusnahan ke Expired Waste',
+    exception: 'Tidak ada pengecualian untuk keamanan pangan.', auditReq: 'Catat seluruh upaya penggunaan & waktu pemusnahan.',
+  },
+  {
+    id: 'BR-INV-002', domain: 'Inventory', name: 'Alasan & Audit Wajib Stock Adjustment',
+    description: 'Setiap stock adjustment wajib memiliki alasan, dokumen rujukan, dan jejak audit; saldo Stock Ledger dilarang ditimpa langsung.',
+    trigger: 'Submit Stock Adjustment', condition: 'reason_code IS NULL OR reference_doc IS NULL',
+    systemAction: 'Blokir posting & buat baris koreksi append-only baru setelah disetujui.',
+    role: 'Inventory Controller', approval: 'Independen sesuai parameter nilai IDR',
+    exception: 'Tidak ada.', auditReq: 'Nilai sebelum, delta, sesudah, alasan, pengaju & penyetuju.',
+  },
+  {
+    id: 'BR-INV-003', domain: 'Inventory', name: 'Konsistensi Konversi UOM & Batch',
+    description: 'Semua transaksi stok wajib disimpan dalam satuan dasar (base_uom) setelah konversi otomatis dari satuan beli.',
+    trigger: 'Posting ke stock_ledger', condition: 'uom_conversion_factor <= 0',
+    systemAction: 'Blokir transaksi hingga faktor konversi valid.',
+    role: 'Inventory Admin', approval: 'Warehouse Manager untuk ubah UOM',
+    exception: 'Tidak ada.', auditReq: 'Simpan qty input, uom input, & qty base yang diposting.',
+  },
+  {
+    id: 'BR-PRO-001', domain: 'Production', name: 'Wajib Versi Resep Aktif & Disetujui',
+    description: 'Production Order dan pemotongan resep POS hanya boleh memakai versi resep berstatus Approved & dalam tanggal efektif.',
+    trigger: 'Create Production Order / Sales Sync', condition: 'recipe_version.status != Approved',
+    systemAction: 'Blokir eksekusi produksi untuk resep draft.', role: 'Production Staff / Sistem',
+    approval: 'QA / Manager', exception: 'Uji coba R&D dicatat di kategori waste/R&D terpisah.',
+    auditReq: 'Simpan ID versi resep pada setiap production_order & konsumsi.',
+  },
+  {
+    id: 'BR-PRO-002', domain: 'Production', name: 'Quality Check Sebelum Masuk Stok Jadi',
+    description: 'Output produksi baru sah menjadi saldo barang jadi setelah lulus Quality Check.',
+    trigger: 'Finished Goods Receipt', condition: 'qc_status != Passed',
+    systemAction: 'Arahkan batch gagal ke modul Waste Record.', role: 'QC / Head Barista',
+    approval: 'Production Manager', exception: 'Rework terkontrol bila diizinkan standar pangan.',
+    auditReq: 'Catat nilai yield aktual vs standar & nama pemeriksa QC.',
+  },
+  {
+    id: 'BR-WST-001', domain: 'Waste', name: 'Kelengkapan Data & Biaya Waste',
+    description: 'Setiap pencatatan waste wajib mencatat kategori (dari 9 tipe), jumlah, satuan, alasan, outlet, karyawan, dan nilai biaya (IDR).',
+    trigger: 'Submit Waste Record', condition: 'category IS NULL OR qty <= 0 OR reason IS NULL',
+    systemAction: 'Blokir pengiriman & hitung otomatis estimasi rupiah biaya.',
+    role: 'Barista / Kitchen / WH Staff', approval: 'Supervisor / Store / Ops Manager',
+    exception: 'Foto wajib pada item bernilai/kedaluwarsa sesuai parameter kebijakan.',
+    auditReq: 'Foto bukti, ID pencatat, approver & referensi stock_ledger.',
+  },
+  {
+    id: 'BR-OPS-001', domain: 'Operations', name: 'Eskalasi Checklist Gagal & Corrective Action',
+    description: 'Item checklist kritis yang gagal atau melewati tenggat waktu wajib otomatis memicu tiket Corrective Action.',
+    trigger: 'Submit Checklist Fail / Lewat Due Time', condition: 'item.is_critical == true AND result == Fail',
+    systemAction: 'Buat tiket corrective_action otomatis & kirim alert ke atasan.',
+    role: 'Shift Supervisor / Store Manager', approval: 'Verifikasi atasan sebelum status Closed',
+    exception: 'Tidak ada.', auditReq: 'Foto sebelum/sesudah, waktu terlambat & penutupan isu.',
+  },
+  {
+    id: 'BR-HR-001', domain: 'Human Resources', name: 'Sinkronisasi Status Karyawan & Akses Sistem',
+    description: 'Karyawan hanya dapat dijadwalkan & mengakses sistem bila status aktif di Employee Master.',
+    trigger: 'Perubahan status karyawan menjadi Resign/Terminated', condition: 'employee.status != Active',
+    systemAction: 'Otomatis nonaktifkan akun login & hapus dari pilihan roster masa depan.',
+    role: 'HR Staff / Sistem', approval: 'HR Manager', exception: 'Tidak ada.',
+    auditReq: 'Timestamp nonaktif akun & log pencabutan akses.',
+  },
+  {
+    id: 'BR-SHF-001', domain: 'Shift Management', name: 'Deteksi Konflik & Koreksi Absensi Berizin',
+    description: 'Sistem mencegah penjadwalan ganda pada jam bertumpuk; perubahan absensi manual wajib melalui approval.',
+    trigger: 'Publish Schedule / Attendance Correction', condition: 'overlap_shift == true OR manual_edit == true',
+    systemAction: 'Blokir jadwal bentrok; arahkan koreksi absensi ke workflow.',
+    role: 'Store Manager / HR', approval: 'Store Manager / HR Staff',
+    exception: 'Kebijakan jam kerja/istirahat merujuk [VALIDASI] UU Ketenagakerjaan RI.',
+    auditReq: 'Simpan jam asli vs jam koreksi beserta alasan.',
+  },
+  {
+    id: 'BR-SHF-002', domain: 'Shift Management', name: 'Persetujuan Wajib Lembur',
+    description: 'Jam lembur hanya diakui sebagai jam lembur resmi jika mendapat persetujuan sebelum pelaksanaan (atau H+1 darurat).',
+    trigger: 'Overtime Request / Clock Out melebihi jadwal', condition: 'actual_end > shift_end + grace',
+    systemAction: 'Tandai jam kelebihan sebagai Pending Overtime Approval.',
+    role: 'Karyawan / Store Manager', approval: 'Ops / HR Manager [VALIDASI aturan]',
+    exception: 'Lembur darurat operasional wajib justifikasi tertulis H+1.',
+    auditReq: 'Perbandingan durasi diajukan vs durasi aktual.',
+  },
+  {
+    id: 'BR-WFL-001', domain: 'Workflow', name: 'Larangan Persetujuan Diri Sendiri (No Self-Approval)',
+    description: 'Pengaju tidak boleh menyetujui permintaannya sendiri apabila workflow mensyaratkan persetujuan independen.',
+    trigger: 'Aksi Approve', condition: 'request.requester_id == action.approver_id',
+    systemAction: 'Blokir tombol Approve & catat upaya pelanggaran.',
+    role: 'Seluruh Approver', approval: 'Dialihkan ke atasan langsung',
+    exception: 'Tidak berlaku untuk catatan mandiri non-risiko.', auditReq: 'Log penolakan sistem atas percobaan self-approval.',
+  },
+  {
+    id: 'BR-WFL-002', domain: 'Workflow', name: 'Eskalasi Otomatis SLA & Alasan Penolakan',
+    description: 'Penolakan wajib disertai alasan tertulis; permintaan yang melewati batas SLA otomatis dieskalasikan ke jenjang berikutnya.',
+    trigger: 'Reject Action / Timer SLA habis', condition: 'reject_reason == empty OR now > due_sla',
+    systemAction: 'Tolak klik Reject kosong; kirim notifikasi eskalasi otomatis.',
+    role: 'Approver / Sistem', approval: 'Atasan / Delegasi resmi',
+    exception: 'Delegasi sementara tercatat dengan tanggal mulai & berakhir.', auditReq: 'Simpan SLA target vs waktu keputusan aktual.',
+  },
+];
+
+export const PHASE2_KPIS: Phase2Kpi[] = [
+  // Procurement (6)
+  { id: 'KPI-PRC-001', category: 'Procurement', name: 'Purchase Order Compliance', definition: 'Persentase nilai/jumlah pembelian yang melalui PO resmi yang disetujui.', objective: 'Menekan pembelian liar tanpa otorisasi.', formula: '(Pembelian dengan PO Approved ÷ Total Pembelian) × 100%', unit: '%', dataSource: 'purchase_orders, goods_receipts', frequency: 'Bulanan', target: '[ASUMSI — tetapkan pasca-baseline]', threshold: 'Di bawah baseline → investigasi', owner: 'Procurement Manager', dashboard: 'Owner / Ops' },
+  { id: 'KPI-PRC-002', category: 'Procurement', name: 'Purchase Price Variance', definition: 'Selisih antara harga beli aktual pada PO dibanding harga standar/kontrak.', objective: 'Mengendalikan lonjakan biaya bahan baku.', formula: '((Harga Aktual − Harga Standar) ÷ Harga Standar) × 100%', unit: '% / IDR', dataSource: 'purchase_order_items, supplier_prices', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Kenaikan di atas toleransi kebijakan', owner: 'Procurement Manager', dashboard: 'Owner / Ops' },
+  { id: 'KPI-PRC-003', category: 'Procurement', name: 'Supplier Delivery Performance', definition: 'Persentase pengiriman supplier yang tiba tepat waktu dan lengkap (OTIF).', objective: 'Menjaga kontinuitas ketersediaan bahan outlet.', formula: '(Pengiriman Tepat Waktu & Lengkap ÷ Total PO Diterima) × 100%', unit: '%', dataSource: 'purchase_orders, goods_receipts', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Evaluasi ulang vendor bila turun', owner: 'Procurement Manager', dashboard: 'Ops Manager' },
+  { id: 'KPI-PRC-004', category: 'Procurement', name: 'Supplier Quality Rate', definition: 'Persentase barang diterima yang lolos uji mutu tanpa retur/kerusakan.', objective: 'Menjaga mutu bahan baku dan konsistensi kopi.', formula: '(Qty Lulus Inspeksi ÷ Total Qty Dikirim) × 100%', unit: '%', dataSource: 'goods_receipt_items, purchase_returns', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Tinjau ulang status supplier', owner: 'Warehouse / QA', dashboard: 'Ops Manager' },
+  { id: 'KPI-PRC-005', category: 'Procurement', name: 'Purchase Lead Time', definition: 'Rata-rata waktu dari PO disetujui hingga barang diterima di gudang/outlet.', objective: 'Dasar perhitungan reorder point & safety stock.', formula: 'AVG(grn_date − po_approved_date)', unit: 'Hari', dataSource: 'purchase_orders, goods_receipts', frequency: 'Bulanan', target: '[ASUMSI — per kategori item]', threshold: 'Melebihi SLA kontrak supplier', owner: 'Procurement Staff', dashboard: 'Ops Manager' },
+  { id: 'KPI-PRC-006', category: 'Procurement', name: 'Emergency Purchase Rate', definition: 'Persentase transaksi pembelian mendadak di luar jadwal perencanaan.', objective: 'Mengukur kualitas perencanaan stok & disiplin PR.', formula: '(Jumlah PO Urgent ÷ Total PO) × 100%', unit: '%', dataSource: 'purchase_orders', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Lonjakan menandakan reorder point salah', owner: 'Procurement / Ops', dashboard: 'Owner / Ops' },
+
+  // Inventory (7)
+  { id: 'KPI-INV-001', category: 'Inventory', name: 'Inventory Accuracy', definition: 'Tingkat kesesuaian fisik hasil stock opname terhadap saldo Stock Ledger.', objective: 'Menjamin keandalan data stok untuk keputusan pembelian.', formula: '(1 − |Fisik − Sistem| ÷ Sistem) × 100%', unit: '%', dataSource: 'stock_counts, stock_ledger', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Selisih besar wajib recount & audit', owner: 'Inventory Controller', dashboard: 'Owner / Ops / Store' },
+  { id: 'KPI-INV-002', category: 'Inventory', name: 'Stock Variance Rate', definition: 'Persentase nilai selisih antara stok aktual opname dan stok teoritis.', objective: 'Mendeteksi kebocoran, salah takar, atau pencurian.', formula: '(Nilai |Aktual − Teoritis| ÷ Nilai Stok Teoritis) × 100%', unit: '% / IDR', dataSource: 'stock_counts, stock_ledger', frequency: 'Mingguan/Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Pemicu investigasi variance 10 langkah', owner: 'Ops / Finance', dashboard: 'Owner / Ops / Store' },
+  { id: 'KPI-INV-003', category: 'Inventory', name: 'Stockout Rate', definition: 'Persentase kejadian item kritis kosong sehingga menghambat penjualan menu.', objective: 'Mencegah kehilangan omzet akibat kehabisan bahan.', formula: '(Kejadian Item Kritis Kosong ÷ Total SKU Aktif × Hari) × 100%', unit: '%', dataSource: 'stock_ledger, POS sold-out', frequency: 'Mingguan', target: '[ASUMSI — menunggu baseline]', threshold: 'Menu unggulan sold-out → alert', owner: 'Store / WH Manager', dashboard: 'Ops / Store' },
+  { id: 'KPI-INV-004', category: 'Inventory', name: 'Inventory Turnover', definition: 'Seberapa sering persediaan habis dan berganti dalam satu periode.', objective: 'Mencegah modal kerja menumpuk pada stok diam.', formula: 'COGS Periode ÷ Rata-rata Nilai Persediaan', unit: 'Kali (x)', dataSource: 'stock_ledger', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Penurunan menandakan overstock', owner: 'Inventory / Finance', dashboard: 'Owner' },
+  { id: 'KPI-INV-005', category: 'Inventory', name: 'Expired Stock Rate', definition: 'Persentase nilai stok yang melewati tanggal kedaluwarsa dibanding total nilai stok.', objective: 'Mengukur efektivitas disiplin FEFO.', formula: '(Nilai Batch Kedaluwarsa ÷ Total Nilai Persediaan) × 100%', unit: '% / IDR', dataSource: 'inventory_batches, waste_records', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Alert H-7/H-3 sebelum expiry', owner: 'Warehouse / Store Mgr', dashboard: 'Owner / Ops' },
+  { id: 'KPI-INV-006', category: 'Inventory', name: 'Slow Moving Inventory', definition: 'Nilai barang yang tidak bergerak melebihi umur simpan/ambang hari yang ditentukan.', objective: 'Mencegah dead stock & kerugian kedaluwarsa.', formula: 'Σ Nilai Item Tanpa Mutasi Keluar > N Hari', unit: 'IDR / %', dataSource: 'stock_ledger', frequency: 'Bulanan', target: '[ASUMSI — ambang N hari]', threshold: 'Evaluasi promo atau penghentian beli', owner: 'Warehouse Manager', dashboard: 'Ops Manager' },
+  { id: 'KPI-INV-007', category: 'Inventory', name: 'Inventory Value', definition: 'Total nilai rupiah seluruh persediaan aktif di gudang pusat & outlet.', objective: 'Memantau besaran modal kerja yang mengendap di stok.', formula: 'Σ (Qty Saldo × Unit Cost IDR)', unit: 'IDR', dataSource: 'stock_ledger, inventory_batches', frequency: 'Harian/Mingguan', target: '[ASUMSI — sesuai modal kerja]', threshold: 'Melebihi pagu stok maksimum', owner: 'Finance / Inventory', dashboard: 'Owner' },
+
+  // Warehouse (4)
+  { id: 'KPI-WHS-001', category: 'Warehouse', name: 'Goods Receiving Accuracy', definition: 'Persentase penerimaan GRN yang bebas dari kesalahan input jumlah/batch/expiry.', objective: 'Menjamin keakuratan data di pintu masuk stok.', formula: '(GRN Tanpa Revisi/Selisih ÷ Total GRN) × 100%', unit: '%', dataSource: 'goods_receipts', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Selisih berulang → pelatihan receiver', owner: 'Warehouse Manager', dashboard: 'Ops Manager' },
+  { id: 'KPI-WHS-002', category: 'Warehouse', name: 'Warehouse Picking Accuracy', definition: 'Persentase pengambilan barang (item & batch FEFO) yang sesuai instruksi.', objective: 'Menghindari salah kirim ke outlet atau produksi.', formula: '(Pick Sesuai Dokumen ÷ Total Baris Pick) × 100%', unit: '%', dataSource: 'stock_transfers, stock_ledger', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Cek ulang proses labeling bin', owner: 'Warehouse Manager', dashboard: 'Ops Manager' },
+  { id: 'KPI-WHS-003', category: 'Warehouse', name: 'Stock Transfer Accuracy', definition: 'Persentase transfer antar lokasi yang diterima sama persis dengan jumlah dikirim.', objective: 'Mencegah kehilangan barang dalam perjalanan.', formula: '(Transfer Tanpa Discrepancy ÷ Total Transfer) × 100%', unit: '%', dataSource: 'stock_transfers', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Investigasi kurir/outlet terkait', owner: 'Warehouse / Ops', dashboard: 'Ops Manager' },
+  { id: 'KPI-WHS-004', category: 'Warehouse', name: 'Warehouse Processing Time', definition: 'Rata-rata waktu sejak barang tiba hingga putaway selesai (atau PR ke kirim).', objective: 'Menjaga kecepatan layanan gudang pusat.', formula: 'AVG(putaway_completed_at − arrived_at)', unit: 'Jam / Menit', dataSource: 'goods_receipts, stock_transfers', frequency: 'Mingguan', target: '[ASUMSI — menunggu baseline]', threshold: 'Antrean menumpuk di area dock', owner: 'Warehouse Manager', dashboard: 'Ops Manager' },
+
+  // Production (4)
+  { id: 'KPI-PRO-001', category: 'Production', name: 'Production Yield', definition: 'Rasio hasil jadi aktual dibanding target output resep standar.', objective: 'Mengukur efisiensi proses produksi batch.', formula: '(Actual Output ÷ Expected Output) × 100%', unit: '%', dataSource: 'production_outputs, recipe_versions', frequency: 'Mingguan', target: '[ASUMSI — sesuai standar resep]', threshold: 'Susut berlebih → audit proses', owner: 'Production Manager', dashboard: 'Ops Manager' },
+  { id: 'KPI-PRO-002', category: 'Production', name: 'Production Variance', definition: 'Selisih antara pemakaian bahan aktual produksi dengan kebutuhan teoritis resep.', objective: 'Mencegah pemborosan/tumpahan tersembunyi di dapur.', formula: 'Aktual Konsumsi − Teoritis Resep', unit: 'Qty / IDR', dataSource: 'production_consumptions', frequency: 'Mingguan', target: '[ASUMSI — menunggu baseline]', threshold: 'Melewati toleransi gramasi', owner: 'Production Manager', dashboard: 'Ops Manager' },
+  { id: 'KPI-PRO-003', category: 'Production', name: 'Recipe Compliance', definition: 'Persentase batch/uji petik yang mematuhi versi resep & hasil QC lulus.', objective: 'Menjaga konsistensi rasa produk di semua cabang.', formula: '(Batch Lulus QC Sesuai Resep ÷ Total Batch) × 100%', unit: '%', dataSource: 'production_batches', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Gagal QC berulang → retraining', owner: 'QA / Production Mgr', dashboard: 'Ops Manager' },
+  { id: 'KPI-PRO-004', category: 'Production', name: 'Material Consumption Variance', definition: 'Perbandingan total bahan terpakai (POS + Produksi) vs pengurangan fisik opname.', objective: 'Kontrol biaya bahan menyeluruh.', formula: '(Konsumsi Aktual − Konsumsi Teoritis) ÷ Teoritis × 100%', unit: '%', dataSource: 'stock_ledger, stock_counts', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Eskalasi Finance & Ops', owner: 'Ops / Finance', dashboard: 'Owner / Ops' },
+
+  // Waste (4)
+  { id: 'KPI-WST-001', category: 'Waste', name: 'Waste Rate', definition: 'Nilai total waste tercatat dibandingkan terhadap Net Sales periode berjalan.', objective: 'Mengukur besarnya pemborosan operasional.', formula: '(Total Waste Cost ÷ Net Sales) × 100%', unit: '%', dataSource: 'waste_records, POS sales', frequency: 'Mingguan/Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Alert waste abnormal', owner: 'Store / Ops Manager', dashboard: 'Owner / Ops / Store' },
+  { id: 'KPI-WST-002', category: 'Waste', name: 'Waste Cost', definition: 'Total nilai rupiah seluruh 9 kategori waste yang telah disetujui.', objective: 'Visibilitas langsung kerugian bahan terbuang.', formula: 'Σ (waste_qty × unit_cost_idr)', unit: 'IDR', dataSource: 'waste_records', frequency: 'Mingguan/Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Melampaui pagu waste outlet', owner: 'Store Manager', dashboard: 'Owner / Ops / Store' },
+  { id: 'KPI-WST-003', category: 'Waste', name: 'Expired Waste Rate', definition: 'Proporsi waste yang disebabkan oleh barang kedaluwarsa terhadap total waste.', objective: 'Mengukur kualitas pemesanan & kepatuhan FEFO.', formula: '(Nilai Expired Waste ÷ Total Waste Cost) × 100%', unit: '%', dataSource: 'waste_records', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Evaluasi ulang par-stock & MOQ', owner: 'Warehouse / Store', dashboard: 'Owner / Ops' },
+  { id: 'KPI-WST-004', category: 'Waste', name: 'Production Waste Rate', definition: 'Proporsi bahan/hasil yang terbuang selama persiapan dan produksi.', objective: 'Meningkatkan keterampilan produksi & QC.', formula: '(Nilai Production Waste ÷ Nilai Input Produksi) × 100%', unit: '%', dataSource: 'waste_records, production_orders', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Cek alat & pelatihan tim', owner: 'Production Manager', dashboard: 'Ops Manager' },
+
+  // Operational (4)
+  { id: 'KPI-OPS-001', category: 'Operational', name: 'Checklist Compliance', definition: 'Persentase checklist operasional yang diselesaikan lengkap & tepat waktu.', objective: 'Menegakkan disiplin rutinitas pembukaan, kebersihan & food safety.', formula: '(Checklist Selesai Tepat Waktu ÷ Total Checklist Wajib) × 100%', unit: '%', dataSource: 'checklist_submissions', frequency: 'Mingguan', target: '[ASUMSI — menunggu baseline]', threshold: 'Item terlewat → notifikasi atasan', owner: 'Store Manager', dashboard: 'Owner / Ops / Store' },
+  { id: 'KPI-OPS-002', category: 'Operational', name: 'Operational SOP Compliance', definition: 'Skor kepatuhan pelaksanaan SOP berdasarkan inspeksi lapangan & audit.', objective: 'Menjamin operasional konsisten lintas outlet.', formula: '(Poin Patuh Audit ÷ Total Poin Audit) × 100%', unit: '%', dataSource: 'checklist_submissions, audit_logs', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Temuan kritis wajib tutup ≤24 jam', owner: 'Operations Manager', dashboard: 'Owner / Ops' },
+  { id: 'KPI-OPS-003', category: 'Operational', name: 'Corrective Action Closure Rate', definition: 'Persentase tiket tindakan korektif yang ditutup terverifikasi tepat tenggat.', objective: 'Memastikan temuan masalah benar-benar diselesaikan.', formula: '(CA Closed Tepat Waktu ÷ Total CA Jatuh Tempo) × 100%', unit: '%', dataSource: 'corrective_actions', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Aging tiket > tenggat → eskalasi', owner: 'Operations Manager', dashboard: 'Ops Manager' },
+  { id: 'KPI-OPS-004', category: 'Operational', name: 'Operational Incident Rate', definition: 'Jumlah insiden operasional/kerusakan alat/food safety per outlet per bulan.', objective: 'Mencegah gangguan layanan & risiko kesehatan.', formula: 'COUNT(Insiden Operasional) ÷ Jumlah Outlet', unit: 'Insiden/Outlet', dataSource: 'operational_alerts, corrective_actions', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Insiden kritis → lapor Owner', owner: 'Operations Manager', dashboard: 'Ops Manager' },
+
+  // HR & Workforce (5)
+  { id: 'KPI-HR-001', category: 'HR & Workforce', name: 'Attendance Rate', definition: 'Persentase kehadiran aktual karyawan terhadap total jadwal shift.', objective: 'Menjaga stabilitas tenaga kerja operasional.', formula: '(Shift Hadir ÷ Total Shift Dijadwalkan) × 100%', unit: '%', dataSource: 'attendance_records, shift_schedules', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Pola absen → pembinaan HR', owner: 'HR Manager', dashboard: 'Owner / Store' },
+  { id: 'KPI-HR-002', category: 'HR & Workforce', name: 'Absenteeism Rate', definition: 'Persentase ketidakhadiran tanpa jadwal cuti resmi.', objective: 'Mengurangi beban mendadak bagi tim yang hadir.', formula: '(Hari Absen Tanpa Izin/Mendadak ÷ Total Hari Jadwal) × 100%', unit: '%', dataSource: 'attendance_records', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Review disiplin per karyawan', owner: 'HR / Store Manager', dashboard: 'Ops / Store' },
+  { id: 'KPI-HR-003', category: 'HR & Workforce', name: 'Late Arrival Rate', definition: 'Persentase kejadian clock-in melewati toleransi jam mulai shift.', objective: 'Menjamin kesiapan pembukaan outlet tepat waktu.', formula: '(Shift Terlambat ÷ Total Shift Hadir) × 100%', unit: '%', dataSource: 'attendance_records', frequency: 'Mingguan/Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Keterlambatan berulang → SP [VALIDASI]', owner: 'Store Manager', dashboard: 'Store Manager' },
+  { id: 'KPI-HR-004', category: 'HR & Workforce', name: 'Shift Coverage Rate', definition: 'Persentase slot kebutuhan tenaga kerja per shift yang terisi lengkap.', objective: 'Menghindari antrean panjang akibat kekurangan barista.', formula: '(Slot Shift Terisi ÷ Total Slot Kebutuhan) × 100%', unit: '%', dataSource: 'shift_schedules', frequency: 'Mingguan', target: '[ASUMSI — menunggu baseline]', threshold: 'Jam sibuk kurang staf → alert', owner: 'Store Manager', dashboard: 'Store Manager' },
+  { id: 'KPI-HR-005', category: 'HR & Workforce', name: 'Overtime Rate', definition: 'Persentase jam lembur disetujui dibanding total jam kerja reguler.', objective: 'Mengendalikan biaya tenaga kerja & kelelahan tim.', formula: '(Jam Lembur Approved ÷ Total Jam Kerja) × 100%', unit: '%', dataSource: 'overtime_requests, attendance_records', frequency: 'Bulanan', target: '[ASUMSI — VALIDASI UU Ketenagakerjaan]', threshold: 'Melewati pagu jam lembur resmi', owner: 'HR / Ops Manager', dashboard: 'Owner / Ops' },
+
+  // Workflow (4)
+  { id: 'KPI-WFL-001', category: 'Workflow', name: 'Approval Turnaround Time', definition: 'Rata-rata durasi sejak permintaan dikirim hingga keputusan dibuat.', objective: 'Mencegah kemacetan operasional akibat lambatnya approval.', formula: 'AVG(decided_at − requested_at)', unit: 'Jam', dataSource: 'approval_requests, approval_actions', frequency: 'Mingguan', target: '[ASUMSI — sesuai SLA tiap tipe]', threshold: 'Mendekati batas SLA → pengingat', owner: 'General Manager', dashboard: 'Owner / Ops' },
+  { id: 'KPI-WFL-002', category: 'Workflow', name: 'Pending Approval', definition: 'Jumlah permintaan aktif yang masih menunggu keputusan approver.', objective: 'Memberikan visibilitas antrean keputusan saat ini.', formula: 'COUNT(approval_requests WHERE status = Pending)', unit: 'Dokumen', dataSource: 'approval_requests', frequency: 'Real-time', target: '0 melewati SLA', threshold: 'Alert bila lewat tenggat', owner: 'Setiap Approver', dashboard: 'Owner / Ops / Store' },
+  { id: 'KPI-WFL-003', category: 'Workflow', name: 'SLA Compliance', definition: 'Persentase keputusan approval yang diselesaikan dalam batas SLA.', objective: 'Menjaga kecepatan eksekusi lintas departemen.', formula: '(Keputusan ≤ SLA ÷ Total Keputusan) × 100%', unit: '%', dataSource: 'approval_requests', frequency: 'Bulanan', target: '[ASUMSI — menunggu baseline]', threshold: 'Evaluasi delegasi/limit bila rendah', owner: 'General Manager', dashboard: 'Owner' },
+  { id: 'KPI-WFL-004', category: 'Workflow', name: 'Approval Rejection Rate', definition: 'Persentase pengajuan yang ditolak karena tidak valid/tidak lengkap.', objective: 'Mengukur kualitas pengajuan & disiplin kepatuhan kebijakan.', formula: '(Permintaan Rejected ÷ Total Diputuskan) × 100%', unit: '%', dataSource: 'approval_actions', frequency: 'Bulanan', target: '[ASUMSI — pantau tren]', threshold: 'Tinggi → pelatihan pemohon/SOP', owner: 'General Manager', dashboard: 'Ops Manager' },
+];

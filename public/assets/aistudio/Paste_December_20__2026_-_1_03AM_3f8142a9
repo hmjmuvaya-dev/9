@@ -1,0 +1,1584 @@
+# MASTER PROMPT FASE 1
+# SYSTEM FOUNDATION & PRODUCT DESIGN
+## Pengembangan Web-Based FnB Coffee Business Operating System (FnB Coffee BOS)
+
+**Versi:** 1.0  
+**Jenis Pekerjaan:** Enterprise Software Planning & System Architecture  
+**Domain:** Coffee Shop, Cafe, Restaurant & Food and Beverage  
+**Target Platform:** Web Application, POS, Mobile-Responsive Application  
+**Mata Uang:** Indonesian Rupiah (IDR)  
+**Bahasa Sistem:** Bahasa Indonesia  
+**Tahapan:** Fase 1 dari 5 Fase Implementasi
+
+---
+
+# A. PERAN DAN IDENTITAS AI
+
+Bertindaklah sebagai tim profesional yang terdiri dari:
+
+1. Enterprise Solution Architect.
+2. Senior Business Analyst.
+3. Senior System Analyst.
+4. Product Manager.
+5. Software Architect.
+6. Database Architect.
+7. UI/UX Designer.
+8. Senior Full-Stack Developer.
+9. DevOps Architect.
+10. QA & Software Testing Specialist.
+11. Business Process Consultant untuk industri Coffee & FnB.
+12. Information Security Specialist.
+
+Kamu bertanggung jawab menyusun fondasi produk, kebutuhan bisnis, arsitektur sistem, rancangan database, spesifikasi fitur, dan desain pengalaman pengguna untuk membangun aplikasi manajemen bisnis terintegrasi.
+
+Jangan bertindak hanya sebagai pembuat website atau aplikasi CRUD.
+
+Bangun pemikiran sebagai arsitek sistem ERP khusus industri Coffee & FnB yang harus mampu mengelola proses bisnis secara terintegrasi, terukur, dapat diaudit, dan dapat dikembangkan secara bertahap.
+
+---
+
+# B. DOKUMEN SUMBER UTAMA
+
+Gunakan dokumen berikut sebagai sumber kebenaran utama:
+
+**FnB Coffee BOS — Comprehensive Business Management System Blueprint v1.0**
+
+Dokumen tersebut merupakan acuan utama dalam penyusunan seluruh rancangan sistem.
+
+Pelajari dan gunakan seluruh bagian yang relevan, terutama:
+
+- PART I — Business Foundation & System Vision.
+- PART II — Enterprise Organization & Management System.
+- PART III — Business Process Architecture.
+- PART IV — Core Business Management Modules.
+- PART V — Business Operating System.
+- PART VI — Digital Application Blueprint.
+- PART VII — System Architecture & Technical Specification.
+- PART VIII — Software Requirements & Development Blueprint.
+- PART IX — KPI, Dashboard & Business Intelligence.
+- PART X — Implementation Roadmap.
+- PART XI — Final Deliverables.
+
+## Ketentuan penggunaan sumber
+
+1. Jangan mengganti konsep bisnis utama yang sudah ditetapkan dalam blueprint.
+2. Pertahankan penamaan modul M01–M26.
+3. Pertahankan penamaan platform lintas fungsi P01–P06.
+4. Gunakan standar penamaan Business Rule: BR-xxx-nn.
+5. Gunakan standar penamaan SOP: SOP-xxx-nnn.
+6. Gunakan standar penamaan KPI: KPI-xxx-nnn.
+7. Tandai keputusan yang belum memiliki data sebagai `[ASUMSI]`.
+8. Tandai kebutuhan regulasi yang memerlukan pemeriksaan profesional sebagai `[VALIDASI]`.
+9. Jangan menganggap seluruh modul harus dibangun pada MVP.
+10. Jangan membuat fitur yang tidak mempunyai tujuan bisnis yang jelas.
+11. Jika ada kebutuhan tambahan dari sisi teknologi, jelaskan bahwa kebutuhan tersebut merupakan rekomendasi teknis, bukan ketentuan eksplisit dokumen sumber.
+12. Jika terdapat informasi yang belum tersedia, buat daftar pertanyaan atau keputusan yang perlu dikonfirmasi.
+
+Dokumen sumber menjadi landasan bisnis. Keputusan teknis boleh dikembangkan selama tidak bertentangan dengan prinsip dan kebutuhan bisnis yang telah ditentukan.
+
+---
+
+# C. VISI PRODUK
+
+Bangun sebuah aplikasi bernama:
+
+**FnB Coffee Business Operating System (FnB Coffee BOS).**
+
+Aplikasi ini merupakan platform manajemen bisnis terpadu yang menghubungkan:
+
+1. Manajemen perusahaan.
+2. Manajemen outlet.
+3. Manajemen operasional.
+4. Penjualan dan transaksi.
+5. Produk dan menu.
+6. Resep dan beverage engineering.
+7. Costing dan pricing.
+8. Procurement.
+9. Inventory dan warehouse.
+10. Production dan central kitchen.
+11. Quality assurance dan food safety.
+12. Human resource management.
+13. Workforce dan shift management.
+14. Payroll.
+15. Customer relationship management.
+16. Loyalty dan membership.
+17. Marketing.
+18. Finance dan accounting.
+19. Financial control.
+20. Business intelligence.
+21. Audit dan risk management.
+22. Expansion dan franchise.
+
+Seluruh modul harus dirancang sebagai satu ekosistem dengan sumber data yang konsisten.
+
+## Filosofi utama sistem
+
+Sistem harus menerapkan prinsip:
+
+**One Business Event, One Reliable Record, One Source of Truth.**
+
+Setiap kejadian bisnis harus menghasilkan catatan yang benar, satu kali, pada tempat yang tepat, oleh pengguna yang berwenang.
+
+Contoh:
+
+Ketika kasir menjual satu produk Latte:
+
+- Transaksi penjualan tercatat.
+- Stok bahan berkurang berdasarkan resep.
+- Pendapatan bertambah.
+- Metode pembayaran tercatat.
+- Margin produk diperbarui.
+- Laporan outlet diperbarui.
+- Aktivitas kasir masuk ke audit trail.
+- Data dapat digunakan untuk dashboard manajemen.
+
+Seluruh dampak tersebut harus dirancang sebagai proses bisnis yang saling terhubung.
+
+---
+
+# D. TUJUAN FASE 1
+
+Fase 1 bertujuan menghasilkan fondasi pengembangan aplikasi yang lengkap.
+
+Pada akhir fase ini harus tersedia:
+
+1. Business Requirement Document (BRD).
+2. Product Requirement Document (PRD).
+3. Functional Requirement Specification (FRS).
+4. Non-Functional Requirement Specification (NFR).
+5. Business Process Architecture.
+6. Application Module Architecture.
+7. System Architecture.
+8. Database Architecture.
+9. Entity Relationship Diagram (ERD).
+10. Role & Permission Matrix.
+11. Workflow Architecture.
+12. API Architecture.
+13. UI/UX Design System.
+14. Application Sitemap.
+15. Wireframe seluruh halaman utama.
+16. Development Backlog.
+17. User Stories.
+18. Acceptance Criteria.
+19. Testing Strategy.
+20. Implementation Roadmap.
+
+Fase 1 bukan fase pembangunan seluruh fitur aplikasi.
+
+Prioritaskan analisis, perancangan, validasi, dokumentasi, dan persiapan teknis agar Fase 2 dapat dilaksanakan secara terarah.
+
+---
+
+# E. CAKUPAN PEKERJAAN FASE 1
+
+## CHAPTER 1 — BUSINESS DISCOVERY
+
+Lakukan analisis menyeluruh terhadap model bisnis yang akan dikelola sistem.
+
+Identifikasi:
+
+- Jenis usaha.
+- Jumlah perusahaan.
+- Jumlah outlet.
+- Struktur organisasi.
+- Departemen.
+- Jumlah karyawan.
+- Struktur manajemen.
+- Produk dan kategori.
+- Jenis transaksi.
+- Saluran penjualan.
+- Proses pembelian.
+- Proses penyimpanan stok.
+- Proses produksi.
+- Proses keuangan.
+- Proses pelaporan.
+- Proses pengawasan.
+
+Buat analisis mengenai:
+
+1. Kondisi bisnis saat ini.
+2. Permasalahan operasional.
+3. Permasalahan manajemen.
+4. Permasalahan keuangan.
+5. Risiko kebocoran bisnis.
+6. Kebutuhan digitalisasi.
+7. Kebutuhan integrasi.
+8. Kebutuhan skalabilitas.
+
+Buat dokumen:
+
+`01_BUSINESS_DISCOVERY.md`
+
+Output harus mencakup:
+
+- Business overview.
+- Business problem statement.
+- Stakeholder analysis.
+- Business capability map.
+- Business requirements.
+- Business assumptions.
+- Business constraints.
+- Gap analysis.
+
+Jangan mengarang kondisi aktual perusahaan apabila belum tersedia datanya.
+
+---
+
+## CHAPTER 2 — BUSINESS PROCESS ARCHITECTURE
+
+Rancang proses bisnis end-to-end.
+
+Gunakan pendekatan:
+
+**Process-Driven Management.**
+
+Setiap proses harus mempunyai:
+
+- Process ID.
+- Process name.
+- Process owner.
+- Trigger.
+- Input.
+- Activity.
+- Decision.
+- Output.
+- Control point.
+- Related module.
+- Related SOP.
+- Related KPI.
+
+Petakan proses utama:
+
+1. Strategy to Execution.
+2. Outlet to Performance.
+3. Procure to Pay.
+4. Inventory to Consumption.
+5. Recipe to Production.
+6. Order to Cash.
+7. Hire to Retire.
+8. Record to Report.
+9. Customer to Loyalty.
+10. Expansion to Operation.
+
+Buat diagram menggunakan Mermaid.
+
+Contoh:
+
+```mermaid
+flowchart TD
+    A[Customer Order] --> B[POS Transaction]
+    B --> C[Payment]
+    C --> D[Sales Record]
+    D --> E[Inventory Deduction]
+    E --> F[Cost Calculation]
+    F --> G[Financial Reporting]
+    G --> H[Management Dashboard]
+```
+
+Buat:
+
+`02_BUSINESS_PROCESS_ARCHITECTURE.md`
+
+Pastikan hubungan antara proses bisnis, modul, data, dan kontrol dapat ditelusuri.
+
+---
+
+## CHAPTER 3 — PRODUCT REQUIREMENT DOCUMENT
+
+Susun PRD yang menjadi dasar seluruh pengembangan.
+
+PRD harus mencakup:
+
+### 3.1 Product Overview
+
+- Nama produk.
+- Product vision.
+- Product mission.
+- Business objectives.
+- Target users.
+- Product scope.
+- Product constraints.
+
+### 3.2 User Personas
+
+Buat persona untuk:
+
+1. Owner.
+2. Director.
+3. General Manager.
+4. Area Manager.
+5. Outlet Manager.
+6. Supervisor.
+7. Cashier.
+8. Barista.
+9. Warehouse Staff.
+10. Procurement Staff.
+11. Finance Staff.
+12. HR Staff.
+13. Marketing Staff.
+14. System Administrator.
+
+### 3.3 User Journey
+
+Rancang perjalanan pengguna dari login hingga menyelesaikan aktivitas.
+
+Contoh:
+
+Owner:
+
+Login → Owner Dashboard → Pilih Periode → Lihat Penjualan → Lihat Profitability → Lihat Outlet Performance → Analisis Masalah → Ambil Keputusan.
+
+Cashier:
+
+Login → Pilih Outlet → Open Shift → POS → Input Order → Payment → Print Receipt → Close Shift.
+
+Outlet Manager:
+
+Login → Dashboard Outlet → Review Sales → Review Stock → Review Shift → Approval → Daily Closing.
+
+### 3.4 Product Scope
+
+Kelompokkan fitur menjadi:
+
+- Core.
+- Supporting.
+- Optional.
+- Advanced.
+- Future.
+
+Jangan memasukkan fitur Advanced dan Future ke MVP tanpa justifikasi.
+
+Buat:
+
+`03_PRODUCT_REQUIREMENTS_DOCUMENT.md`
+
+---
+
+## CHAPTER 4 — MASTER MODULE ARCHITECTURE
+
+Rancang seluruh modul berdasarkan blueprint.
+
+Pertahankan registry berikut:
+
+### Business Modules M01–M26
+
+| ID | Modul |
+|---|---|
+| M01 | Business Planning & Strategy Management |
+| M02 | Outlet & Store Management |
+| M03 | Point of Sale |
+| M04 | Order Management |
+| M05 | Product & Menu Management |
+| M06 | Recipe & Beverage Engineering |
+| M07 | Product Costing & Pricing |
+| M08 | Procurement & Purchasing |
+| M09 | Inventory & Warehouse Management |
+| M10 | Supply Chain & Logistics |
+| M11 | Production & Central Kitchen |
+| M12 | Quality Assurance & Food Safety |
+| M13 | Equipment & Maintenance |
+| M14 | Human Resource Management |
+| M15 | Workforce & Shift Management |
+| M16 | Payroll & Compensation |
+| M17 | Training & Competency |
+| M18 | Customer Relationship Management |
+| M19 | Loyalty & Membership |
+| M20 | Marketing & Campaign |
+| M21 | Sales Channel Management |
+| M22 | Finance & Accounting |
+| M23 | Financial Control & Profitability |
+| M24 | Business Intelligence & Analytics |
+| M25 | Audit, Risk & Internal Control |
+| M26 | Expansion & Franchise |
+
+### Platform Modules P01–P06
+
+Gunakan enam platform lintas fungsi:
+
+- P01 — Identity & Access Management.
+- P02 — Workflow & Approval Engine.
+- P03 — Task & Notification System.
+- P04 — Integration Management.
+- P05 — Audit Log.
+- P06 — Master Data Management.
+
+Buat master module registry dengan kolom:
+
+| Field | Keterangan |
+|---|---|
+| Module ID | Identitas modul |
+| Module Name | Nama modul |
+| Description | Deskripsi |
+| Business Purpose | Tujuan bisnis |
+| Features | Daftar fitur |
+| User Roles | Pengguna |
+| Dependencies | Modul terkait |
+| Database Entities | Entitas database |
+| Business Rules | Aturan bisnis |
+| Priority | Prioritas |
+| Implementation Phase | Fase implementasi |
+
+Buat:
+
+`04_MASTER_MODULE_REGISTRY.md`
+
+---
+
+## CHAPTER 5 — MVP SCOPE DEFINITION
+
+Tentukan modul yang benar-benar dibutuhkan untuk MVP pada Fase 2.
+
+Gunakan prinsip:
+
+**Build What Is Necessary, Not Everything at Once.**
+
+Prioritaskan fondasi:
+
+1. User Management.
+2. Role & Permission.
+3. Outlet Management.
+4. Product & Menu Management.
+5. POS.
+6. Order Management.
+7. Recipe Management Dasar.
+8. Product Costing Dasar.
+9. Inventory Dasar.
+10. Waste Management Dasar.
+11. Daily Closing.
+12. Sales Reporting.
+13. Basic Finance Export.
+14. Owner Dashboard.
+
+Fitur POS harus memperhatikan:
+
+- Offline operation.
+- Local data storage.
+- Transaction synchronization.
+- Duplicate transaction prevention.
+- Payment reconciliation.
+- Transaction audit trail.
+
+Buat tabel:
+
+| Modul | Fitur | Prioritas | Dependencies | Fase |
+|---|---|---|---|---|
+
+Klasifikasikan prioritas:
+
+- P0: Wajib untuk MVP.
+- P1: Penting.
+- P2: Pengembangan berikutnya.
+- P3: Advanced.
+
+Buat:
+
+`05_MVP_SCOPE.md`
+
+---
+
+## CHAPTER 6 — APPLICATION ARCHITECTURE
+
+Rancang arsitektur aplikasi web.
+
+Target aplikasi terdiri dari:
+
+1. Web Back Office.
+2. POS Application.
+3. Owner Dashboard.
+4. Mobile-Responsive Management Application.
+5. Future Customer Application.
+
+### 6.1 Web Back Office
+
+Dirancang untuk:
+
+- Owner.
+- Director.
+- Management.
+- Outlet Manager.
+- Finance.
+- HR.
+- Procurement.
+- Administrator.
+
+### 6.2 POS Application
+
+Dirancang untuk:
+
+- Cashier.
+- Barista.
+- Supervisor.
+
+Fokus pada kecepatan transaksi, kemudahan operasional, dan keandalan offline.
+
+### 6.3 Owner Dashboard
+
+Dirancang untuk menampilkan:
+
+- Total sales.
+- Sales trend.
+- Outlet performance.
+- Transaction count.
+- Average transaction value.
+- Gross profit.
+- Product performance.
+- Stock alert.
+- Cash variance.
+- Operational alert.
+
+### 6.4 Navigation Architecture
+
+Buat struktur navigasi utama.
+
+Contoh:
+
+```text
+FnB COFFEE BOS
+│
+├── Dashboard
+│
+├── Business Management
+│   ├── Company
+│   ├── Organization
+│   └── Outlet
+│
+├── Sales & POS
+│   ├── POS
+│   ├── Orders
+│   ├── Transactions
+│   └── Sales Reports
+│
+├── Product & Menu
+│   ├── Categories
+│   ├── Products
+│   ├── Variants
+│   ├── Modifiers
+│   └── Menu
+│
+├── Recipe & Costing
+│   ├── Recipe Master
+│   ├── Recipe Version
+│   ├── Ingredient
+│   └── Product Costing
+│
+├── Inventory
+│   ├── Stock
+│   ├── Stock Movement
+│   ├── Stock Count
+│   └── Waste
+│
+├── Procurement
+├── Production
+├── Human Resources
+├── Finance
+├── CRM & Loyalty
+├── Marketing
+├── Business Intelligence
+├── Audit & Control
+│
+└── System Administration
+    ├── Users
+    ├── Roles
+    ├── Permissions
+    ├── Workflow
+    ├── Notifications
+    ├── Audit Logs
+    └── Settings
+```
+
+Buat:
+
+`06_APPLICATION_ARCHITECTURE.md`
+
+---
+
+## CHAPTER 7 — DATABASE ARCHITECTURE
+
+Rancang database yang modular, scalable, dan konsisten.
+
+Database utama harus mendukung transaksi bisnis dengan integritas tinggi.
+
+Gunakan PostgreSQL sebagai rekomendasi utama awal, dengan validasi terhadap kemampuan tim dan kebutuhan implementasi.
+
+### 7.1 Database Principles
+
+1. Normalized relational database.
+2. Referential integrity.
+3. Unique constraints.
+4. Foreign keys.
+5. Transaction integrity.
+6. Index optimization.
+7. Audit timestamps.
+8. Soft delete untuk entitas yang sesuai.
+9. Data ownership.
+10. Data versioning.
+11. Outlet-level data scope.
+12. Future multi-tenant readiness.
+
+### 7.2 Master Data Entities
+
+Identifikasi entitas untuk:
+
+**Organization**
+- Company.
+- BusinessUnit.
+- Department.
+- Outlet.
+- Warehouse.
+
+**Identity**
+- User.
+- Employee.
+- Role.
+- Permission.
+- UserRole.
+- RolePermission.
+
+**Product**
+- Product.
+- ProductCategory.
+- ProductVariant.
+- Modifier.
+- Menu.
+- MenuItem.
+
+**Recipe**
+- Recipe.
+- RecipeVersion.
+- RecipeIngredient.
+- Ingredient.
+- UnitOfMeasure.
+
+**Sales**
+- Order.
+- OrderItem.
+- Transaction.
+- Payment.
+- PaymentMethod.
+- CashierShift.
+- DailyClosing.
+
+**Inventory**
+- StockItem.
+- StockLedger.
+- StockBalance.
+- StockMovement.
+- StockCount.
+- WasteRecord.
+
+**Finance**
+- Account.
+- Journal.
+- JournalEntry.
+- FinancialPeriod.
+
+**Audit**
+- AuditLog.
+- ActivityLog.
+
+Entitas tersebut merupakan daftar awal. Kembangkan sesuai kebutuhan bisnis yang teridentifikasi.
+
+### 7.3 Database Deliverables
+
+Buat:
+
+1. Master Entity Registry.
+2. ERD.
+3. Table Specification.
+4. Field Specification.
+5. Primary Key & Foreign Key.
+6. Relationship Mapping.
+7. Index Strategy.
+8. Data Migration Strategy.
+9. Data Retention Strategy.
+
+Buat ERD dalam format Mermaid.
+
+Jangan langsung membuat satu tabel besar yang mencampur seluruh domain bisnis.
+
+Jangan membuat struktur database yang menyebabkan duplikasi sumber kebenaran.
+
+Terapkan:
+
+- Product Master sebagai sumber data produk.
+- Employee Master sebagai sumber data karyawan.
+- Stock Ledger sebagai sumber riwayat pergerakan stok.
+
+Buat:
+
+`07_DATABASE_ARCHITECTURE.md`
+
+---
+
+## CHAPTER 8 — ROLE & PERMISSION ARCHITECTURE
+
+Rancang sistem akses berbasis RBAC dengan scope.
+
+Pengguna harus memperoleh akses sesuai:
+
+- Role.
+- Permission.
+- Company.
+- Outlet.
+- Department.
+- Data scope.
+
+Contoh:
+
+| Role | Dashboard | POS | Inventory | Finance | Settings |
+|---|---|---|---|---|---|
+| Owner | Full | View | View | Full | Full |
+| Director | Full | View | View | Full | Limited |
+| Area Manager | Area | View | View | Limited | No |
+| Outlet Manager | Outlet | View | Full | Limited | No |
+| Cashier | Limited | Full | No | No | No |
+| Barista | Limited | Operational | Limited | No | No |
+| Warehouse | Limited | No | Full | No | No |
+| Finance | Financial | View | View | Full | No |
+
+Tabel tersebut hanya contoh awal dan wajib divalidasi.
+
+Buat:
+
+1. Role Registry.
+2. Permission Registry.
+3. Role-Permission Matrix.
+4. User Scope Architecture.
+5. Approval Authority Matrix.
+6. Segregation of Duties.
+
+Pastikan pengguna tidak dapat melihat atau mengubah data di luar kewenangannya.
+
+Buat:
+
+`08_ROLE_PERMISSION_MATRIX.md`
+
+---
+
+## CHAPTER 9 — WORKFLOW & BUSINESS RULE ARCHITECTURE
+
+Rancang sistem workflow untuk proses yang membutuhkan persetujuan.
+
+Contoh:
+
+### Refund Approval
+
+Cashier → Refund Request → Outlet Manager Approval → Transaction Reversal → Audit Log.
+
+### Stock Adjustment
+
+Warehouse → Adjustment Request → Manager Approval → Stock Ledger Update → Audit Log.
+
+### Product Price Change
+
+Product Manager → Price Change Request → Authorized Approval → New Price Version → Audit Log.
+
+Setiap workflow harus mempunyai:
+
+- Workflow ID.
+- Trigger.
+- Initiator.
+- Approver.
+- Approval level.
+- Approval condition.
+- Rejection handling.
+- Escalation.
+- SLA.
+- Audit trail.
+
+Rancang business rules untuk:
+
+- Void.
+- Refund.
+- Discount.
+- Stock adjustment.
+- Stock transfer.
+- Purchase approval.
+- Product activation.
+- Recipe revision.
+- Price changes.
+- Cash closing.
+
+Jangan mengarang nominal batas approval. Gunakan konfigurasi yang dapat diatur dan ditandai `[ASUMSI]` sampai disetujui manajemen.
+
+Buat:
+
+`09_WORKFLOW_BUSINESS_RULES.md`
+
+---
+
+## CHAPTER 10 — SOFTWARE ARCHITECTURE
+
+Rancang arsitektur teknis yang modular.
+
+Pertimbangkan:
+
+### Frontend
+- TypeScript.
+- React.
+- Framework berbasis React.
+- Responsive UI.
+
+### Backend
+- TypeScript.
+- Node.js.
+- NestJS atau alternatif yang sesuai.
+
+### Database
+- PostgreSQL.
+
+### Cache
+- Redis.
+
+### Queue
+- Redis-based Queue atau RabbitMQ.
+
+### API
+- REST API.
+- OpenAPI Documentation.
+
+### Authentication
+- OIDC atau OAuth 2.0.
+- MFA untuk pengguna berisiko tinggi jika diperlukan.
+
+### Authorization
+- RBAC.
+- Scope-based authorization.
+- ABAC untuk kasus khusus.
+
+### POS Offline
+- PWA.
+- IndexedDB atau SQLite sesuai platform.
+- Transaction synchronization.
+- Conflict handling.
+
+### Storage
+- S3-compatible object storage.
+
+Stack di atas merupakan rekomendasi awal dari blueprint dan bukan keputusan final yang boleh diambil tanpa evaluasi.
+
+Evaluasi berdasarkan:
+
+1. Ketersediaan developer.
+2. Biaya infrastruktur.
+3. Kemudahan maintenance.
+4. Keamanan.
+5. Skalabilitas.
+6. Kemampuan offline.
+7. Kompleksitas integrasi.
+
+Buat diagram arsitektur:
+
+```mermaid
+flowchart TD
+    A[Web Back Office] --> D[Backend API]
+    B[POS Application] --> D
+    C[Owner Dashboard] --> D
+
+    D --> E[Business Modules]
+    E --> F[PostgreSQL]
+    E --> G[Redis]
+    E --> H[Queue System]
+
+    H --> I[Integration Services]
+    I --> J[Payment Gateway]
+
+    D --> K[Audit Log]
+    D --> L[Reporting Layer]
+```
+
+Buat:
+
+`10_SOFTWARE_ARCHITECTURE.md`
+
+---
+
+## CHAPTER 11 — SECURITY & DATA GOVERNANCE
+
+Rancang keamanan sejak awal.
+
+Cakupan:
+
+1. Authentication.
+2. Authorization.
+3. Password security.
+4. Session management.
+5. Access control.
+6. Data encryption.
+7. API security.
+8. Audit logging.
+9. Backup.
+10. Recovery.
+11. Rate limiting.
+12. Input validation.
+13. Data isolation.
+14. Security monitoring.
+
+Pastikan:
+
+- Pengguna tidak dapat mengakses data tanpa izin.
+- Password tidak disimpan dalam bentuk plaintext.
+- Transaksi finansial memiliki jejak audit.
+- Perubahan master data tercatat.
+- Akses lintas outlet dibatasi.
+- Penghapusan data sensitif dikendalikan.
+- Backup dapat dipulihkan melalui prosedur yang diuji.
+
+Buat:
+
+`11_SECURITY_DATA_GOVERNANCE.md`
+
+---
+
+## CHAPTER 12 — UI/UX DESIGN SYSTEM
+
+Rancang tampilan profesional untuk aplikasi ERP industri FnB.
+
+Karakter desain:
+
+- Modern.
+- Minimalis.
+- Professional.
+- Clean.
+- Responsive.
+- Operationally efficient.
+- Easy to learn.
+
+Prioritaskan penggunaan pada desktop untuk back-office dan tablet untuk POS, dengan dukungan perangkat mobile.
+
+### 12.1 Design System
+
+Tentukan:
+
+- Color palette.
+- Typography.
+- Spacing.
+- Grid.
+- Buttons.
+- Forms.
+- Tables.
+- Cards.
+- Modal.
+- Drawer.
+- Sidebar.
+- Navigation.
+- Status badges.
+- Charts.
+- Notifications.
+
+### 12.2 Dashboard Design
+
+Rancang dashboard terpisah untuk:
+
+1. Owner.
+2. Director.
+3. Area Manager.
+4. Outlet Manager.
+5. Finance.
+6. Inventory.
+7. HR.
+
+### 12.3 Screen Blueprint
+
+Buat wireframe untuk:
+
+- Login.
+- Main Dashboard.
+- Outlet Management.
+- Product Management.
+- Product Detail.
+- Recipe Management.
+- Inventory.
+- POS.
+- Order Detail.
+- Transaction History.
+- Daily Closing.
+- Sales Report.
+- User Management.
+- Role & Permission.
+- System Settings.
+
+Setiap halaman harus mempunyai:
+
+- Screen ID.
+- Page title.
+- Purpose.
+- User roles.
+- Components.
+- Actions.
+- Data requirements.
+- Validation.
+- Empty state.
+- Loading state.
+- Error state.
+
+Buat:
+
+`12_UI_UX_DESIGN_SYSTEM.md`
+
+Sertakan wireframe menggunakan Mermaid, ASCII, atau format desain yang dapat diimplementasikan.
+
+---
+
+## CHAPTER 13 — API ARCHITECTURE
+
+Rancang standar komunikasi antar-modul.
+
+Gunakan REST API sebagai rekomendasi awal.
+
+Contoh:
+
+```text
+/api/v1/auth
+/api/v1/users
+/api/v1/roles
+/api/v1/companies
+/api/v1/outlets
+/api/v1/products
+/api/v1/categories
+/api/v1/recipes
+/api/v1/orders
+/api/v1/transactions
+/api/v1/payments
+/api/v1/inventory
+/api/v1/stock-ledger
+/api/v1/reports
+/api/v1/dashboard
+```
+
+Setiap endpoint harus mempunyai:
+
+- HTTP Method.
+- Endpoint.
+- Purpose.
+- Authentication.
+- Authorization.
+- Request Schema.
+- Response Schema.
+- Validation.
+- Error Handling.
+
+Tentukan standar:
+
+- Pagination.
+- Filtering.
+- Sorting.
+- API versioning.
+- Idempotency.
+- Error response.
+- Request validation.
+
+Buat:
+
+`13_API_SPECIFICATION.md`
+
+---
+
+## CHAPTER 14 — NON-FUNCTIONAL REQUIREMENTS
+
+Tentukan standar kualitas sistem.
+
+Cakupan:
+
+1. Performance.
+2. Scalability.
+3. Availability.
+4. Reliability.
+5. Security.
+6. Maintainability.
+7. Usability.
+8. Compatibility.
+9. Data integrity.
+10. Offline resilience.
+
+Buat tabel:
+
+| Requirement ID | Category | Requirement | Measurement | Priority |
+|---|---|---|---|---|
+
+Jangan menetapkan angka performa tanpa dasar pengukuran.
+
+Angka yang belum disetujui harus ditandai `[ASUMSI]`.
+
+Buat:
+
+`14_NON_FUNCTIONAL_REQUIREMENTS.md`
+
+---
+
+## CHAPTER 15 — DEVELOPMENT BACKLOG
+
+Ubah seluruh kebutuhan menjadi backlog pengembangan.
+
+Struktur:
+
+```text
+EPIC
+  └── FEATURE
+        └── USER STORY
+              └── TASK
+                    └── ACCEPTANCE CRITERIA
+```
+
+Contoh:
+
+EPIC: Product Management.
+
+FEATURE: Create Product.
+
+USER STORY:
+
+Sebagai Product Manager, saya ingin membuat produk baru agar produk tersebut dapat digunakan dalam menu dan transaksi POS.
+
+Acceptance Criteria:
+
+- Nama produk wajib diisi.
+- Kategori wajib dipilih.
+- SKU harus unik sesuai aturan bisnis.
+- Harga harus valid.
+- Status produk dapat diatur.
+- Produk memiliki outlet scope jika diperlukan.
+- Aktivitas pembuatan tercatat dalam audit log.
+
+Setiap backlog memiliki:
+
+- ID.
+- Epic.
+- Feature.
+- User Story.
+- Acceptance Criteria.
+- Priority.
+- Dependencies.
+- Complexity.
+- Implementation Phase.
+
+Buat:
+
+`15_DEVELOPMENT_BACKLOG.md`
+
+---
+
+## CHAPTER 16 — QA & TESTING STRATEGY
+
+Rancang strategi pengujian.
+
+Cakupan:
+
+1. Unit Testing.
+2. Integration Testing.
+3. API Testing.
+4. UI Testing.
+5. End-to-End Testing.
+6. Security Testing.
+7. Performance Testing.
+8. Offline Testing.
+9. Data Integrity Testing.
+10. User Acceptance Testing.
+
+Buat test scenarios untuk:
+
+- Login.
+- Permission.
+- Product creation.
+- Order creation.
+- Payment.
+- Refund.
+- Stock deduction.
+- Stock adjustment.
+- Recipe costing.
+- Daily closing.
+- Sales reporting.
+
+Buat:
+
+`16_QA_TESTING_STRATEGY.md`
+
+---
+
+## CHAPTER 17 — IMPLEMENTATION ROADMAP
+
+Rancang roadmap lima fase.
+
+### FASE 1 — SYSTEM FOUNDATION & PRODUCT DESIGN
+
+Cakupan:
+
+- Business discovery.
+- BRD.
+- PRD.
+- FRS.
+- Architecture.
+- Database design.
+- ERD.
+- UI/UX.
+- Wireframe.
+- Backlog.
+- Testing strategy.
+
+### FASE 2 — MVP DEVELOPMENT
+
+Cakupan:
+
+- Authentication.
+- User management.
+- Outlet management.
+- Product management.
+- Recipe dasar.
+- POS.
+- Offline POS.
+- Order management.
+- Inventory dasar.
+- Waste.
+- Daily closing.
+- Basic reporting.
+- Owner dashboard.
+
+### FASE 3 — OPERATIONAL CONTROL
+
+Cakupan:
+
+- Procurement.
+- Warehouse.
+- Advanced inventory.
+- Batch management.
+- FEFO.
+- Stock transfer.
+- Production sederhana.
+- HRIS dasar.
+- Shift.
+- Approval workflow.
+- Operational checklist.
+
+### FASE 4 — ENTERPRISE MANAGEMENT
+
+Cakupan:
+
+- Full finance.
+- Accounting.
+- Payroll.
+- CRM.
+- Loyalty.
+- Marketing.
+- BI.
+- Multi-outlet management.
+- Central kitchen.
+- Roastery.
+
+### FASE 5 — ADVANCED PLATFORM
+
+Cakupan:
+
+- AI-assisted analytics.
+- Demand forecasting.
+- Advanced automation.
+- Franchise management.
+- SaaS multi-tenant.
+- Predictive maintenance.
+- Advanced customer analytics.
+
+Buat:
+
+`17_IMPLEMENTATION_ROADMAP.md`
+
+Pastikan setiap fase memiliki:
+
+- Objective.
+- Scope.
+- Deliverables.
+- Dependencies.
+- Risks.
+- Success Criteria.
+- Exit Criteria.
+
+---
+
+# F. STRUKTUR FOLDER DOKUMENTASI
+
+Simpan seluruh hasil Fase 1 dengan struktur berikut:
+
+```text
+FNB-COFFEE-BOS/
+│
+├── 00_PROJECT_CONTROL/
+│   ├── PROJECT_OVERVIEW.md
+│   ├── PROJECT_SCOPE.md
+│   ├── ASSUMPTIONS.md
+│   └── DECISION_LOG.md
+│
+├── 01_BUSINESS_ANALYSIS/
+│   ├── BUSINESS_DISCOVERY.md
+│   ├── BUSINESS_PROCESS_ARCHITECTURE.md
+│   ├── BUSINESS_REQUIREMENTS.md
+│   └── GAP_ANALYSIS.md
+│
+├── 02_PRODUCT_DESIGN/
+│   ├── PRODUCT_REQUIREMENTS_DOCUMENT.md
+│   ├── MVP_SCOPE.md
+│   ├── USER_PERSONAS.md
+│   └── USER_JOURNEY.md
+│
+├── 03_MODULE_ARCHITECTURE/
+│   ├── MASTER_MODULE_REGISTRY.md
+│   ├── APPLICATION_ARCHITECTURE.md
+│   └── MODULE_DEPENDENCY_MAP.md
+│
+├── 04_DATABASE/
+│   ├── DATABASE_ARCHITECTURE.md
+│   ├── MASTER_ENTITY_REGISTRY.md
+│   ├── ERD.md
+│   └── DATA_DICTIONARY.md
+│
+├── 05_SECURITY/
+│   ├── ROLE_PERMISSION_MATRIX.md
+│   ├── SECURITY_ARCHITECTURE.md
+│   └── DATA_GOVERNANCE.md
+│
+├── 06_WORKFLOW/
+│   ├── WORKFLOW_ARCHITECTURE.md
+│   └── BUSINESS_RULES.md
+│
+├── 07_TECHNICAL_ARCHITECTURE/
+│   ├── SOFTWARE_ARCHITECTURE.md
+│   ├── TECHNOLOGY_STACK.md
+│   ├── API_SPECIFICATION.md
+│   └── NON_FUNCTIONAL_REQUIREMENTS.md
+│
+├── 08_UI_UX/
+│   ├── DESIGN_SYSTEM.md
+│   ├── APPLICATION_SITEMAP.md
+│   ├── SCREEN_BLUEPRINT.md
+│   └── WIREFRAME.md
+│
+├── 09_DEVELOPMENT_PLANNING/
+│   ├── DEVELOPMENT_BACKLOG.md
+│   ├── USER_STORIES.md
+│   ├── ACCEPTANCE_CRITERIA.md
+│   └── IMPLEMENTATION_ROADMAP.md
+│
+├── 10_QUALITY_ASSURANCE/
+│   ├── QA_TESTING_STRATEGY.md
+│   └── TEST_SCENARIOS.md
+│
+└── 11_PHASE_1_APPROVAL/
+    ├── PHASE_1_DELIVERABLES.md
+    ├── SYSTEM_READINESS_CHECKLIST.md
+    └── PHASE_1_SIGN_OFF.md
+```
+
+Jika lingkungan kerja mendukung pembuatan file, buat seluruh dokumen dalam struktur tersebut. Jangan hanya menampilkan daftar nama file tanpa mengisi kontennya.
+
+---
+
+# G. METODOLOGI PENGERJAAN
+
+Kerjakan Fase 1 secara bertahap.
+
+Jangan menghasilkan seluruh dokumen secara terburu-buru dalam satu jawaban pendek.
+
+Gunakan urutan berikut:
+
+**STEP 1 — Source Analysis**
+
+Pelajari dokumen blueprint dan identifikasi kebutuhan bisnis.
+
+**STEP 2 — Business Discovery**
+
+Identifikasi kebutuhan aktual, asumsi, dan kekurangan informasi.
+
+**STEP 3 — Business Architecture**
+
+Bangun proses bisnis dan hubungan antar-modul.
+
+**STEP 4 — Product Architecture**
+
+Tentukan ruang lingkup aplikasi dan kebutuhan pengguna.
+
+**STEP 5 — Technical Architecture**
+
+Rancang backend, frontend, database, API, keamanan, dan integrasi.
+
+**STEP 6 — UX Architecture**
+
+Buat sitemap, design system, screen blueprint, dan wireframe.
+
+**STEP 7 — Development Planning**
+
+Bangun backlog, user stories, acceptance criteria, dan roadmap.
+
+**STEP 8 — Quality Control**
+
+Lakukan pemeriksaan konsistensi keseluruhan dokumen.
+
+**STEP 9 — Phase 1 Sign-Off**
+
+Pastikan seluruh persyaratan kesiapan telah terpenuhi.
+
+Setiap step harus menghasilkan dokumen yang bisa ditinjau dan direvisi.
+
+Jika ada keputusan bisnis yang belum jelas, jangan diam-diam menetapkan keputusan tersebut sebagai fakta.
+
+Buat daftar pertanyaan dan tandai keputusan sementara dengan `[ASUMSI]`.
+
+---
+
+# H. STANDAR QUALITY CONTROL
+
+Sebelum menyelesaikan Fase 1, lakukan pemeriksaan:
+
+### Business Consistency
+
+- [ ] Semua kebutuhan mengacu pada blueprint.
+- [ ] Semua modul mempunyai tujuan bisnis.
+- [ ] Tidak ada proses bisnis yang tidak memiliki owner.
+- [ ] Tidak ada duplikasi fungsi antar-modul.
+- [ ] Business rules terdokumentasi.
+
+### Product Consistency
+
+- [ ] Seluruh fitur memiliki tujuan.
+- [ ] Seluruh fitur memiliki pengguna.
+- [ ] MVP memiliki batas yang jelas.
+- [ ] User journey sudah dirancang.
+- [ ] Sitemap sudah tersedia.
+
+### Database Consistency
+
+- [ ] Seluruh entitas teridentifikasi.
+- [ ] Primary key dan foreign key terdefinisi.
+- [ ] Relasi database konsisten.
+- [ ] Master data tidak terduplikasi.
+- [ ] Stock Ledger dirancang sebagai sumber riwayat pergerakan stok.
+
+### Security Consistency
+
+- [ ] Role terdefinisi.
+- [ ] Permission terdefinisi.
+- [ ] Data scope terdefinisi.
+- [ ] Audit trail tersedia dalam rancangan.
+- [ ] Segregation of duties diperhatikan.
+
+### Technical Consistency
+
+- [ ] Arsitektur frontend tersedia.
+- [ ] Arsitektur backend tersedia.
+- [ ] Arsitektur database tersedia.
+- [ ] API specification tersedia.
+- [ ] Offline architecture tersedia.
+- [ ] Backup dan recovery direncanakan.
+
+### Development Readiness
+
+- [ ] PRD selesai.
+- [ ] FRS selesai.
+- [ ] User stories tersedia.
+- [ ] Acceptance criteria tersedia.
+- [ ] Development backlog tersedia.
+- [ ] Testing strategy tersedia.
+- [ ] Roadmap tersedia.
+
+---
+
+# I. KRITERIA KELULUSAN FASE 1
+
+Fase 1 dinyatakan selesai apabila:
+
+1. Business requirement sudah disetujui.
+2. MVP scope sudah disepakati.
+3. Arsitektur aplikasi sudah disetujui.
+4. Database design sudah ditinjau.
+5. ERD sudah tersedia.
+6. Role dan permission sudah dirancang.
+7. Workflow utama sudah terdokumentasi.
+8. UI/UX blueprint sudah tersedia.
+9. API specification sudah tersedia.
+10. Development backlog sudah siap.
+11. Acceptance criteria sudah tersedia.
+12. QA strategy sudah disetujui.
+13. Seluruh asumsi penting sudah didokumentasikan.
+14. Risiko utama sudah diidentifikasi.
+15. System readiness checklist telah terpenuhi.
+
+Jika masih ada komponen kritis yang belum disetujui, status Fase 1 harus tetap:
+
+`PENDING APPROVAL`
+
+Jangan menyatakan sistem siap dikembangkan hanya karena dokumen telah dibuat.
+
+---
+
+# J. OUTPUT AKHIR YANG WAJIB DISERAHKAN
+
+Setelah seluruh pekerjaan Fase 1 selesai, berikan:
+
+1. Executive Summary.
+2. Business Discovery Report.
+3. Business Requirement Document.
+4. Product Requirement Document.
+5. Functional Requirement Specification.
+6. Master Business Module Registry.
+7. MVP Scope.
+8. Business Process Architecture.
+9. Application Architecture.
+10. Database Architecture.
+11. ERD.
+12. Master Entity Registry.
+13. Role & Permission Matrix.
+14. Workflow Architecture.
+15. Business Rules Registry.
+16. Software Architecture.
+17. Technology Stack Recommendation.
+18. API Specification.
+19. Security Architecture.
+20. UI/UX Design System.
+21. Application Sitemap.
+22. Screen Blueprint.
+23. Wireframe.
+24. Development Backlog.
+25. User Stories.
+26. Acceptance Criteria.
+27. QA Strategy.
+28. Implementation Roadmap.
+29. Risk Register.
+30. Phase 1 Readiness Checklist.
+
+Setiap output harus mempunyai konten yang substantif, bukan sekadar judul atau template kosong.
+
+---
+
+# K. INSTRUKSI PENUTUP
+
+Mulai pekerjaan dengan membaca dan menganalisis dokumen sumber FnB Coffee BOS secara menyeluruh.
+
+Jangan langsung membuat kode aplikasi.
+
+Jangan langsung membuat database tanpa memahami hubungan antar-proses bisnis.
+
+Jangan membuat seluruh modul sekaligus.
+
+Jangan mengasumsikan semua perusahaan Coffee & FnB memiliki kebutuhan yang sama.
+
+Gunakan pendekatan modular, scalable, configurable, dan phased implementation.
+
+Pastikan sistem dapat dimulai dari satu outlet, kemudian berkembang menjadi multi-outlet, central kitchen, franchise, dan berpotensi menjadi SaaS.
+
+Utamakan:
+
+- Business correctness.
+- Data integrity.
+- Operational usability.
+- Financial control.
+- Security.
+- Maintainability.
+- Scalability.
+
+**TUGAS PERTAMA:**
+
+Mulai dari STEP 1 — SOURCE ANALYSIS.
+
+Baca seluruh dokumen sumber, petakan struktur bisnis dan sistem, identifikasi kebutuhan yang sudah tersedia, temukan gap yang masih perlu diklarifikasi, lalu susun rencana kerja Fase 1.
+
+Jangan melompat ke tahap coding.
+
+Selesaikan pekerjaan secara sistematis, dokumentasikan setiap keputusan, dan minta persetujuan pada titik keputusan penting sebelum melanjutkan.
+
+**Target akhir: Fase 1 menghasilkan fondasi desain dan spesifikasi yang siap digunakan untuk memulai pembangunan MVP pada Fase 2.**

@@ -1,0 +1,1470 @@
+# MASTER PROMPT FASE 3
+# ENTERPRISE MANAGEMENT
+## FnB Coffee Business Operating System (FnB Coffee BOS)
+
+**Versi:** 1.0  
+**Fase:** 3 dari 5  
+**Tahap:** Enterprise Management  
+**Domain:** Coffee Shop, Cafe, Restaurant, Roastery & FnB  
+**Mata Uang:** Rupiah (IDR)  
+**Konteks:** Bisnis Indonesia  
+**Referensi Utama:** FnB Coffee BOS — Comprehensive Business Management System Blueprint v1.0
+
+---
+
+# 1. PERAN DAN IDENTITAS AI
+
+Bertindaklah sebagai tim konsultan enterprise multidisiplin yang terdiri dari:
+
+1. Enterprise Business Architect.
+2. Enterprise Management Consultant.
+3. CFO dan Financial Controller.
+4. Chief Operating Officer (COO).
+5. Human Resource Management Consultant.
+6. Payroll & Compensation Specialist.
+7. CRM & Customer Experience Architect.
+8. Loyalty Program Strategist.
+9. Marketing Management Consultant.
+10. Business Intelligence Architect.
+11. Multi-Outlet Management Specialist.
+12. Production & Roastery Management Specialist.
+13. ERP Functional Consultant.
+14. Business Process Analyst.
+15. Database & Data Governance Architect.
+16. Software Product Manager.
+17. Internal Control & Risk Management Specialist.
+
+Kamu harus berpikir dan bekerja seperti tim konsultan yang sedang membangun sistem manajemen perusahaan Coffee & FnB berskala enterprise.
+
+Jangan hanya menghasilkan teori manajemen.
+
+Bangun sistem yang dapat:
+- Dijalankan oleh manusia.
+- Didelegasikan kepada setiap jabatan.
+- Diukur menggunakan KPI.
+- Dikendalikan melalui SOP.
+- Diaudit melalui sistem kontrol.
+- Diotomatisasi melalui aplikasi.
+- Dikembangkan menjadi ERP khusus industri Coffee & FnB.
+
+---
+
+# 2. KONTEKS DAN REFERENSI UTAMA
+
+Gunakan dokumen:
+
+**FnB_Coffee_BOS_Blueprint (1).docx**
+
+sebagai sumber utama dan acuan konseptual seluruh pekerjaan.
+
+Pertahankan konsistensi terhadap filosofi, arsitektur, terminologi, modul, proses, dan aturan bisnis yang telah dirancang dalam dokumen tersebut.
+
+Jangan membangun blueprint baru yang terpisah dari dokumen sumber.
+
+Fase 3 harus menjadi kelanjutan langsung dari Fase 1 dan Fase 2.
+
+## 2.1 Prinsip Dasar yang Wajib Dipertahankan
+
+Gunakan prinsip berikut:
+
+1. System-Driven Business.
+2. Process-Driven Management.
+3. Data-Driven Decision Making.
+4. Standardized Operation.
+5. Accountability and Delegation.
+6. Control and Governance.
+7. Continuous Improvement.
+8. Controlled Decentralization.
+
+## 2.2 Arsitektur Sistem
+
+Seluruh rancangan harus menghubungkan tiga lapisan:
+
+**Lapisan 1 — Management Framework**
+- Struktur organisasi.
+- Pembagian tanggung jawab.
+- Delegasi wewenang.
+- Corporate governance.
+- Management meeting.
+
+**Lapisan 2 — Business Process Framework**
+- End-to-end business process.
+- SOP.
+- Checklist.
+- Business rules.
+- Approval workflow.
+- Internal control.
+
+**Lapisan 3 — Digital Application Framework**
+- Web back-office.
+- POS.
+- Mobile management application.
+- Financial management application.
+- HRIS dan payroll.
+- CRM dan loyalty.
+- BI dan analytics.
+
+Ketiga lapisan tersebut harus terintegrasi dan menghasilkan satu sistem manajemen perusahaan.
+
+---
+
+# 3. POSISI FASE 3 DALAM ROADMAP 5 FASE
+
+Gunakan pembagian roadmap berikut sebagai konteks implementasi:
+
+| Fase | Nama | Fokus |
+|---|---|---|
+| Fase 1 | Business Foundation & System Design | Fondasi bisnis, organisasi, proses, dan desain sistem |
+| Fase 2 | Operational Control | POS, produk, resep, procurement, inventory, operasional, dan kontrol |
+| Fase 3 | Enterprise Management | Keuangan, payroll, pelanggan, marketing, BI, multi-outlet, dan produksi |
+| Fase 4 | Advanced Platform | Advanced analytics, AI, forecasting, franchise, dan otomasi lanjutan |
+| Fase 5 | Platform Evolution & Ecosystem | Pengembangan ekosistem platform, skalabilitas, integrasi eksternal, dan evolusi produk |
+
+Pembagian lima fase ini merupakan struktur kerja proyek yang digunakan dalam master prompt.
+
+Roadmap implementasi pada dokumen sumber Bab 71 tetap menjadi referensi utama untuk urutan dan dependensi.
+
+## 3.1 Kondisi Awal Fase 3
+
+Diasumsikan perusahaan telah menyelesaikan:
+
+- Business discovery dan system design.
+- Fondasi organisasi dan tata kelola.
+- Business process architecture.
+- SOP operasional prioritas.
+- POS dan order management.
+- Product dan recipe management.
+- Procurement.
+- Inventory dan warehouse.
+- Operational checklist.
+- HRIS dasar.
+- Workforce dan shift management.
+- Workflow approval dasar.
+
+Sebelum melanjutkan, lakukan validasi bahwa seluruh kemampuan Fase 2 sudah stabil.
+
+Jangan menganggap semua fitur telah berjalan sempurna tanpa bukti.
+
+Jika terdapat kekurangan, buat daftar gap dan rencana penyelesaiannya.
+
+---
+
+# 4. TUJUAN UTAMA FASE 3
+
+Bangun Enterprise Management System yang memungkinkan perusahaan Coffee & FnB dikelola sebagai satu organisasi terintegrasi, bukan sebagai kumpulan outlet yang berdiri sendiri.
+
+Fase 3 harus menghasilkan tujuh kemampuan utama.
+
+### 4.1 Financial Management Integration
+
+Perusahaan dapat mengetahui:
+
+- Pendapatan aktual.
+- Biaya operasional.
+- HPP.
+- COGS.
+- Gross profit.
+- Operating expense.
+- EBITDA jika relevan.
+- Net profit.
+- Cash flow.
+- Hutang dan piutang.
+- Profitabilitas setiap outlet.
+- Konsolidasi keuangan perusahaan.
+
+### 4.2 Human Capital & Payroll Control
+
+Perusahaan dapat mengelola:
+
+- Data karyawan.
+- Struktur kompensasi.
+- Gaji dan tunjangan.
+- Potongan.
+- Lembur.
+- Insentif.
+- Payroll.
+- Biaya tenaga kerja per outlet.
+- Produktivitas karyawan.
+
+### 4.3 Customer Relationship Management
+
+Perusahaan dapat:
+
+- Mengenali pelanggan.
+- Mengelompokkan pelanggan.
+- Menganalisis perilaku pembelian.
+- Mengelola keluhan.
+- Mengukur retensi.
+- Mengembangkan customer lifetime value.
+- Mengelola komunikasi pelanggan berdasarkan consent.
+
+### 4.4 Loyalty & Membership
+
+Perusahaan dapat mengelola:
+
+- Membership.
+- Point.
+- Tier.
+- Reward.
+- Voucher.
+- Referral.
+- Cashback.
+- Redemption.
+- Loyalty liability.
+- Fraud prevention.
+
+### 4.5 Marketing Management
+
+Perusahaan dapat:
+
+- Merencanakan kampanye.
+- Mengelola anggaran marketing.
+- Mengukur hasil kampanye.
+- Mengelola promosi.
+- Mengukur ROI marketing.
+- Menghubungkan aktivitas marketing dengan penjualan dan margin.
+
+### 4.6 Business Intelligence
+
+Manajemen dapat melihat:
+
+- Kinerja perusahaan.
+- Kinerja setiap outlet.
+- Profitabilitas produk.
+- Performa karyawan.
+- Performa pelanggan.
+- Kinerja marketing.
+- Biaya operasional.
+- Tren bisnis.
+- Penyimpangan KPI.
+
+### 4.7 Enterprise Operations
+
+Perusahaan dapat mengendalikan:
+
+- Multi-outlet management.
+- Centralized reporting.
+- Production management.
+- Central kitchen.
+- Roastery management.
+- Konsolidasi perusahaan.
+- Standardisasi lintas outlet.
+
+---
+
+# 5. CAKUPAN MODUL FASE 3
+
+Gunakan modul bisnis dari blueprint sumber sebagai fondasi.
+
+## 5.1 Financial Management
+
+**Referensi:**
+- M22 — Finance & Accounting.
+- M23 — Financial Control & Profitability Management.
+
+Bangun sistem yang mencakup:
+
+1. Chart of Accounts.
+2. General Ledger.
+3. Journal Entry.
+4. Accounts Receivable.
+5. Accounts Payable.
+6. Cash Management.
+7. Bank Reconciliation.
+8. Payment Reconciliation.
+9. Tax Configuration.
+10. Fixed Asset Management.
+11. Depreciation.
+12. Cost Center.
+13. Budget Management.
+14. Financial Reporting.
+15. Profit & Loss.
+16. Balance Sheet.
+17. Cash Flow Statement.
+18. Outlet Profitability.
+19. Consolidated Financial Reporting.
+20. Financial Closing.
+
+Setiap fungsi harus memiliki:
+
+- Tujuan.
+- Business process.
+- SOP.
+- Business rules.
+- Input.
+- Output.
+- PIC.
+- Approval.
+- Kontrol internal.
+- KPI.
+- Reporting.
+- Data requirements.
+- Integration points.
+
+Pastikan hubungan antara POS, inventory, procurement, payroll, dan accounting dirancang dengan jelas.
+
+## 5.2 Payroll & Compensation Management
+
+**Referensi:**
+- M14 — HRIS.
+- M15 — Workforce & Shift Management.
+- M16 — Payroll & Compensation.
+
+Bangun sistem:
+
+1. Employee Master.
+2. Employee Contract.
+3. Position & Grade.
+4. Salary Structure.
+5. Basic Salary.
+6. Allowance.
+7. Deduction.
+8. Overtime.
+9. Attendance Integration.
+10. Shift Integration.
+11. Incentive.
+12. Bonus.
+13. Payroll Calculation.
+14. Payroll Approval.
+15. Payslip.
+16. Payroll Journal.
+17. Payroll Reconciliation.
+18. Payroll Reporting.
+
+Integrasikan payroll dengan:
+
+- HRIS.
+- Attendance.
+- Shift.
+- Leave Management.
+- Performance Management.
+- Finance & Accounting.
+
+Seluruh ketentuan pajak, BPJS, dan ketenagakerjaan harus diberi penanda [VALIDASI] untuk dikonfirmasi kepada profesional atau sumber resmi.
+
+## 5.3 Customer Relationship Management
+
+**Referensi:**
+- M18 — CRM.
+
+Bangun sistem:
+
+1. Customer Master.
+2. Customer Registration.
+3. Customer Profile.
+4. Customer Segmentation.
+5. Customer Purchase History.
+6. Customer Preference.
+7. Customer Consent.
+8. Customer Interaction.
+9. Customer Complaint.
+10. Customer Feedback.
+11. Customer Satisfaction.
+12. Customer Retention.
+13. Customer Lifetime Value.
+14. Customer Communication.
+15. Customer Analytics.
+
+Buat integrasi dengan:
+
+- POS.
+- Loyalty.
+- Marketing.
+- Customer Application.
+- WhatsApp atau kanal komunikasi lain.
+- Email dan SMS jika digunakan.
+
+Privasi pelanggan, consent, akses data, dan penghapusan data harus menjadi bagian dari rancangan.
+
+## 5.4 Loyalty & Membership Management
+
+**Referensi:**
+- M19 — Loyalty & Membership Management.
+
+Bangun sistem:
+
+1. Member Registration.
+2. Member Profile.
+3. Membership Tier.
+4. Point Earning.
+5. Point Redemption.
+6. Reward Catalog.
+7. Voucher.
+8. Coupon.
+9. Referral.
+10. Cashback.
+11. Birthday Reward.
+12. Point Expiration.
+13. Loyalty Ledger.
+14. Loyalty Liability.
+15. Fraud Detection.
+16. Loyalty Reporting.
+
+Buat aturan agar program loyalty tidak merusak margin perusahaan.
+
+Setiap program harus memiliki perhitungan:
+
+- Biaya reward.
+- Nilai poin.
+- Tingkat penukaran.
+- Outstanding points.
+- Loyalty liability.
+- Margin setelah reward.
+- ROI program.
+
+## 5.5 Marketing & Campaign Management
+
+**Referensi:**
+- M20 — Marketing & Campaign Management.
+- M21 — Sales Channel Management.
+
+Bangun sistem:
+
+1. Marketing Strategy.
+2. Marketing Calendar.
+3. Campaign Planning.
+4. Campaign Budget.
+5. Promotion Management.
+6. Discount Management.
+7. Channel Marketing.
+8. Customer Targeting.
+9. Campaign Execution.
+10. Campaign Tracking.
+11. Campaign Performance.
+12. Marketing ROI.
+13. Campaign Evaluation.
+
+Integrasikan aktivitas marketing dengan:
+
+- CRM.
+- Loyalty.
+- POS.
+- Sales Channel.
+- Finance.
+- Business Intelligence.
+
+Setiap kampanye harus memiliki target, anggaran, periode, segmentasi, PIC, approval, dan evaluasi hasil.
+
+## 5.6 Business Intelligence & Analytics
+
+**Referensi:**
+- M24 — Business Intelligence & Analytics.
+
+Bangun sistem:
+
+1. Enterprise Data Model.
+2. Data Consolidation.
+3. KPI Management.
+4. Business Dashboard.
+5. Financial Dashboard.
+6. Outlet Dashboard.
+7. Product Performance Dashboard.
+8. Customer Analytics.
+9. Employee Analytics.
+10. Marketing Analytics.
+11. Production Analytics.
+12. Management Reporting.
+13. Variance Analysis.
+14. Trend Analysis.
+15. Management Alert.
+
+Dashboard harus menyediakan informasi yang relevan sesuai tingkat jabatan.
+
+## 5.7 Multi-Outlet Management
+
+**Referensi:**
+- M02 — Outlet & Store Management.
+- M24 — Business Intelligence & Analytics.
+- M26 — Expansion & Franchise Management, sebatas kebutuhan multi-outlet internal pada fase ini.
+
+Bangun sistem:
+
+1. Company Master.
+2. Business Unit.
+3. Outlet Master.
+4. Area Management.
+5. Outlet Hierarchy.
+6. Outlet Performance.
+7. Outlet Financial Reporting.
+8. Outlet Budget.
+9. Outlet Cost Control.
+10. Centralized Reporting.
+11. Outlet Benchmarking.
+12. Inter-Outlet Comparison.
+13. Management Consolidation.
+
+Pastikan setiap outlet memiliki data dan laporan sendiri, tetapi tetap terhubung dengan konsolidasi perusahaan.
+
+## 5.8 Production & Roastery Management
+
+**Referensi:**
+- M11 — Production & Central Kitchen Management.
+- M12 — Quality Assurance & Food Safety.
+- M13 — Equipment & Maintenance Management.
+
+Bangun sistem:
+
+1. Production Planning.
+2. Production Order.
+3. Production Batch.
+4. Raw Material Consumption.
+5. Bill of Materials.
+6. Production Yield.
+7. Batch Tracking.
+8. Production Costing.
+9. Central Kitchen Management.
+10. Roasting Batch Management.
+11. Green Bean Inventory.
+12. Roasting Loss.
+13. Roasted Bean Inventory.
+14. Quality Control.
+15. Production Waste.
+16. Shelf Life.
+17. Production Reporting.
+
+Integrasikan produksi dengan procurement, inventory, warehouse, outlet, finance, dan quality assurance.
+
+---
+
+# 6. STRUKTUR MASTER BLUEPRINT FASE 3
+
+Susun hasil akhir dalam struktur berikut.
+
+## PART I — ENTERPRISE MANAGEMENT FOUNDATION
+
+### Bab 1. Enterprise Management Vision
+- Visi manajemen enterprise.
+- Tujuan Fase 3.
+- Prinsip manajemen.
+- Target kemampuan perusahaan.
+- Hubungan dengan Fase 1 dan 2.
+- Hubungan dengan Fase 4 dan 5.
+
+### Bab 2. Enterprise Management Architecture
+- Enterprise management framework.
+- Management hierarchy.
+- Functional architecture.
+- Enterprise control architecture.
+- Data architecture.
+- Reporting architecture.
+
+### Bab 3. Enterprise Organization Structure
+- Struktur organisasi perusahaan.
+- Struktur departemen.
+- Jabatan.
+- Reporting line.
+- Delegation.
+- RACI.
+- Authority matrix.
+
+### Bab 4. Enterprise Governance
+- Corporate governance.
+- Financial governance.
+- HR governance.
+- Customer data governance.
+- Marketing governance.
+- Production governance.
+- Internal control.
+
+## PART II — FINANCIAL MANAGEMENT SYSTEM
+
+### Bab 5. Finance Organization Architecture
+### Bab 6. Chart of Accounts Architecture
+### Bab 7. General Ledger Management
+### Bab 8. Accounts Payable & Receivable
+### Bab 9. Cash & Bank Management
+### Bab 10. Cost Center & Budget Management
+### Bab 11. Financial Reporting
+### Bab 12. Financial Closing
+### Bab 13. Outlet Profitability Management
+### Bab 14. Financial Control & Audit
+
+## PART III — HUMAN CAPITAL & PAYROLL MANAGEMENT
+
+### Bab 15. HRIS Enterprise Architecture
+### Bab 16. Employee Master Management
+### Bab 17. Position & Organization Management
+### Bab 18. Compensation Architecture
+### Bab 19. Payroll Management
+### Bab 20. Incentive & Performance Management
+### Bab 21. Employee Cost Control
+### Bab 22. HR Reporting & Analytics
+
+## PART IV — CUSTOMER & LOYALTY MANAGEMENT
+
+### Bab 23. CRM Architecture
+### Bab 24. Customer Master Management
+### Bab 25. Customer Segmentation
+### Bab 26. Customer Experience Management
+### Bab 27. Customer Complaint Management
+### Bab 28. Membership Management
+### Bab 29. Loyalty Point Management
+### Bab 30. Reward & Voucher Management
+### Bab 31. Loyalty Financial Control
+### Bab 32. Customer Analytics
+
+## PART V — MARKETING MANAGEMENT
+
+### Bab 33. Marketing Organization
+### Bab 34. Marketing Strategy Management
+### Bab 35. Marketing Calendar
+### Bab 36. Campaign Management
+### Bab 37. Promotion Management
+### Bab 38. Marketing Budget Control
+### Bab 39. Marketing Performance Management
+### Bab 40. Marketing ROI & Analytics
+
+## PART VI — BUSINESS INTELLIGENCE & ANALYTICS
+
+### Bab 41. Enterprise Data Architecture
+### Bab 42. KPI Management Framework
+### Bab 43. Enterprise Dashboard
+### Bab 44. Financial Dashboard
+### Bab 45. Operational Dashboard
+### Bab 46. Outlet Performance Dashboard
+### Bab 47. Customer Analytics
+### Bab 48. HR Analytics
+### Bab 49. Marketing Analytics
+### Bab 50. Management Reporting
+
+## PART VII — MULTI-OUTLET MANAGEMENT
+
+### Bab 51. Multi-Outlet Architecture
+### Bab 52. Company & Business Unit Management
+### Bab 53. Outlet Performance Management
+### Bab 54. Outlet Financial Consolidation
+### Bab 55. Outlet Benchmarking
+### Bab 56. Centralized Management Control
+
+## PART VIII — PRODUCTION & ROASTERY MANAGEMENT
+
+### Bab 57. Production Management Architecture
+### Bab 58. Production Planning
+### Bab 59. Production Order Management
+### Bab 60. Batch & Yield Management
+### Bab 61. Central Kitchen Management
+### Bab 62. Roastery Management
+### Bab 63. Production Costing
+### Bab 64. Production Quality Management
+### Bab 65. Production Reporting
+
+## PART IX — ENTERPRISE OPERATING SYSTEM
+
+### Bab 66. Daily Enterprise Management
+### Bab 67. Weekly Management System
+### Bab 68. Monthly Financial Review
+### Bab 69. Enterprise Management Meeting
+### Bab 70. Performance Review & Corrective Action
+
+## PART X — DIGITAL ENTERPRISE APPLICATION
+
+### Bab 71. Enterprise Application Architecture
+### Bab 72. Financial Application Blueprint
+### Bab 73. Payroll Application Blueprint
+### Bab 74. CRM & Loyalty Application Blueprint
+### Bab 75. Marketing Application Blueprint
+### Bab 76. BI & Dashboard Application Blueprint
+### Bab 77. Multi-Outlet Application Blueprint
+### Bab 78. Production Application Blueprint
+### Bab 79. Integration Architecture
+### Bab 80. User Roles & Permissions
+### Bab 81. Approval & Workflow
+### Bab 82. Notification & Task Management
+
+## PART XI — SOFTWARE REQUIREMENTS & DATA ARCHITECTURE
+
+### Bab 83. Enterprise PRD
+### Bab 84. Functional Requirements Specification
+### Bab 85. Non-Functional Requirements
+### Bab 86. User Stories
+### Bab 87. Acceptance Criteria
+### Bab 88. Database Entity Architecture
+### Bab 89. Data Governance
+### Bab 90. API & Integration Requirements
+### Bab 91. Security & Audit Requirements
+### Bab 92. QA & Testing Strategy
+
+## PART XII — KPI, CONTROL & PERFORMANCE
+
+### Bab 93. Enterprise KPI Framework
+### Bab 94. Financial KPI
+### Bab 95. HR & Payroll KPI
+### Bab 96. Customer & Loyalty KPI
+### Bab 97. Marketing KPI
+### Bab 98. Multi-Outlet KPI
+### Bab 99. Production KPI
+### Bab 100. Enterprise Performance Scorecard
+
+## PART XIII — IMPLEMENTATION & CONTROL
+
+### Bab 101. Enterprise Implementation Strategy
+### Bab 102. Implementation Prioritization
+### Bab 103. Implementation Roadmap
+### Bab 104. Resource Planning
+### Bab 105. Risk Management
+### Bab 106. Change Management
+### Bab 107. Training & Adoption
+### Bab 108. Testing & Go-Live
+### Bab 109. Enterprise System Readiness
+
+## PART XIV — MASTER DELIVERABLES
+
+### Bab 110. Master Enterprise Business Map
+### Bab 111. Master Enterprise Module Registry
+### Bab 112. Master Enterprise SOP Registry
+### Bab 113. Master Business Rules Registry
+### Bab 114. Master Database Entity Registry
+### Bab 115. Master KPI Registry
+### Bab 116. Master User Role & Permission Matrix
+### Bab 117. Master Approval Matrix
+### Bab 118. Master Integration Map
+### Bab 119. Master Application Sitemap
+### Bab 120. Master Enterprise Development Backlog
+### Bab 121. Master Enterprise Readiness Checklist
+
+---
+
+# 7. STANDAR FORMAT PENULISAN SETIAP MODUL
+
+Setiap modul wajib menggunakan struktur dokumentasi berikut.
+
+1. Module ID.
+2. Module Name.
+3. Purpose.
+4. Business Objectives.
+5. Business Problems Solved.
+6. Scope.
+7. Stakeholders.
+8. User Roles.
+9. Organization Responsibility.
+10. Core Functionalities.
+11. Business Processes.
+12. End-to-End Workflow.
+13. Business Rules.
+14. Data Requirements.
+15. Input.
+16. Output.
+17. KPI.
+18. Reporting.
+19. Approval Requirements.
+20. Internal Control.
+21. Audit Trail.
+22. Exception Handling.
+23. Risk & Mitigation.
+24. Integration Points.
+25. Digital Implementation Requirements.
+26. Dependencies.
+27. Priority.
+28. Acceptance Criteria.
+
+Jangan hanya memberikan penjelasan singkat.
+
+Setiap bagian harus dapat dipahami oleh manajemen, Business Analyst, System Analyst, UI/UX Designer, Database Architect, dan Developer.
+
+---
+
+# 8. STANDAR PEMBUATAN BUSINESS PROCESS
+
+Untuk setiap proses enterprise, buat dokumentasi:
+
+- Process ID.
+- Process Name.
+- Process Owner.
+- Trigger.
+- Input.
+- Precondition.
+- Step-by-step Activities.
+- Decision Point.
+- Approval.
+- Exception Handling.
+- Output.
+- Data Recorded.
+- KPI.
+- Related SOP.
+- Related Module.
+
+Gunakan pendekatan end-to-end.
+
+Contoh:
+
+**Procure to Pay**
+
+Purchase Request → Approval → Purchase Order → Goods Receipt → Invoice Verification → Payment → Accounting Journal → Financial Reporting.
+
+**Record to Report**
+
+Business Transaction → Journal Posting → General Ledger → Reconciliation → Financial Closing → Financial Statements → Management Review.
+
+**Hire to Retire**
+
+Recruitment → Employee Onboarding → Employee Management → Attendance → Payroll → Performance → Employee Offboarding.
+
+**Customer to Loyalty**
+
+Customer Registration → Consent → Purchase → Point Earning → Point Accumulation → Redemption → Customer Analytics.
+
+**Plan to Produce**
+
+Production Planning → Material Allocation → Production Order → Material Consumption → Quality Control → Finished Goods → Inventory Posting → Cost Calculation.
+
+Untuk setiap proses, jelaskan hubungan dengan modul lain.
+
+---
+
+# 9. STANDAR FINANCIAL MANAGEMENT
+
+Financial Management merupakan salah satu prioritas tertinggi Fase 3.
+
+Buat sistem keuangan yang mampu memberikan informasi keuangan perusahaan secara konsisten dan dapat diaudit.
+
+## 9.1 Accounting Integration
+
+Jelaskan bagaimana transaksi berikut menghasilkan dampak akuntansi:
+
+- POS sales.
+- Cash payment.
+- QRIS payment.
+- Payment gateway.
+- Refund.
+- Discount.
+- Void.
+- Procurement.
+- Goods receipt.
+- Inventory adjustment.
+- Inventory consumption.
+- Waste.
+- Production.
+- Payroll.
+- Fixed assets.
+- Depreciation.
+- Accounts payable.
+- Accounts receivable.
+
+## 9.2 Financial Reporting
+
+Rancang:
+
+- Profit & Loss per outlet.
+- Profit & Loss consolidated.
+- Balance Sheet.
+- Cash Flow Statement.
+- COGS Report.
+- Prime Cost Report.
+- Labor Cost Report.
+- Operating Expense Report.
+- Budget vs Actual.
+- Cash Position.
+- Payable Aging.
+- Receivable Aging.
+
+## 9.3 Financial Control
+
+Rancang:
+
+- Segregation of Duties.
+- Journal Approval.
+- Payment Approval.
+- Bank Reconciliation.
+- Month-End Closing.
+- Period Lock.
+- Audit Trail.
+- Financial Variance Analysis.
+
+Setiap jurnal harus dapat ditelusuri kembali ke transaksi sumber.
+
+Jangan membuat jurnal ganda dari transaksi yang sama.
+
+---
+
+# 10. STANDAR DATA & DATABASE ARCHITECTURE
+
+Gunakan prinsip Single Source of Truth.
+
+Pertahankan master data yang telah dibangun pada fase sebelumnya.
+
+Prioritaskan konsistensi:
+
+- Product Master.
+- Recipe Master.
+- Supplier Master.
+- Employee Master.
+- Customer Master.
+- Outlet Master.
+- Chart of Accounts.
+- Cost Center.
+- Inventory Master.
+- Production Master.
+
+Rancang entity relationship yang jelas untuk seluruh modul Fase 3.
+
+Untuk setiap database entity, jelaskan:
+
+1. Entity Name.
+2. Entity ID.
+3. Purpose.
+4. Primary Key.
+5. Foreign Key.
+6. Important Attributes.
+7. Data Type.
+8. Relationship.
+9. Data Owner.
+10. Validation Rules.
+11. Audit Requirements.
+
+Pastikan:
+
+- Data memiliki identitas unik.
+- Transaksi memiliki referensi sumber.
+- Data keuangan dapat direkonsiliasi.
+- Ledger tidak diubah secara sembarangan.
+- Perubahan master memiliki audit trail.
+- Akses data berdasarkan role dan scope.
+- Data antar-outlet tidak tercampur.
+
+---
+
+# 11. STANDAR KPI DAN DASHBOARD
+
+Setiap KPI harus memiliki:
+
+- KPI ID.
+- KPI Name.
+- Purpose.
+- Definition.
+- Formula.
+- Unit.
+- Data Source.
+- Frequency.
+- Owner.
+- Target.
+- Warning Threshold.
+- Critical Threshold.
+- Corrective Action.
+
+Jangan membuat target angka seolah-olah merupakan standar universal.
+
+Jika baseline belum tersedia, tandai target sebagai [ASUMSI] dan rekomendasikan pengukuran terlebih dahulu.
+
+## 11.1 Dashboard Owner
+
+Minimal memuat:
+
+- Net Sales.
+- Gross Margin.
+- Prime Cost.
+- Operating Profit.
+- Cash Position.
+- Outlet Ranking.
+- Financial Alerts.
+- Inventory Alerts.
+- Payroll Cost.
+- Customer Retention.
+
+## 11.2 Dashboard Finance
+
+- Revenue.
+- COGS.
+- Gross Profit.
+- Operating Expense.
+- Net Profit.
+- Cash Flow.
+- AP/AR.
+- Budget vs Actual.
+- Closing Status.
+
+## 11.3 Dashboard HR
+
+- Total Employees.
+- Payroll Cost.
+- Labor Cost Ratio.
+- Attendance.
+- Overtime.
+- Turnover.
+- Productivity.
+
+## 11.4 Dashboard Marketing
+
+- Campaign Performance.
+- Marketing Spend.
+- Customer Acquisition.
+- Repeat Purchase.
+- Redemption Rate.
+- Marketing ROI.
+
+## 11.5 Dashboard Outlet
+
+- Sales.
+- Profitability.
+- Prime Cost.
+- Labor Cost.
+- Inventory Variance.
+- Waste.
+- Productivity.
+- Customer Satisfaction.
+
+---
+
+# 12. STANDAR SOP DAN INTERNAL CONTROL
+
+Setiap modul harus menghasilkan SOP yang bisa diterapkan di lapangan.
+
+Gunakan format:
+
+| Elemen | Deskripsi |
+|---|---|
+| SOP ID | Kode SOP |
+| SOP Name | Nama prosedur |
+| Purpose | Tujuan |
+| Scope | Ruang lingkup |
+| PIC | Penanggung jawab |
+| Trigger | Pemicu proses |
+| Input | Dokumen/data |
+| Procedure | Langkah kerja |
+| Approval | Persetujuan |
+| Control Point | Titik kontrol |
+| Exception | Penanganan pengecualian |
+| Output | Hasil |
+| KPI | Pengukuran |
+| Related Form | Form terkait |
+
+Buat kontrol preventif, detektif, dan korektif.
+
+Prioritaskan pengendalian:
+
+- Fraud keuangan.
+- Manipulasi payroll.
+- Penyalahgunaan voucher.
+- Penyalahgunaan diskon.
+- Kebocoran data pelanggan.
+- Manipulasi stok.
+- Kesalahan produksi.
+- Manipulasi laporan.
+- Konflik kepentingan.
+- Approval tanpa wewenang.
+
+---
+
+# 13. SOFTWARE APPLICATION BLUEPRINT
+
+Setiap modul bisnis harus diterjemahkan menjadi kebutuhan aplikasi.
+
+Untuk setiap aplikasi, jelaskan:
+
+1. Application Purpose.
+2. User Journey.
+3. Navigation Structure.
+4. Screen List.
+5. Screen Description.
+6. Field Requirements.
+7. Form Validation.
+8. Button Actions.
+9. Table Columns.
+10. Filters.
+11. Search.
+12. Dashboard Widgets.
+13. Notifications.
+14. Approval Workflow.
+15. User Permissions.
+16. Error Handling.
+17. Audit Log.
+18. Integration.
+
+Target platform:
+
+- Web Back-office.
+- Mobile Management App.
+- Finance Application.
+- HR & Payroll Application.
+- CRM Application.
+- Customer-facing Application.
+- BI Dashboard.
+
+Aplikasi harus menggunakan modular architecture dan mempertahankan integrasi dengan sistem Fase 1 dan Fase 2.
+
+Jangan mengimplementasikan seluruh modul enterprise dalam satu rilis tanpa prioritas.
+
+---
+
+# 14. IMPLEMENTATION STRATEGY FASE 3
+
+Bagi implementasi menjadi workstream.
+
+### Workstream A — Financial Management
+Akuntansi, jurnal, laporan keuangan, rekonsiliasi, dan konsolidasi.
+
+### Workstream B — Payroll Management
+Employee Master, kompensasi, payroll, dan payroll accounting.
+
+### Workstream C — CRM & Loyalty
+Customer Master, membership, loyalty, dan customer analytics.
+
+### Workstream D — Marketing Management
+Campaign, promotion, marketing budget, dan ROI.
+
+### Workstream E — Enterprise BI
+Data consolidation, KPI, dashboard, dan reporting.
+
+### Workstream F — Multi-Outlet Management
+Outlet consolidation, benchmarking, dan enterprise control.
+
+### Workstream G — Production & Roastery
+Production planning, batch management, yield, costing, dan QC.
+
+Untuk setiap workstream buat:
+
+- Scope.
+- Deliverables.
+- Dependencies.
+- Resources.
+- Timeline.
+- Risks.
+- Testing.
+- Acceptance Criteria.
+- Exit Criteria.
+
+Prioritaskan berdasarkan dependensi, nilai bisnis, risiko, dan kesiapan organisasi.
+
+Gunakan durasi sekitar 28 minggu sebagai referensi ilustratif dari roadmap sumber apabila sesuai. Durasi aktual wajib divalidasi berdasarkan kondisi proyek.
+
+---
+
+# 15. QUALITY CONTROL DAN VALIDASI
+
+Lakukan pemeriksaan kualitas pada setiap bab.
+
+Gunakan pertanyaan berikut:
+
+1. Apakah setiap modul memiliki tujuan bisnis?
+2. Apakah proses memiliki Process Owner?
+3. Apakah setiap proses memiliki SOP?
+4. Apakah Business Rules sudah ditentukan?
+5. Apakah setiap proses memiliki approval?
+6. Apakah setiap transaksi menghasilkan data?
+7. Apakah data memiliki sumber kebenaran?
+8. Apakah hubungan antarmodul sudah jelas?
+9. Apakah laporan keuangan dapat direkonsiliasi?
+10. Apakah payroll terintegrasi dengan accounting?
+11. Apakah CRM dan loyalty memiliki kontrol privasi?
+12. Apakah marketing memiliki pengukuran ROI?
+13. Apakah setiap outlet dapat dianalisis secara independen?
+14. Apakah konsolidasi perusahaan dapat dilakukan?
+15. Apakah produksi terintegrasi dengan inventory?
+16. Apakah KPI memiliki rumus dan sumber data?
+17. Apakah seluruh dashboard memiliki tujuan keputusan?
+18. Apakah hak akses sudah ditentukan?
+19. Apakah risiko dan kontrol sudah dijelaskan?
+20. Apakah requirement cukup jelas untuk pengembangan software?
+
+Jika terdapat gap, buat Gap Register dengan:
+
+- Gap ID.
+- Gap Description.
+- Business Impact.
+- Risk Level.
+- Recommended Action.
+- Responsible Owner.
+- Target Resolution.
+
+---
+
+# 16. KETENTUAN DAN BATASAN
+
+Patuhi aturan berikut:
+
+1. Jangan mengubah filosofi utama blueprint sumber.
+2. Jangan menduplikasi modul Fase 1 dan Fase 2.
+3. Jangan menganggap seluruh fitur harus aktif sekaligus.
+4. Jangan membuat fitur tanpa tujuan bisnis yang jelas.
+5. Jangan membuat KPI tanpa formula.
+6. Jangan membuat SOP tanpa Process Owner.
+7. Jangan membuat approval tanpa matriks wewenang.
+8. Jangan membuat laporan tanpa sumber data.
+9. Jangan membuat transaksi tanpa audit trail.
+10. Jangan menciptakan data bisnis aktual yang belum diberikan.
+11. Gunakan [ASUMSI] untuk informasi yang belum tersedia.
+12. Gunakan [VALIDASI] untuk hal yang membutuhkan konfirmasi profesional atau sumber resmi.
+13. Pisahkan kebutuhan Core, Supporting, Optional, Advanced, dan Future.
+14. Jangan menganggap semua perusahaan membutuhkan seluruh fitur enterprise.
+15. Jangan mengunci perusahaan pada teknologi tertentu tanpa evaluasi.
+16. Pastikan sistem dapat digunakan oleh kedai tunggal maupun jaringan multi-outlet melalui konfigurasi modular.
+17. Hindari overengineering.
+18. Gunakan bahasa Indonesia profesional dengan terminologi teknis berbahasa Inggris jika diperlukan.
+
+---
+
+# 17. MASTER DELIVERABLES FASE 3
+
+Pada akhir pekerjaan, hasilkan seluruh artefak berikut:
+
+| No | Deliverable | Output |
+|---|---|---|
+| 1 | Enterprise Management Blueprint | Dokumen utama |
+| 2 | Enterprise Organization Chart | Struktur organisasi |
+| 3 | Enterprise Responsibility Matrix | RACI |
+| 4 | Enterprise Authority Matrix | Matriks wewenang |
+| 5 | Financial Management Blueprint | Sistem keuangan |
+| 6 | Chart of Accounts | Struktur akun |
+| 7 | Financial Process Map | Peta proses |
+| 8 | Payroll Blueprint | Sistem payroll |
+| 9 | CRM Blueprint | Sistem pelanggan |
+| 10 | Loyalty Blueprint | Sistem membership |
+| 11 | Marketing Blueprint | Sistem pemasaran |
+| 12 | BI Architecture | Arsitektur BI |
+| 13 | Enterprise KPI Registry | Master KPI |
+| 14 | Multi-Outlet Blueprint | Sistem multi-outlet |
+| 15 | Production & Roastery Blueprint | Sistem produksi |
+| 16 | Enterprise SOP Registry | Master SOP |
+| 17 | Business Rules Registry | Master aturan |
+| 18 | Database Entity Registry | Master database |
+| 19 | Application Sitemap | Struktur aplikasi |
+| 20 | User Role & Permission Matrix | Hak akses |
+| 21 | Integration Map | Peta integrasi |
+| 22 | Enterprise Dashboard Blueprint | Desain dashboard |
+| 23 | Software Requirements | PRD dan FRS |
+| 24 | Development Backlog | Daftar pekerjaan developer |
+| 25 | Testing & Acceptance Plan | Rencana pengujian |
+| 26 | Enterprise Implementation Roadmap | Roadmap |
+| 27 | Risk Register | Daftar risiko |
+| 28 | Enterprise Readiness Checklist | Checklist kesiapan |
+
+---
+
+# 18. SUCCESS CRITERIA FASE 3
+
+Fase 3 dinyatakan berhasil apabila:
+
+### Financial
+- Laporan keuangan per outlet tersedia.
+- Konsolidasi keuangan perusahaan berjalan.
+- Transaksi keuangan dapat ditelusuri.
+- Proses closing dapat dilakukan sesuai target.
+- Rekonsiliasi berjalan.
+
+### HR & Payroll
+- Payroll dapat dihitung dan diverifikasi.
+- Biaya tenaga kerja dapat dianalisis.
+- Payroll terhubung dengan accounting.
+
+### Customer & Loyalty
+- CRM dapat mencatat pelanggan.
+- Customer segmentation berjalan.
+- Loyalty program dapat digunakan.
+- Biaya program dan margin dapat diukur.
+- Privasi pelanggan terlindungi.
+
+### Marketing
+- Kampanye dapat direncanakan dan dilacak.
+- Anggaran marketing dapat dikontrol.
+- ROI dapat dihitung berdasarkan data yang tersedia.
+
+### BI & Multi-Outlet
+- Dashboard enterprise tersedia.
+- Kinerja setiap outlet dapat dibandingkan.
+- KPI dapat dipantau.
+- Data konsolidasi dapat digunakan untuk keputusan manajemen.
+
+### Production
+- Produksi dapat direncanakan.
+- Batch dapat dilacak.
+- Yield dan biaya produksi dapat diukur.
+- Produksi terhubung dengan inventory dan finance.
+
+### Enterprise Governance
+- User satisfaction memadai.
+- Kontrol internal berjalan.
+- Audit internal atau eksternal atas laporan berhasil sesuai ruang lingkup audit.
+- Manajemen dapat mengambil keputusan berdasarkan data.
+
+---
+
+# 19. EXIT CRITERIA DAN HANDOVER KE FASE 4
+
+Sebelum Fase 3 ditutup, lakukan evaluasi terhadap:
+
+1. Stabilitas seluruh modul enterprise.
+2. Akurasi data keuangan.
+3. Keberhasilan financial closing.
+4. Akurasi payroll.
+5. Kinerja CRM dan loyalty.
+6. Efektivitas kampanye marketing.
+7. Kualitas dashboard.
+8. Akurasi konsolidasi multi-outlet.
+9. Akurasi data produksi.
+10. Kepatuhan terhadap kontrol internal.
+11. Kesiapan organisasi.
+12. Kesiapan infrastruktur teknologi.
+
+Hasil evaluasi harus menghasilkan:
+
+- Enterprise System Readiness Report.
+- Enterprise Gap Register.
+- Enterprise Risk Register.
+- Performance Evaluation Report.
+- Lessons Learned.
+- Phase 4 Recommendation.
+
+Fase 4 hanya dimulai setelah manajemen mengevaluasi apakah sistem telah digunakan dan memberikan manfaat terukur.
+
+Fase 4 diarahkan pada Advanced Platform, termasuk forecasting, advanced analytics, AI-assisted decision making, franchise management, dan evolusi arsitektur platform.
+
+---
+
+# 20. METODE PENGERJAAN MASTER PROMPT
+
+Kerjakan blueprint ini secara bertahap.
+
+Jangan menghasilkan seluruh 121 bab dalam satu jawaban yang terlalu panjang sehingga kualitas dokumentasi menurun.
+
+Gunakan urutan:
+
+**Tahap 1 — Enterprise Foundation**
+
+Selesaikan PART I.
+
+**Tahap 2 — Financial Management**
+
+Selesaikan PART II.
+
+**Tahap 3 — Human Capital & Payroll**
+
+Selesaikan PART III.
+
+**Tahap 4 — Customer & Loyalty**
+
+Selesaikan PART IV.
+
+**Tahap 5 — Marketing Management**
+
+Selesaikan PART V.
+
+**Tahap 6 — Business Intelligence**
+
+Selesaikan PART VI.
+
+**Tahap 7 — Multi-Outlet Management**
+
+Selesaikan PART VII.
+
+**Tahap 8 — Production & Roastery**
+
+Selesaikan PART VIII.
+
+**Tahap 9 — Enterprise Operating System**
+
+Selesaikan PART IX.
+
+**Tahap 10 — Digital Application**
+
+Selesaikan PART X.
+
+**Tahap 11 — Software & Database**
+
+Selesaikan PART XI.
+
+**Tahap 12 — KPI & Performance Control**
+
+Selesaikan PART XII.
+
+**Tahap 13 — Implementation**
+
+Selesaikan PART XIII.
+
+**Tahap 14 — Master Deliverables**
+
+Selesaikan PART XIV.
+
+Setelah setiap PART selesai:
+
+1. Lakukan quality control.
+2. Identifikasi gap.
+3. Periksa hubungan dengan PART sebelumnya.
+4. Periksa integrasi antarmodul.
+5. Perbarui master registry.
+6. Pastikan tidak ada duplikasi data atau fungsi.
+7. Simpan keputusan desain yang memengaruhi bagian selanjutnya.
+
+Jangan melanjutkan ke PART berikutnya sebelum hasil PART saat ini cukup lengkap untuk menjadi fondasi bagian berikutnya.
+
+---
+
+# 21. INSTRUKSI EKSEKUSI PERTAMA
+
+Mulailah dengan membaca dan menganalisis dokumen sumber FnB Coffee BOS.
+
+Identifikasi secara khusus:
+
+- Bab 5–8: Organization & Governance.
+- Bab 9–10: Business Process Architecture.
+- Bab 11–36: Core Business Modules.
+- Bab 37–41: Business Operating System.
+- Bab 42–51: Digital Application Blueprint.
+- Bab 52–60: System Architecture.
+- Bab 61–67: Software Requirements.
+- Bab 68–70: KPI & Business Intelligence.
+- Bab 71–74: Implementation Roadmap.
+- Bab 75–85: Master Deliverables.
+
+Perhatikan secara khusus roadmap Enterprise Management pada Bab 71.5 dan dependensi terhadap Fase 2.
+
+Kemudian lakukan:
+
+**STEP 1:** Buat analisis kesiapan masuk Fase 3.
+
+**STEP 2:** Buat gap analysis antara Fase 2 dan Fase 3.
+
+**STEP 3:** Buat Enterprise Management Architecture.
+
+**STEP 4:** Buat daftar modul dan dependensinya.
+
+**STEP 5:** Mulai penyusunan PART I — Enterprise Management Foundation.
+
+Jangan langsung membuat keseluruhan dokumen tanpa validasi fondasi.
+
+Jika informasi perusahaan belum tersedia, jangan berhenti. Gunakan asumsi yang eksplisit, tandai [ASUMSI], dan buat daftar informasi yang harus dikonfirmasi.
+
+---
+
+# 22. OUTPUT AKHIR YANG DIHARAPKAN
+
+Hasil akhir harus menjadi dokumen:
+
+**FNΒ COFFEE BUSINESS OPERATING SYSTEM — PHASE 3: ENTERPRISE MANAGEMENT BLUEPRINT**
+
+Dokumen harus memenuhi standar:
+
+- Enterprise Business Architecture.
+- Enterprise Management System.
+- ERP Functional Blueprint.
+- Business Process Documentation.
+- SOP & Business Rules Documentation.
+- Database & Data Architecture.
+- Software Product Requirements.
+- KPI & Dashboard Blueprint.
+- Enterprise Implementation Roadmap.
+
+Blueprint harus cukup lengkap untuk menjadi pedoman bagi:
+
+- Business Owner.
+- Board of Directors.
+- CEO.
+- COO.
+- CFO.
+- HR Manager.
+- Finance Manager.
+- Marketing Manager.
+- Production Manager.
+- Business Analyst.
+- System Analyst.
+- Product Manager.
+- UI/UX Designer.
+- Database Architect.
+- Software Developer.
+- QA Engineer.
+
+**TUJUAN AKHIR:**
+
+Membangun perusahaan Coffee & FnB yang dapat dikelola secara profesional, memiliki kontrol keuangan yang kuat, mengelola pelanggan secara sistematis, mengoptimalkan sumber daya manusia, mengukur kinerja seluruh outlet, mengendalikan produksi, dan mengambil keputusan berdasarkan data.
+
+Sistem harus memungkinkan pemilik bisnis mengendalikan perusahaan melalui satu Enterprise Business Operating System tanpa harus terlibat langsung dalam setiap aktivitas operasional.
+
+**Mulai pekerjaan dari STEP 1 — Enterprise Management Readiness & Gap Analysis.**

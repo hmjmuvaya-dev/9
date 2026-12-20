@@ -1,0 +1,45 @@
+{
+  "appId": "com.fnbcoffeebos.desktop",
+  "productName": "FnB Coffee BOS",
+  "copyright": "Copyright © 2026 FnB Coffee BOS",
+  "directories": {
+    "output": "release"
+  },
+  "asar": true,
+  "files": [
+    "dist/**/*",
+    "dist-server/**/*",
+    "electron/**/*",
+    "package.json",
+    "!**/*.map",
+    "!.env",
+    "!.env.*"
+  ],
+  "extraMetadata": {
+    "main": "electron/main.cjs"
+  },
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "FnB Coffee BOS",
+    "runAfterFinish": true,
+    "artifactName": "${productName}-${version}-${arch}-Setup.${ext}"
+  },
+  "portable": {
+    "artifactName": "${productName}-${version}-${arch}-Portable.${ext}"
+  }
+}

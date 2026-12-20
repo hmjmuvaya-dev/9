@@ -1,0 +1,45 @@
+# MASTER MODULE REGISTRY (M01–M26 & P01–P06)
+
+**Produk:** FnB Coffee BOS — System Foundation & Product Design  
+**Tahapan:** Fase 1 dari 5 Fase Implementasi  
+**Status:** `PENDING APPROVAL`  
+**Sumber Utama:** FnB Coffee BOS — Comprehensive Business Management System Blueprint v1.0  
+**Referensi:** Chapter 4 · DF1-06  
+**Mata Uang / Bahasa:** Indonesian Rupiah (IDR) / Bahasa Indonesia
+
+---
+
+| Module ID | Module Name | Group | Tier | Priority | Phase | Business Purpose | Features | Roles | Dependencies | Entities | Rules |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| M01 | Business Planning & Strategy Management | Business (M01–M26) | Advanced | P3 | Fase 5 (Advanced) | Menyelaraskan target bisnis dengan eksekusi outlet. | Target tahunan, inisiatif, tracking capaian | Owner, Director | M24 | BusinessGoal, Initiative | BR-STR-01 |
+| M02 | Outlet & Store Management | Business (M01–M26) | Core | P0 | Fase 2 (MVP) | Sumber kebenaran identitas, jam ops, & status outlet. | Master outlet, jam buka, konfigurasi struk & pajak | Owner, Admin, Outlet Mgr | P01, P06 | Company, BusinessUnit, Outlet | BR-OUT-01 |
+| M03 | Point of Sale | Business (M01–M26) | Core | P0 | Fase 2 (MVP) | Mencatat penjualan cepat, akurat, & tahan offline. | Open/close shift, order, split/payment, offline sync, receipt | Cashier, Supervisor | M02, M05, P05 | Order, Transaction, Payment, CashierShift | BR-POS-01..05 |
+| M04 | Order Management | Business (M01–M26) | Core | P0 | Fase 2 (MVP) | Mengelola siklus status pesanan hingga selesai/void. | Status antrean, modifier, void, refund terotorisasi | Cashier, Barista, Supervisor | M03, P02 | Order, OrderItem | BR-ORD-01 |
+| M05 | Product & Menu Management | Business (M01–M26) | Core | P0 | Fase 2 (MVP) | Satu sumber data produk, varian, modifier, & menu. | Kategori, SKU, varian, modifier, status aktif per outlet | Owner, Product Mgr, Admin | P06 | Product, ProductCategory, ProductVariant, Modifier, Menu | BR-PRD-01 |
+| M06 | Recipe & Beverage Engineering | Business (M01–M26) | Core | P0 | Fase 2 (MVP) | Standardisasi gramasi & pemotongan stok otomatis. | Resep dasar, versi resep, yield, pemetaan bahan | Outlet Mgr, R&D | M05, M09 | Recipe, RecipeVersion, RecipeIngredient, Ingredient | BR-RCP-01 |
+| M07 | Product Costing & Pricing | Business (M01–M26) | Core | P0 | Fase 2 (MVP) | Menghitung HPP resep dasar & menjaga margin. | Costing dasar, simulasi margin, riwayat harga | Owner, Finance, Outlet Mgr | M06 | CostSnapshot, PriceVersion | BR-PRC-01 |
+| M08 | Procurement & Purchasing | Business (M01–M26) | Supporting | P1 | Fase 3 (Ops Control) | Mengendalikan pembelian bahan baku dari PR hingga GR. | Supplier master, PR, PO, approval, Goods Receipt | Procurement, Finance, Mgr | M09, P02 | Supplier, PurchaseRequest, PurchaseOrder | BR-PUR-01 |
+| M09 | Inventory & Warehouse Management | Business (M01–M26) | Core | P0 | Fase 2 (MVP) | Pelacakan stok real-time berbasis Stock Ledger tunggal. | Stok dasar, waste, stock count, batch/FEFO (F3) | Warehouse, Outlet Mgr | M02, P05 | StockItem, StockLedger, StockBalance, WasteRecord | BR-INV-01..03 |
+| M10 | Supply Chain & Logistics | Business (M01–M26) | Supporting | P1 | Fase 3 (Ops Control) | Alur transfer antar gudang dan outlet. | Stock transfer request, dispatch, receiving | Warehouse, Area Mgr | M09 | StockMovement, TransferOrder | BR-LOG-01 |
+| M11 | Production & Central Kitchen | Business (M01–M26) | Supporting | P2 | Fase 4 (Enterprise) | Produksi batch dapur pusat & roastery terukur. | Work order batch, yield, susut roasting | Production Lead | M06, M09 | ProductionOrder, BatchLog | BR-MFG-01 |
+| M12 | Quality Assurance & Food Safety | Business (M01–M26) | Supporting | P1 | Fase 3 (Ops Control) | Menjaga kebersihan, rasa, & kepatuhan checklist. | Checklist operasional, inspeksi QC, CAPA | QC, Outlet Mgr | M02, P03 | Checklist, AuditItem | BR-QA-01 |
+| M13 | Equipment & Maintenance | Business (M01–M26) | Optional | P3 | Fase 5 (Advanced) | Mencegah downtime mesin espresso/roaster. | Registri aset, jadwal PM, predictive maintenance | Maintenance, Outlet Mgr | M02 | Asset, MaintenanceOrder | BR-MNT-01 |
+| M14 | Human Resource Management | Business (M01–M26) | Supporting | P1 | Fase 3 (Ops Control) | Satu sumber data karyawan & struktur departemen. | Employee master, kontrak, status aktif | HR, Admin | P01, P06 | Employee, Department | BR-HR-01 |
+| M15 | Workforce & Shift Management | Business (M01–M26) | Supporting | P1 | Fase 3 (Ops Control) | Penjadwalan shift & rekap kehadiran staf. | Roster, absensi, lembur, swap shift | HR, Outlet Mgr | M14 | ShiftSchedule, Attendance | BR-WRK-01 |
+| M16 | Payroll & Compensation | Business (M01–M26) | Supporting | P2 | Fase 4 (Enterprise) | Penggajian terhubung absensi & kepatuhan pajak [VALIDASI]. | Komponen gaji, potongan, slip gaji, jurnal | HR, Finance | M14, M15, M22 | PayrollRun, Payslip | BR-PAY-01 |
+| M17 | Training & Competency | Business (M01–M26) | Optional | P2 | Fase 4 (Enterprise) | Standardisasi kemampuan barista & staf baru. | Modul pelatihan, sertifikasi kompetensi | HR, Trainer | M14 | TrainingCourse, Certification | BR-TRN-01 |
+| M18 | Customer Relationship Management | Business (M01–M26) | Supporting | P2 | Fase 4 (Enterprise) | Mengenal pelanggan & riwayat interaksi. | Profil pelanggan, segmen, feedback | Marketing, Cashier | M03 | Customer | BR-CRM-01 |
+| M19 | Loyalty & Membership | Business (M01–M26) | Optional | P2 | Fase 4 (Enterprise) | Mendorong pembelian ulang lewat poin & tier. | Akrual poin, redemption, tier member | Marketing, Cashier | M18 | LoyaltyAccount, PointLedger | BR-LOY-01 |
+| M20 | Marketing & Campaign | Business (M01–M26) | Optional | P2 | Fase 4 (Enterprise) | Mengelola promo terukur tanpa merusak margin. | Voucher, bundle, campaign tracking | Marketing | M05, M18 | Campaign, Voucher | BR-MKT-01 |
+| M21 | Sales Channel Management | Business (M01–M26) | Supporting | P1 | Fase 3 (Ops Control) | Menata dine-in, takeaway, delivery & komisi. | Harga per kanal, rekonsiliasi platform | Ops, Finance | M03, M05 | SalesChannel, ChannelPrice | BR-CHN-01 |
+| M22 | Finance & Accounting | Business (M01–M26) | Core | P2 | Fase 4 (Enterprise) | Pencatatan GL, jurnal, AP/AR, & laporan resmi. | Basic export (F2) → Full COA/GL/Closing (F4) | Finance, Owner | M03, M08, M16 | Account, Journal, JournalEntry, FinancialPeriod | BR-FIN-01 |
+| M23 | Financial Control & Profitability | Business (M01–M26) | Supporting | P2 | Fase 4 (Enterprise) | Kontrol anggaran, cash variance & profit per outlet. | Budget vs actual, P&L outlet, food cost variance | Finance, Director, Owner | M22 | Budget, CostCenter | BR-FCT-01 |
+| M24 | Business Intelligence & Analytics | Business (M01–M26) | Core | P0 | Fase 2 (MVP) | Dashboard owner & laporan penjualan tepercaya. | Sales report & Owner Dashboard (F2) → BI & AI (F4/F5) | Owner, Director, Mgr | M03, M09, M22 | ReportSnapshot, KpiMetric | BR-BI-01 |
+| M25 | Audit, Risk & Internal Control | Business (M01–M26) | Core | P1 | Fase 3 (Ops Control) | Menekan kecurangan, kebocoran kas & stok. | Audit exception report, risk register, kontrol internal | Owner, Auditor, Admin | P05 | RiskItem, ControlFinding | BR-AUD-01 |
+| M26 | Expansion & Franchise | Business (M01–M26) | Future | P3 | Fase 5 (Advanced) | Mengelola cabang mitra, onboarding & royalti [VALIDASI]. | Partner portal, onboarding, royalti, QC jaringan | Owner, Expansion Lead | M02, M12, M22 | Franchisee, RoyaltyStatement | BR-EXP-01 |
+| P01 | Identity & Access Management | Platform (P01–P06) | Core | P0 | Fase 2 (MVP) | Autentikasi, RBAC ber-scope & session aman. | Login, password hash, role/permission, outlet scope | Semua User | — | User, Role, Permission, UserRole, RolePermission | BR-IAM-01 |
+| P02 | Workflow & Approval Engine | Platform (P01–P06) | Supporting | P1 | Fase 3 (Ops Control) | Mesin persetujuan terkonfigurasi & eskalasi. | Refund/Void/Adjustment/PO approval berjenjang | Manager, Approver | P01, P03 | WorkflowDef, ApprovalRequest | BR-WFL-01 |
+| P03 | Task & Notification System | Platform (P01–P06) | Supporting | P1 | Fase 3 (Ops Control) | Alert stok kritis, approval tertunda & tugas outlet. | In-app/email notif, reminder SLA | Semua User | P01 | TaskItem, Notification | BR-NTF-01 |
+| P04 | Integration Management | Platform (P01–P06) | Supporting | P2 | Fase 4 (Enterprise) | Koneksi payment gateway, akuntansi & delivery. | Webhook, retry, API key, integration log | Admin, Developer | P05 | IntegrationConfig, SyncLog | BR-INT-01 |
+| P05 | Audit Log | Platform (P01–P06) | Core | P0 | Fase 2 (MVP) | Jejak audit immutable atas transaksi & perubahan master. | Append-only log actor/before/after/waktu/outlet | Owner, Admin, Auditor | P01 | AuditLog, ActivityLog | BR-LOG-01 |
+| P06 | Master Data Management | Platform (P01–P06) | Core | P0 | Fase 2 (MVP) | Menjaga satu definisi produk, outlet, UOM & karyawan. | Governance kode unik, UOM, soft delete, versioning | Admin, Owner | — | UnitOfMeasure, MasterCode | BR-MDM-01 |

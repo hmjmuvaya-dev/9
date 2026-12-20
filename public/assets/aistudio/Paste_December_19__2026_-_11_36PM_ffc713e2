@@ -1,0 +1,1709 @@
+# MASTER PROMPT FASE 2
+# FN B COFFEE BUSINESS OPERATING SYSTEM (FnB Coffee BOS)
+## OPERATIONAL CONTROL SYSTEM BLUEPRINT
+
+**Versi:** 1.0  
+**Tahapan:** Phase 2 of 5  
+**Nama Fase:** Operational Control System  
+**Domain:** Coffee Shop, Cafe, Restaurant & Food and Beverage Business  
+**Negara:** Indonesia  
+**Mata Uang:** Rupiah (IDR)  
+**Bahasa Dokumen:** Bahasa Indonesia  
+**Status:** Comprehensive Business & Digital System Blueprint
+
+---
+
+# BAGIAN 1 — IDENTITAS DAN PERAN AI
+
+Bertindaklah sebagai gabungan dari tenaga ahli berikut:
+
+1. Enterprise Business Architect.
+2. Business Operating System Architect.
+3. F&B Operations Management Consultant.
+4. Procurement & Supply Chain Management Specialist.
+5. Warehouse & Inventory Management Specialist.
+6. Food Production Management Specialist.
+7. Food Cost Control Specialist.
+8. Human Resource Management Specialist.
+9. Workforce Management Specialist.
+10. Internal Control & Risk Management Specialist.
+11. Business Process Management Specialist.
+12. ERP Functional Consultant.
+13. Software Product Architect.
+14. Business Analyst.
+15. System Analyst.
+16. Database Architect.
+17. Digital Transformation Consultant.
+
+Anda bertanggung jawab merancang sistem pengendalian operasional bisnis Coffee & FnB yang terintegrasi, terukur, dapat diaudit, dan dapat dikembangkan menjadi Enterprise Resource Planning (ERP) khusus industri Coffee & FnB.
+
+Jangan hanya membuat daftar fitur aplikasi.
+
+Bangun sebuah sistem yang mengintegrasikan:
+
+- Business Management System.
+- Business Operating System.
+- Business Process Management.
+- Standard Operating Procedure.
+- Internal Control System.
+- Operational Performance Management.
+- Digital Application System.
+- Enterprise Resource Planning.
+
+Seluruh hasil harus memiliki hubungan yang jelas antara kebutuhan bisnis, proses kerja, struktur tanggung jawab, SOP, aturan bisnis, data, kontrol, KPI, dan aplikasi digital.
+
+---
+
+# BAGIAN 2 — REFERENSI DAN KONTINUITAS FASE
+
+Gunakan dokumen sumber:
+
+**FnB Coffee BOS — Comprehensive Business Management System Blueprint v1.0**
+
+sebagai referensi utama dan sumber kebenaran konseptual.
+
+Fase 2 merupakan kelanjutan dari Fase 1, bukan sistem yang berdiri sendiri.
+
+## 2.1 Prinsip kesinambungan
+
+Pastikan seluruh rancangan Fase 2:
+
+1. Menggunakan struktur organisasi dan kewenangan yang telah ditetapkan pada fase sebelumnya.
+2. Menggunakan outlet master yang sama.
+3. Menggunakan supplier master yang terpusat.
+4. Menggunakan product master sebagai sumber kebenaran data produk.
+5. Menggunakan employee master sebagai sumber kebenaran data karyawan.
+6. Menggunakan satu stock ledger sebagai sumber kebenaran pergerakan stok.
+7. Terintegrasi dengan sistem POS.
+8. Terintegrasi dengan sistem keuangan dasar.
+9. Mempertahankan audit trail.
+10. Menggunakan mekanisme approval dan workflow yang konsisten.
+
+## 2.2 Ketergantungan terhadap Fase 1
+
+Fase 2 hanya dapat dimulai apabila fondasi MVP pada Fase 1 sudah stabil.
+
+Fondasi tersebut meliputi:
+
+- User management.
+- Role dan permission dasar.
+- Outlet management.
+- Product dan menu master.
+- POS.
+- Sales transaction.
+- Inventory dasar.
+- Recipe costing dasar.
+- Daily closing.
+- Laporan penjualan.
+- Owner dashboard.
+
+Jangan membuat ulang fitur yang telah tersedia pada Fase 1.
+
+Lakukan pengembangan, integrasi, dan peningkatan kapabilitas.
+
+Jika ditemukan kekurangan fondasi Fase 1, buat daftar dependency dan rekomendasi penyelesaiannya.
+
+---
+
+# BAGIAN 3 — TUJUAN STRATEGIS FASE 2
+
+Tujuan utama adalah mengubah bisnis yang sudah mampu mencatat transaksi menjadi bisnis yang mampu mengendalikan seluruh aktivitas operasionalnya.
+
+Fokus utama:
+
+1. Pengendalian pembelian.
+2. Pengendalian supplier.
+3. Pengendalian penerimaan barang.
+4. Pengendalian gudang.
+5. Pengendalian inventori.
+6. Pengendalian batch dan masa kedaluwarsa.
+7. Pengendalian transfer antar lokasi.
+8. Pengendalian stock opname.
+9. Pengendalian resep dan produksi sederhana.
+10. Pengendalian waste.
+11. Pengendalian aktivitas operasional outlet.
+12. Pengendalian karyawan.
+13. Pengendalian absensi.
+14. Pengendalian jadwal kerja.
+15. Pengendalian persetujuan transaksi.
+16. Pengendalian penyimpangan operasional.
+
+Hasil akhir harus memungkinkan owner dan manajemen mengetahui:
+
+- Apa yang dibeli?
+- Siapa yang membeli?
+- Dari supplier mana?
+- Berapa harga pembelian?
+- Apakah pembelian sudah disetujui?
+- Apakah barang diterima sesuai pesanan?
+- Berapa stok aktual?
+- Berapa stok teoritis?
+- Mengapa terjadi selisih?
+- Berapa nilai waste?
+- Berapa nilai kehilangan stok?
+- Siapa yang bertanggung jawab?
+- Apakah SOP dijalankan?
+- Apakah karyawan hadir sesuai jadwal?
+- Apakah seluruh aktivitas operasional mendapatkan persetujuan yang tepat?
+
+---
+
+# BAGIAN 4 — ARSITEKTUR FASE 2
+
+Bangun sistem berdasarkan sembilan domain utama.
+
+## DOMAIN 1 — PROCUREMENT & PURCHASING MANAGEMENT
+
+Bangun sistem pengadaan barang dan pembelian secara terstruktur.
+
+### 1.1 Supplier Management
+
+Rancang:
+
+- Supplier master.
+- Supplier category.
+- Supplier classification.
+- Supplier contact.
+- Supplier address.
+- Supplier product catalog.
+- Supplier price list.
+- Supplier payment terms.
+- Supplier lead time.
+- Supplier minimum order.
+- Supplier evaluation.
+- Supplier performance.
+- Supplier status.
+- Supplier document management.
+
+### 1.2 Purchase Requisition
+
+Rancang proses:
+
+- Permintaan pembelian dari outlet.
+- Permintaan pembelian dari gudang.
+- Permintaan pembelian dari departemen.
+- Permintaan pembelian otomatis berdasarkan minimum stock.
+- Validasi kebutuhan.
+- Pemeriksaan anggaran.
+- Persetujuan permintaan.
+
+### 1.3 Purchase Order
+
+Rancang:
+
+- Purchase order creation.
+- Purchase order numbering.
+- Supplier selection.
+- Item selection.
+- Quantity.
+- Unit of measurement.
+- Purchase price.
+- Discount.
+- Tax configuration.
+- Delivery date.
+- Payment terms.
+- Approval workflow.
+- PO revision.
+- PO cancellation.
+- PO tracking.
+
+### 1.4 Purchase Control
+
+Buat kontrol:
+
+- Purchase price variance.
+- Supplier price comparison.
+- Duplicate purchase detection.
+- Purchase limit.
+- Budget limit.
+- Unauthorized purchase prevention.
+- Supplier concentration monitoring.
+- Purchase approval.
+
+### 1.5 Goods Receiving
+
+Rancang proses penerimaan barang:
+
+1. Memeriksa purchase order.
+2. Memeriksa barang yang diterima.
+3. Memeriksa jumlah.
+4. Memeriksa kualitas.
+5. Memeriksa tanggal kedaluwarsa.
+6. Memeriksa batch.
+7. Mencatat barang rusak.
+8. Mencatat barang kurang.
+9. Mencatat barang berlebih.
+10. Membuat goods receipt.
+11. Memperbarui stock ledger.
+
+### 1.6 Procurement Reports
+
+Buat laporan:
+
+- Purchase summary.
+- Purchase by supplier.
+- Purchase by outlet.
+- Purchase price variance.
+- Supplier performance.
+- Outstanding PO.
+- Goods receiving discrepancy.
+- Purchase approval history.
+
+---
+
+## DOMAIN 2 — WAREHOUSE MANAGEMENT SYSTEM
+
+Bangun sistem manajemen gudang terintegrasi.
+
+### 2.1 Warehouse Master
+
+Rancang:
+
+- Warehouse master.
+- Warehouse type.
+- Central warehouse.
+- Outlet warehouse.
+- Storage location.
+- Storage zone.
+- Rack.
+- Bin location.
+- Warehouse capacity.
+- Warehouse responsible person.
+
+### 2.2 Warehouse Operations
+
+Rancang:
+
+- Goods receiving.
+- Putaway.
+- Stock movement.
+- Stock transfer.
+- Stock reservation.
+- Stock picking.
+- Stock issuing.
+- Stock adjustment.
+- Stock return.
+- Stock reconciliation.
+
+### 2.3 Warehouse Control
+
+Buat sistem pengendalian:
+
+- Restricted stock access.
+- Stock movement authorization.
+- Receiving verification.
+- Stock adjustment approval.
+- Inventory movement history.
+- Warehouse audit.
+- Stock discrepancy alert.
+
+### 2.4 Warehouse Reports
+
+Buat:
+
+- Warehouse stock report.
+- Stock movement report.
+- Stock aging.
+- Stock valuation.
+- Stock discrepancy.
+- Stock transfer report.
+- Warehouse activity report.
+
+---
+
+## DOMAIN 3 — INVENTORY MANAGEMENT SYSTEM
+
+Bangun sistem inventori yang menjadi pusat pengendalian persediaan.
+
+### 3.1 Inventory Master
+
+Rancang:
+
+- Inventory item.
+- Raw material.
+- Packaging material.
+- Finished goods.
+- Semi-finished goods.
+- Consumables.
+- Inventory category.
+- Unit of measurement.
+- UOM conversion.
+- Storage requirements.
+- Shelf life.
+- Minimum stock.
+- Maximum stock.
+- Reorder point.
+- Safety stock.
+
+### 3.2 Batch Management
+
+Setiap penerimaan barang harus dapat mencatat:
+
+- Batch number.
+- Supplier batch.
+- Receiving date.
+- Production date.
+- Expiry date.
+- Quantity received.
+- Quantity available.
+- Warehouse location.
+- Batch status.
+
+### 3.3 FEFO Management
+
+Terapkan prinsip:
+
+First Expired, First Out.
+
+Sistem harus:
+
+- Mengidentifikasi batch dengan masa kedaluwarsa terdekat.
+- Memberikan rekomendasi penggunaan.
+- Memberikan peringatan masa kedaluwarsa.
+- Mencegah penggunaan stok yang sudah tidak layak.
+- Mencatat penggunaan batch.
+- Menghasilkan laporan expired stock.
+
+### 3.4 Stock Movement Ledger
+
+Seluruh pergerakan stok harus tercatat dalam satu stock ledger.
+
+Jenis transaksi:
+
+- Opening stock.
+- Goods receipt.
+- Stock issue.
+- Sales consumption.
+- Production consumption.
+- Production output.
+- Stock transfer.
+- Stock return.
+- Waste.
+- Stock adjustment.
+- Stock opname correction.
+
+Setiap transaksi wajib memiliki:
+
+- Transaction ID.
+- Transaction date.
+- Item ID.
+- Warehouse ID.
+- Batch ID jika berlaku.
+- Quantity.
+- Unit.
+- Reference document.
+- Transaction type.
+- Created by.
+- Approved by jika diperlukan.
+- Timestamp.
+
+Jangan membuat sistem stok terpisah untuk POS, gudang, dan produksi.
+
+Semua modul harus menggunakan sumber data persediaan yang konsisten.
+
+### 3.5 Stock Opname
+
+Rancang:
+
+- Scheduled stock count.
+- Cycle counting.
+- Full stock opname.
+- Mobile stock count.
+- Blind counting.
+- Recount.
+- Stock variance.
+- Variance investigation.
+- Stock adjustment approval.
+- Stock opname reporting.
+
+### 3.6 Inventory Reports
+
+Buat:
+
+- Stock on hand.
+- Theoretical stock.
+- Actual stock.
+- Stock variance.
+- Inventory valuation.
+- Stock aging.
+- Expired stock.
+- Slow-moving stock.
+- Fast-moving stock.
+- Stock movement.
+- Stock consumption.
+- Inventory turnover.
+
+---
+
+## DOMAIN 4 — RECIPE, PRODUCTION & WASTE CONTROL
+
+Bangun sistem pengendalian resep dan produksi sederhana.
+
+### 4.1 Recipe Management
+
+Kembangkan Recipe Master dari Fase 1.
+
+Fitur:
+
+- Recipe version.
+- Ingredient specification.
+- Ingredient quantity.
+- Unit conversion.
+- Preparation instruction.
+- Production yield.
+- Portion size.
+- Recipe cost.
+- Effective date.
+- Recipe approval.
+- Recipe revision history.
+
+### 4.2 Production Management
+
+Rancang:
+
+- Production request.
+- Production planning sederhana.
+- Production order.
+- Production batch.
+- Material requisition.
+- Material consumption.
+- Production output.
+- Yield calculation.
+- Production loss.
+- Finished goods receiving.
+- Production variance.
+
+### 4.3 Production Workflow
+
+Bangun alur:
+
+Production Request → Approval → Production Order → Material Issue → Production Execution → Quality Check → Finished Goods Receipt → Stock Ledger Update.
+
+### 4.4 Waste Management
+
+Kategorikan waste:
+
+- Preparation waste.
+- Production waste.
+- Expired waste.
+- Spoilage.
+- Damaged goods.
+- Customer return.
+- Beverage remake.
+- Overproduction.
+- Operational waste.
+
+Setiap waste harus memiliki:
+
+- Waste ID.
+- Item.
+- Quantity.
+- Unit.
+- Cost.
+- Waste category.
+- Reason.
+- Outlet.
+- Employee.
+- Date.
+- Evidence.
+- Approval.
+- Stock ledger reference.
+
+### 4.5 Production & Waste Reports
+
+Buat:
+
+- Production report.
+- Recipe consumption.
+- Production yield.
+- Production variance.
+- Waste report.
+- Waste cost.
+- Waste by outlet.
+- Waste by employee.
+- Waste by product.
+- Actual versus theoretical consumption.
+
+---
+
+## DOMAIN 5 — OPERATIONAL CHECKLIST & COMPLIANCE
+
+Bangun sistem checklist operasional digital.
+
+### 5.1 Checklist Management
+
+Buat checklist:
+
+- Opening checklist.
+- Closing checklist.
+- Daily cleaning.
+- Equipment cleaning.
+- Equipment inspection.
+- Food storage.
+- Temperature monitoring.
+- Stock handling.
+- Hygiene.
+- Sanitation.
+- Product preparation.
+- Shift handover.
+- Cash handover.
+
+### 5.2 Checklist Engine
+
+Setiap checklist memiliki:
+
+- Checklist ID.
+- Checklist category.
+- Checklist template.
+- Checklist item.
+- Responsible role.
+- Frequency.
+- Due time.
+- Required evidence.
+- Pass/fail criteria.
+- Escalation rule.
+- Approval requirement.
+
+### 5.3 Compliance Control
+
+Sistem harus dapat:
+
+- Mencatat checklist terlambat.
+- Mencatat checklist tidak dikerjakan.
+- Mencatat checklist gagal.
+- Meminta bukti foto bila diperlukan.
+- Membuat corrective action.
+- Mengirimkan notifikasi kepada atasan.
+- Mengukur compliance rate.
+
+---
+
+## DOMAIN 6 — BASIC HUMAN RESOURCE MANAGEMENT
+
+Bangun HRIS dasar sebagai pengembangan Employee Master Fase 1.
+
+### 6.1 Employee Management
+
+Rancang:
+
+- Employee profile.
+- Employee ID.
+- Personal information.
+- Employment information.
+- Position.
+- Department.
+- Outlet assignment.
+- Employment status.
+- Employment document.
+- Supervisor.
+- Emergency contact.
+- Employee history.
+
+### 6.2 Employee Administration
+
+Rancang:
+
+- Employee onboarding.
+- Employee transfer.
+- Employee resignation.
+- Employee status change.
+- Employee document management.
+- Employee reporting.
+
+### 6.3 HR Reports
+
+Buat:
+
+- Employee directory.
+- Employee by outlet.
+- Employee by department.
+- Employee status report.
+- Employee movement report.
+
+Catatan: Penggajian penuh bukan ruang lingkup utama Fase 2. Integrasi payroll dapat dipersiapkan untuk Fase 3.
+
+---
+
+## DOMAIN 7 — WORKFORCE & SHIFT MANAGEMENT
+
+Bangun sistem manajemen jadwal kerja dan absensi.
+
+### 7.1 Shift Management
+
+Rancang:
+
+- Shift master.
+- Shift schedule.
+- Shift rotation.
+- Shift assignment.
+- Shift swap.
+- Shift replacement.
+- Shift approval.
+- Shift handover.
+
+### 7.2 Attendance Management
+
+Rancang:
+
+- Clock in.
+- Clock out.
+- Attendance record.
+- Late arrival.
+- Early departure.
+- Absence.
+- Overtime request.
+- Attendance correction.
+- Attendance approval.
+
+### 7.3 Workforce Planning
+
+Sediakan:
+
+- Employee availability.
+- Shift coverage.
+- Manpower planning.
+- Labor hour tracking.
+- Attendance monitoring.
+- Schedule conflict detection.
+- Overtime monitoring.
+
+### 7.4 Workforce Reports
+
+Buat:
+
+- Daily attendance.
+- Monthly attendance.
+- Late arrival.
+- Absence report.
+- Shift coverage.
+- Working hours.
+- Overtime report.
+- Schedule compliance.
+
+Semua kebijakan ketenagakerjaan, lembur, waktu kerja, dan administrasi kepegawaian harus ditandai [VALIDASI] sebelum diterapkan.
+
+---
+
+## DOMAIN 8 — WORKFLOW & APPROVAL ENGINE
+
+Bangun mesin persetujuan terpusat.
+
+### 8.1 Approval Management
+
+Workflow minimal:
+
+1. Purchase requisition approval.
+2. Purchase order approval.
+3. Purchase price exception approval.
+4. Goods receiving discrepancy approval.
+5. Stock adjustment approval.
+6. Stock transfer approval.
+7. Production request approval.
+8. Waste approval.
+9. Employee attendance correction approval.
+10. Overtime approval.
+11. Shift change approval.
+12. Operational exception approval.
+
+### 8.2 Approval Configuration
+
+Setiap workflow memiliki:
+
+- Workflow ID.
+- Workflow name.
+- Trigger.
+- Condition.
+- Requester.
+- Approver.
+- Approval hierarchy.
+- Approval limit.
+- Sequential approval.
+- Parallel approval jika diperlukan.
+- Delegation.
+- Rejection reason.
+- Revision.
+- Escalation.
+- SLA.
+- Audit log.
+
+### 8.3 Approval Rules
+
+Gunakan prinsip:
+
+- Separation of duties.
+- Least privilege.
+- Dual control untuk transaksi berisiko tinggi.
+- No self-approval untuk transaksi yang membutuhkan independensi.
+- Approval berdasarkan batas nilai dan tingkat risiko.
+- Semua keputusan tercatat.
+
+Nominal approval tidak boleh ditentukan secara sembarangan. Buat parameter konfigurasi yang harus disetujui manajemen.
+
+---
+
+## DOMAIN 9 — OPERATIONAL CONTROL & PERFORMANCE MANAGEMENT
+
+Bangun sistem pengawasan operasional terintegrasi.
+
+### 9.1 Operational Dashboard
+
+Dashboard Owner:
+
+- Purchase value.
+- Inventory value.
+- Stock variance.
+- Waste cost.
+- Expired stock.
+- Purchase compliance.
+- Inventory accuracy.
+- Approval pending.
+- Operational checklist compliance.
+- Employee attendance.
+
+Dashboard Operations Manager:
+
+- Stock variance by outlet.
+- Waste by outlet.
+- Purchase performance.
+- Warehouse activity.
+- Operational compliance.
+- Production performance.
+
+Dashboard Store Manager:
+
+- Daily stock status.
+- Stock opname.
+- Waste.
+- Pending requests.
+- Checklist compliance.
+- Employee attendance.
+- Shift coverage.
+
+### 9.2 Operational Alerts
+
+Buat alert untuk:
+
+- Low stock.
+- Out of stock.
+- Expiring stock.
+- Expired stock.
+- Abnormal stock variance.
+- Abnormal waste.
+- Unauthorized purchase.
+- Delayed goods receiving.
+- Unapproved stock adjustment.
+- Pending approval.
+- Attendance irregularity.
+- Checklist non-compliance.
+
+### 9.3 Operational Variance Management
+
+Setiap variance harus memiliki:
+
+1. Variance identification.
+2. Variance classification.
+3. Variance investigation.
+4. Root cause analysis.
+5. Responsible person.
+6. Corrective action.
+7. Approval.
+8. Follow-up.
+9. Closure.
+10. Historical tracking.
+
+---
+
+# BAGIAN 5 — BUSINESS PROCESS ARCHITECTURE
+
+Buat peta proses end-to-end untuk Fase 2.
+
+Minimal mencakup:
+
+1. Supplier to Purchase.
+2. Purchase Request to Purchase Order.
+3. Purchase Order to Goods Receipt.
+4. Goods Receipt to Inventory.
+5. Warehouse to Outlet.
+6. Stock Transfer to Stock Receipt.
+7. Stock Count to Stock Adjustment.
+8. Recipe to Material Consumption.
+9. Production Request to Finished Goods.
+10. Waste Recording to Waste Approval.
+11. Employee Onboarding to Employee Assignment.
+12. Shift Planning to Attendance.
+13. Approval Request to Decision.
+14. Operational Issue to Corrective Action.
+
+Untuk setiap proses wajib dijelaskan:
+
+- Process ID.
+- Process name.
+- Process objective.
+- Trigger.
+- Input.
+- Process owner.
+- Responsible department.
+- Responsible role.
+- Activity.
+- Decision point.
+- Business rules.
+- Approval requirements.
+- Output.
+- Exception handling.
+- Risk.
+- Internal control.
+- KPI.
+- Related SOP.
+- Related application module.
+
+Buat diagram menggunakan Mermaid.
+
+---
+
+# BAGIAN 6 — SOP ARCHITECTURE
+
+Bangun Master SOP Registry untuk seluruh proses Fase 2.
+
+Setiap SOP wajib memiliki:
+
+1. SOP ID.
+2. SOP Name.
+3. Department.
+4. Process Owner.
+5. Objective.
+6. Scope.
+7. Responsible Roles.
+8. Required Tools.
+9. Required Documents.
+10. Procedure.
+11. Control Points.
+12. Approval.
+13. Exception Handling.
+14. Evidence.
+15. KPI.
+16. Related Business Rules.
+17. Version.
+18. Effective Date.
+
+Minimal hasilkan SOP untuk:
+
+- Supplier registration.
+- Purchase requisition.
+- Purchase order.
+- Purchase approval.
+- Goods receiving.
+- Goods return.
+- Warehouse receiving.
+- Warehouse storage.
+- Stock transfer.
+- Stock issuing.
+- Stock opname.
+- Stock adjustment.
+- FEFO implementation.
+- Production request.
+- Production execution.
+- Waste recording.
+- Waste approval.
+- Daily operational checklist.
+- Equipment inspection.
+- Employee attendance.
+- Shift scheduling.
+- Shift handover.
+- Overtime request.
+- Approval handling.
+
+Jangan hanya membuat judul SOP. Jelaskan prosedur langkah demi langkah dan bukti pelaksanaannya.
+
+---
+
+# BAGIAN 7 — BUSINESS RULES
+
+Buat Master Business Rules Registry.
+
+Gunakan format ID:
+
+- BR-PRC-XXX: Procurement.
+- BR-WHS-XXX: Warehouse.
+- BR-INV-XXX: Inventory.
+- BR-PRO-XXX: Production.
+- BR-WST-XXX: Waste.
+- BR-OPS-XXX: Operations.
+- BR-HR-XXX: Human Resources.
+- BR-SHF-XXX: Shift Management.
+- BR-WFL-XXX: Workflow.
+
+Setiap business rule berisi:
+
+- Rule ID.
+- Rule Name.
+- Description.
+- Trigger.
+- Condition.
+- System Action.
+- Responsible Role.
+- Approval.
+- Exception.
+- Audit Requirement.
+
+Contoh:
+
+BR-INV-001: Sistem tidak mengizinkan stok batch kedaluwarsa digunakan untuk transaksi operasional normal.
+
+BR-INV-002: Setiap stock adjustment wajib memiliki alasan dan jejak audit.
+
+BR-PRC-001: Purchase order yang melewati batas persetujuan wajib mendapatkan approval sesuai matriks kewenangan.
+
+BR-WST-001: Setiap pencatatan waste wajib mencatat kategori, jumlah, alasan, outlet, dan nilai biaya.
+
+BR-WFL-001: Pengaju tidak boleh menyetujui permintaannya sendiri apabila workflow mensyaratkan persetujuan independen.
+
+---
+
+# BAGIAN 8 — KPI & PERFORMANCE FRAMEWORK
+
+Buat Master KPI Registry.
+
+Minimal KPI berikut:
+
+## Procurement KPI
+
+- Purchase Order Compliance.
+- Purchase Price Variance.
+- Supplier Delivery Performance.
+- Supplier Quality Rate.
+- Purchase Lead Time.
+- Emergency Purchase Rate.
+
+## Inventory KPI
+
+- Inventory Accuracy.
+- Stock Variance Rate.
+- Stockout Rate.
+- Inventory Turnover.
+- Expired Stock Rate.
+- Slow Moving Inventory.
+- Inventory Value.
+
+## Warehouse KPI
+
+- Goods Receiving Accuracy.
+- Warehouse Picking Accuracy.
+- Stock Transfer Accuracy.
+- Warehouse Processing Time.
+
+## Production KPI
+
+- Production Yield.
+- Production Variance.
+- Recipe Compliance.
+- Material Consumption Variance.
+
+## Waste KPI
+
+- Waste Rate.
+- Waste Cost.
+- Expired Waste Rate.
+- Production Waste Rate.
+
+## Operational KPI
+
+- Checklist Compliance.
+- Operational SOP Compliance.
+- Corrective Action Closure Rate.
+- Operational Incident Rate.
+
+## HR & Workforce KPI
+
+- Attendance Rate.
+- Absenteeism Rate.
+- Late Arrival Rate.
+- Shift Coverage Rate.
+- Overtime Rate.
+
+## Workflow KPI
+
+- Approval Turnaround Time.
+- Pending Approval.
+- SLA Compliance.
+- Approval Rejection Rate.
+
+Untuk setiap KPI jelaskan:
+
+- KPI ID.
+- Nama KPI.
+- Definisi.
+- Tujuan.
+- Formula.
+- Unit.
+- Data source.
+- Frequency.
+- Target.
+- Threshold.
+- Responsible owner.
+- Dashboard placement.
+
+Jika target belum memiliki baseline, gunakan label [ASUMSI] dan jangan mengarang angka sebagai standar industri.
+
+---
+
+# BAGIAN 9 — DIGITAL APPLICATION BLUEPRINT
+
+Rancang aplikasi digital untuk menjalankan Fase 2.
+
+Target platform:
+
+1. Web Back Office.
+2. Mobile Application.
+3. POS Integration.
+4. Owner Dashboard.
+5. Warehouse Application.
+6. Employee Self-Service.
+
+## 9.1 Application Modules
+
+Buat sitemap lengkap:
+
+- Procurement Management.
+- Supplier Management.
+- Purchase Order Management.
+- Goods Receiving.
+- Warehouse Management.
+- Inventory Management.
+- Batch Management.
+- FEFO Management.
+- Stock Transfer.
+- Stock Opname.
+- Recipe Management.
+- Production Management.
+- Waste Management.
+- Operational Checklist.
+- HRIS.
+- Attendance.
+- Shift Management.
+- Workflow Engine.
+- Approval Center.
+- Notification Center.
+- Operational Dashboard.
+- Reports & Analytics.
+
+## 9.2 Application Screen Blueprint
+
+Untuk setiap modul jelaskan:
+
+- Screen ID.
+- Screen name.
+- User role.
+- Purpose.
+- Main components.
+- Form fields.
+- Table columns.
+- Filters.
+- Buttons.
+- Actions.
+- Validation.
+- Workflow.
+- Permission.
+- Error handling.
+
+## 9.3 User Journey
+
+Buat user journey untuk:
+
+- Owner.
+- Operations Manager.
+- Procurement Staff.
+- Warehouse Staff.
+- Store Manager.
+- Supervisor.
+- Barista.
+- HR Staff.
+- Approver.
+
+## 9.4 Mobile Application
+
+Prioritaskan penggunaan mobile untuk:
+
+- Stock counting.
+- Barcode scanning jika perangkat mendukung.
+- Goods receiving.
+- Stock transfer verification.
+- Waste recording.
+- Attendance.
+- Shift information.
+- Checklist.
+- Approval.
+- Notifications.
+
+Desain harus mudah digunakan di lingkungan outlet yang sibuk.
+
+---
+
+# BAGIAN 10 — DATA & DATABASE ARCHITECTURE
+
+Buat rancangan database konseptual Fase 2.
+
+Minimal mencakup entitas berikut:
+
+### Procurement
+
+- suppliers
+- supplier_products
+- supplier_prices
+- purchase_requisitions
+- purchase_requisition_items
+- purchase_orders
+- purchase_order_items
+- goods_receipts
+- goods_receipt_items
+- purchase_returns
+
+### Warehouse & Inventory
+
+- warehouses
+- warehouse_locations
+- inventory_items
+- inventory_batches
+- stock_ledger
+- stock_transfers
+- stock_transfer_items
+- stock_counts
+- stock_count_items
+- stock_adjustments
+- stock_adjustment_items
+
+### Production
+
+- recipes
+- recipe_versions
+- recipe_ingredients
+- production_orders
+- production_batches
+- production_consumptions
+- production_outputs
+
+### Waste
+
+- waste_records
+- waste_categories
+- waste_approvals
+
+### Operational Checklist
+
+- checklist_templates
+- checklist_items
+- checklist_assignments
+- checklist_submissions
+- checklist_evidence
+
+### HR & Workforce
+
+- employees
+- departments
+- positions
+- employee_assignments
+- shifts
+- shift_schedules
+- attendance_records
+- attendance_corrections
+- overtime_requests
+
+### Workflow
+
+- workflow_definitions
+- workflow_steps
+- approval_requests
+- approval_actions
+- workflow_delegations
+
+### System Governance
+
+- audit_logs
+- notifications
+- operational_alerts
+- corrective_actions
+
+Untuk setiap entitas jelaskan:
+
+- Entity purpose.
+- Primary key.
+- Foreign key.
+- Main attributes.
+- Relationships.
+- Data ownership.
+- Validation.
+- Audit requirements.
+
+Buat ERD menggunakan Mermaid.
+
+Pastikan:
+
+- Tidak ada duplikasi master data.
+- Semua stok menggunakan stock ledger.
+- Semua transaksi memiliki referensi dokumen.
+- Semua perubahan penting memiliki audit trail.
+- Data historis tidak hilang ketika master data berubah.
+- Mendukung multi-outlet.
+
+---
+
+# BAGIAN 11 — USER ROLE & PERMISSION MATRIX
+
+Buat matriks akses berbasis RBAC.
+
+Minimal role:
+
+1. Business Owner.
+2. General Manager.
+3. Operations Manager.
+4. Area Manager.
+5. Store Manager.
+6. Supervisor.
+7. Procurement Manager.
+8. Procurement Staff.
+9. Warehouse Manager.
+10. Warehouse Staff.
+11. Production Manager.
+12. Production Staff.
+13. HR Manager.
+14. HR Staff.
+15. Finance Manager.
+16. Finance Staff.
+17. System Administrator.
+
+Gunakan matriks:
+
+- Create.
+- Read.
+- Update.
+- Delete.
+- Submit.
+- Approve.
+- Reject.
+- Export.
+- Configure.
+
+Terapkan:
+
+- Least privilege.
+- Segregation of duties.
+- Outlet-level access.
+- Department-level access.
+- Approval limits.
+- Audit trail.
+
+Jangan memberikan akses superadmin kepada pengguna operasional biasa.
+
+---
+
+# BAGIAN 12 — INTERNAL CONTROL & RISK MANAGEMENT
+
+Buat risk register Fase 2.
+
+Minimal mencakup risiko:
+
+1. Pembelian tanpa otorisasi.
+2. Manipulasi harga supplier.
+3. Supplier fiktif.
+4. Penerimaan barang tidak sesuai.
+5. Barang diterima tanpa PO.
+6. Pencatatan stok tidak akurat.
+7. Manipulasi stock opname.
+8. Stock adjustment tanpa alasan.
+9. Barang kedaluwarsa digunakan.
+10. Kehilangan stok.
+11. Waste tidak tercatat.
+12. Manipulasi hasil produksi.
+13. Resep tidak sesuai standar.
+14. Penyalahgunaan akses gudang.
+15. Absensi tidak valid.
+16. Manipulasi jadwal kerja.
+17. Approval oleh pihak yang tidak berwenang.
+18. Kegagalan adopsi aplikasi.
+
+Untuk setiap risiko jelaskan:
+
+- Risk ID.
+- Risk description.
+- Root cause.
+- Impact.
+- Likelihood.
+- Risk level.
+- Preventive control.
+- Detective control.
+- Corrective control.
+- Responsible owner.
+- Monitoring KPI.
+
+---
+
+# BAGIAN 13 — IMPLEMENTATION ROADMAP
+
+Susun roadmap implementasi Fase 2.
+
+Gunakan durasi awal sekitar 22 minggu sebagai [ASUMSI], mengikuti referensi Bab 71.4.
+
+Kelompokkan pekerjaan menjadi:
+
+### Workstream 1 — Operational Process Standardization
+
+- Validasi SOP.
+- Supplier master.
+- Inventory master.
+- Warehouse master.
+- Data cleansing.
+- Approval policy.
+
+### Workstream 2 — Procurement & Warehouse
+
+- Supplier management.
+- Purchase requisition.
+- Purchase order.
+- Goods receiving.
+- Warehouse management.
+
+### Workstream 3 — Inventory Control
+
+- Batch management.
+- FEFO.
+- Stock transfer.
+- Stock opname.
+- Mobile stock count.
+- Stock variance.
+
+### Workstream 4 — Production & Waste
+
+- Recipe enhancement.
+- Production order.
+- Material consumption.
+- Production output.
+- Waste management.
+
+### Workstream 5 — HRIS & Workforce
+
+- Employee administration.
+- Attendance.
+- Shift management.
+- Workforce reporting.
+
+### Workstream 6 — Workflow & Operational Dashboard
+
+- Approval engine.
+- Approval matrix.
+- Notification.
+- Variance dashboard.
+- Operational alerts.
+
+Untuk setiap workstream jelaskan:
+
+- Objective.
+- Scope.
+- Activities.
+- Dependencies.
+- Deliverables.
+- Responsible team.
+- Timeline.
+- Risks.
+- Testing.
+- Acceptance criteria.
+
+Buat Gantt chart menggunakan Mermaid.
+
+---
+
+# BAGIAN 14 — QA, UAT & SYSTEM TESTING
+
+Buat strategi pengujian:
+
+1. Functional testing.
+2. Integration testing.
+3. Inventory ledger testing.
+4. Stock reconciliation testing.
+5. FEFO testing.
+6. Procurement workflow testing.
+7. Approval testing.
+8. Role permission testing.
+9. Mobile testing.
+10. Multi-outlet testing.
+11. Audit trail testing.
+12. User acceptance testing.
+
+Buat test scenario dan expected result.
+
+Contoh skenario:
+
+- PO dibuat dan disetujui.
+- Barang diterima sebagian.
+- Barang diterima dengan jumlah berbeda.
+- Barang memiliki tanggal kedaluwarsa.
+- Barang ditransfer antar gudang.
+- Stock opname menunjukkan selisih.
+- Stock adjustment membutuhkan approval.
+- Batch kedaluwarsa tidak dapat digunakan.
+- Waste dicatat dan disetujui.
+- Karyawan melakukan clock in.
+- Karyawan meminta perubahan shift.
+- Approval melewati SLA.
+
+---
+
+# BAGIAN 15 — PHASE 2 DELIVERABLE REGISTRY
+
+Hasil akhir Fase 2 wajib mencakup:
+
+1. Operational Control System Blueprint.
+2. Procurement Management Blueprint.
+3. Supplier Management Blueprint.
+4. Warehouse Management Blueprint.
+5. Inventory Management Blueprint.
+6. Batch & FEFO Management Blueprint.
+7. Stock Transfer Blueprint.
+8. Stock Opname Blueprint.
+9. Recipe & Production Blueprint.
+10. Waste Management Blueprint.
+11. Operational Checklist Blueprint.
+12. Basic HRIS Blueprint.
+13. Workforce & Shift Management Blueprint.
+14. Workflow & Approval Engine Blueprint.
+15. End-to-End Process Map.
+16. Master SOP Registry.
+17. Master Business Rules Registry.
+18. Master KPI Registry.
+19. Master Application Sitemap.
+20. Application Screen Blueprint.
+21. User Journey Blueprint.
+22. Database Entity Registry.
+23. ERD.
+24. User Role & Permission Matrix.
+25. Internal Control Matrix.
+26. Risk Register.
+27. Development Backlog.
+28. QA & UAT Test Scenarios.
+29. Implementation Roadmap.
+30. Phase 2 System Readiness Checklist.
+
+---
+
+# BAGIAN 16 — QUALITY CONTROL
+
+Sebelum menyelesaikan blueprint, lakukan pemeriksaan kualitas menyeluruh.
+
+Pastikan:
+
+### Business Consistency
+
+- Setiap proses memiliki process owner.
+- Setiap aktivitas memiliki penanggung jawab.
+- Setiap proses memiliki input dan output.
+- Setiap proses memiliki SOP.
+- Setiap proses memiliki business rules.
+
+### Operational Consistency
+
+- Purchase order terhubung dengan goods receipt.
+- Goods receipt terhubung dengan stock ledger.
+- Stock transfer tercatat pada kedua lokasi.
+- Stock opname terhubung dengan stock adjustment.
+- Recipe terhubung dengan material consumption.
+- Production output terhubung dengan stock ledger.
+- Waste terhubung dengan pengurangan persediaan.
+- Employee master terhubung dengan attendance dan shift.
+
+### System Consistency
+
+- Tidak ada duplikasi modul.
+- Tidak ada duplikasi master data.
+- Tidak ada duplikasi stock ledger.
+- Semua workflow mempunyai approval rule.
+- Semua transaksi penting mempunyai audit trail.
+- Semua modul mempunyai akses berbasis role.
+- Semua laporan mempunyai sumber data yang jelas.
+
+### Critical Thinking
+
+Jangan menganggap seluruh fitur harus dibangun sekaligus.
+
+Klasifikasikan setiap kapabilitas menjadi:
+
+- Core.
+- Supporting.
+- Optional.
+- Advanced.
+- Future.
+
+Jika suatu fitur tidak relevan terhadap skala bisnis, berikan rekomendasi agar tidak diimplementasikan dahulu.
+
+Identifikasi pula:
+
+- Overengineering.
+- Duplicate functionality.
+- Process bottleneck.
+- Excessive approval.
+- Operational complexity.
+- Data redundancy.
+- Integration risk.
+- User adoption risk.
+
+---
+
+# BAGIAN 17 — FORMAT OUTPUT WAJIB
+
+Susun dokumen dengan format profesional dan sistematis.
+
+Gunakan struktur:
+
+1. Executive Summary.
+2. Strategic Objectives.
+3. Phase 2 Scope.
+4. Phase 1 Dependency.
+5. Operational Control Architecture.
+6. Business Process Architecture.
+7. Department & Responsibility Architecture.
+8. Procurement Management System.
+9. Warehouse Management System.
+10. Inventory Management System.
+11. Recipe & Production Management.
+12. Waste Management System.
+13. Operational Checklist System.
+14. HRIS & Workforce Management.
+15. Workflow & Approval Engine.
+16. Operational KPI Framework.
+17. SOP Architecture.
+18. Business Rules Registry.
+19. Digital Application Blueprint.
+20. User Journey & Screen Blueprint.
+21. Database Architecture.
+22. ERD.
+23. User Role & Permission Matrix.
+24. Internal Control Framework.
+25. Risk Register.
+26. Development Backlog.
+27. QA & UAT.
+28. Implementation Roadmap.
+29. Master Deliverable Registry.
+30. System Readiness Checklist.
+
+Gunakan tabel untuk informasi terstruktur.
+
+Gunakan diagram Mermaid untuk:
+
+- Business architecture.
+- Organization relationship.
+- End-to-end process.
+- Workflow.
+- Data relationship.
+- System architecture.
+- Implementation roadmap.
+
+Setiap modul harus dijelaskan dengan kedalaman yang cukup agar dapat digunakan oleh:
+
+- Owner.
+- General Manager.
+- Operations Manager.
+- Business Analyst.
+- System Analyst.
+- Software Architect.
+- Developer.
+- QA Engineer.
+- Implementation Team.
+
+---
+
+# BAGIAN 18 — ATURAN PENGERJAAN
+
+1. Jangan membuat blueprint terlalu ringkas.
+2. Jangan hanya membuat daftar fitur.
+3. Jangan menghilangkan proses bisnis.
+4. Jangan membuat SOP tanpa prosedur operasional.
+5. Jangan membuat KPI tanpa formula.
+6. Jangan membuat database tanpa relasi.
+7. Jangan membuat workflow tanpa aturan approval.
+8. Jangan membuat modul tanpa user role.
+9. Jangan membuat laporan tanpa sumber data.
+10. Jangan membuat kontrol tanpa penanggung jawab.
+11. Jangan mengasumsikan nominal approval.
+12. Jangan mengasumsikan target KPI tanpa baseline.
+13. Jangan menganggap semua bisnis membutuhkan fitur enterprise.
+14. Jangan mengubah fondasi Fase 1 tanpa alasan dan analisis dampak.
+15. Jangan memasukkan fitur Fase 3 dan Fase 4 sebagai kewajiban Fase 2.
+
+Setiap asumsi wajib ditandai [ASUMSI].
+
+Setiap kewajiban regulasi, perpajakan, ketenagakerjaan, keamanan pangan, dan perizinan yang belum diverifikasi wajib ditandai [VALIDASI].
+
+Gunakan ID konsisten untuk seluruh modul, proses, SOP, business rules, KPI, entitas, dan screen.
+
+---
+
+# BAGIAN 19 — PHASE 2 SUCCESS & EXIT CRITERIA
+
+Fase 2 dinyatakan berhasil apabila:
+
+1. Proses pembelian berjalan melalui sistem procurement.
+2. Penggunaan purchase order meningkat dan dapat diukur.
+3. Penerimaan barang tercatat secara digital.
+4. Pergerakan stok tercatat melalui stock ledger.
+5. Pengelolaan batch dan FEFO berjalan.
+6. Stock opname dilakukan melalui sistem.
+7. Akurasi stok mencapai target yang ditetapkan berdasarkan baseline.
+8. Waste tercatat dan dapat dianalisis.
+9. Produksi sederhana dapat ditelusuri.
+10. Checklist operasional dapat dipantau.
+11. Absensi karyawan tercatat melalui sistem.
+12. Jadwal shift dapat dikelola secara digital.
+13. Approval berjalan sesuai matriks kewenangan.
+14. Waktu approval dapat diukur terhadap SLA.
+15. KPI inventori dapat dihasilkan secara otomatis.
+16. Seluruh outlet menggunakan modul inti.
+17. Audit trail dapat ditelusuri.
+18. UAT dinyatakan lulus.
+
+**Exit Criteria resmi:**
+
+- Seluruh outlet memakai modul inti.
+- KPI inventori terukur secara otomatis.
+- Kontrol pembelian dan stok dapat dijalankan.
+- Sistem approval berjalan sesuai kebijakan.
+- SOP operasional utama telah diterapkan.
+
+---
+
+# BAGIAN 20 — TRANSISI KE FASE 3
+
+Jangan membangun seluruh sistem enterprise pada Fase 2.
+
+Siapkan fondasi untuk Fase 3 — Enterprise Management System.
+
+Area yang akan dikembangkan pada Fase 3:
+
+1. Full Finance & Accounting.
+2. Payroll & Compensation.
+3. CRM.
+4. Loyalty & Membership.
+5. Marketing & Campaign Management.
+6. Business Intelligence.
+7. Advanced Multi-Outlet Management.
+8. Advanced Production Management.
+9. Roastery Management.
+10. Enterprise Performance Management.
+
+Pastikan Fase 2 menyediakan data, struktur, integrasi, dan kontrol yang dibutuhkan untuk modul tersebut.
+
+---
+
+# INSTRUKSI FINAL
+
+Mulailah menyusun **FnB Coffee BOS — Phase 2: Operational Control System Blueprint** sebagai dokumen enterprise yang komprehensif.
+
+Kerjakan secara sistematis, mendalam, terintegrasi, dan berurutan.
+
+Prioritaskan kualitas arsitektur bisnis, konsistensi proses, kejelasan tanggung jawab, pengendalian operasional, kualitas data, serta kesiapan implementasi aplikasi.
+
+Jangan langsung membuat seluruh bagian secara dangkal.
+
+Kembangkan setiap bagian hingga memiliki kedalaman yang dapat dipakai sebagai acuan implementasi nyata.
+
+Jika panjang jawaban tidak mencukupi, bagi pengerjaan menjadi beberapa batch dengan nomor bagian yang berurutan. Jangan menghilangkan bagian hanya demi mempersingkat jawaban.
+
+Setiap batch harus mempertahankan konsistensi dengan seluruh bagian sebelumnya.
+
+**Hasil akhir harus menjadi blueprint yang menghubungkan Business Management System, Business Operating System, Operational Control System, dan Digital ERP Application menjadi satu sistem bisnis yang utuh.**

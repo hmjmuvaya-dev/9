@@ -1,0 +1,6 @@
+{
+  "name": "FnB Coffee BOS — Phase 1 Blueprint",
+  "description": "Blueprint Business Discovery & System Design untuk FnB Coffee Business Operating System (Indonesia).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
