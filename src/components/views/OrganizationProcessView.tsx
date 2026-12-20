@@ -41,25 +41,25 @@ export function OrganizationProcessView({
 
   return (
     <div className="space-y-6">
-      <div className="bg-white border border-[#E4E7EC] rounded-lg p-6">
+      <div className="bg-white border border-[#D5DADD] rounded-lg p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <p className="text-xs text-[#6F3E1D] font-medium">
+            <p className="text-xs text-[#0064D9] font-medium">
               BAB 5–10 · F1-D05 s.d. F1-D11
             </p>
-            <h1 className="text-xl font-bold text-[#17191C] mt-1">
+            <h1 className="text-xl font-bold text-[#1D2D3E] mt-1">
               Organisasi, Wewenang & Peta Proses Bisnis
             </h1>
-            <p className="text-xs text-[#525866] mt-1 max-w-[68ch]">
+            <p className="text-xs text-[#475E75] mt-1 max-w-[68ch]">
               Menghubungkan struktur jabatan skalabel (14 fungsi) dengan peta proses end-to-end (Management, Core, Support, Control) lengkap dengan 15 atribut wajib setiap proses.
             </p>
           </div>
-          <div className="inline-flex items-center gap-1 p-1 bg-[#F2F4F7] rounded-md self-start shrink-0">
+          <div className="inline-flex items-center gap-1 p-1 bg-[#EAECEE] rounded-md self-start shrink-0">
             <button
               type="button"
               onClick={() => setSubTab('org')}
               className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                subTab === 'org' ? 'bg-white text-[#17191C]' : 'text-[#525866]'
+                subTab === 'org' ? 'bg-white text-[#1D2D3E]' : 'text-[#475E75]'
               }`}
             >
               Organisasi & Jabatan
@@ -68,7 +68,7 @@ export function OrganizationProcessView({
               type="button"
               onClick={() => setSubTab('process')}
               className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                subTab === 'process' ? 'bg-white text-[#17191C]' : 'text-[#525866]'
+                subTab === 'process' ? 'bg-white text-[#1D2D3E]' : 'text-[#475E75]'
               }`}
             >
               Peta Proses (15 Atribut)
@@ -79,16 +79,16 @@ export function OrganizationProcessView({
 
       {subTab === 'org' ? (
         <div className="space-y-6">
-          <div className="bg-white border border-[#E4E7EC] rounded-lg p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="bg-white border border-[#D5DADD] rounded-lg p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold text-[#17191C]">
+              <p className="text-xs font-semibold text-[#1D2D3E]">
                 Pilih Skala Bisnis (Aktif: {activePositions.length} dari 14 Jabatan)
               </p>
-              <p className="text-xs text-[#6E7687]">
+              <p className="text-xs text-[#556B82]">
                 Menyesuaikan bagan organisasi dan daftar uraian jabatan agar proporsional.
               </p>
             </div>
-            <div className="inline-flex items-center gap-1 p-1 bg-[#F2F4F7] rounded-md self-start">
+            <div className="inline-flex items-center gap-1 p-1 bg-[#EAECEE] rounded-md self-start">
               {(
                 [
                   { id: 'single', label: 'Single Outlet' },
@@ -102,8 +102,8 @@ export function OrganizationProcessView({
                   onClick={() => onChangeScale(opt.id)}
                   className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     state.companyScale === opt.id
-                      ? 'bg-white text-[#17191C]'
-                      : 'text-[#525866]'
+                      ? 'bg-white text-[#1D2D3E]'
+                      : 'text-[#475E75]'
                   }`}
                 >
                   {opt.label}
@@ -114,22 +114,22 @@ export function OrganizationProcessView({
 
           <MermaidDiagram diagram={orgDiagram} compact />
 
-          <div className="bg-white border border-[#E4E7EC] rounded-lg overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#E4E7EC]">
-              <h2 className="text-base font-semibold text-[#17191C]">
+          <div className="bg-white border border-[#D5DADD] rounded-lg overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#D5DADD]">
+              <h2 className="text-base font-semibold text-[#1D2D3E]">
                 Job Description Registry ({activePositions.length} Jabatan Aktif)
               </h2>
-              <p className="text-xs text-[#6E7687] mt-0.5">
+              <p className="text-xs text-[#556B82] mt-0.5">
                 Batas persetujuan nominal (IDR) berlabel [ASUMSI] hingga disahkan oleh Owner.
               </p>
             </div>
-            <div className="divide-y divide-[#E4E7EC]">
+            <div className="divide-y divide-[#D5DADD]">
               {activePositions.map((pos) => (
                 <div key={pos.id} className="p-5 space-y-2.5">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                      <p className="text-xs text-[#6E7687]">
-                        <span className="font-mono font-medium text-[#6F3E1D]">{pos.id}</span>
+                      <p className="text-xs text-[#556B82]">
+                        <span className="font-mono font-medium text-[#0064D9]">{pos.id}</span>
                         <span className="mx-1.5" aria-hidden="true">·</span>
                         {pos.department}
                         <span className="mx-1.5" aria-hidden="true">·</span>
@@ -137,31 +137,31 @@ export function OrganizationProcessView({
                         <span className="mx-1.5" aria-hidden="true">·</span>
                         Melapor ke: {pos.reportingTo}
                       </p>
-                      <h3 className="text-sm font-semibold text-[#17191C] mt-0.5">{pos.title}</h3>
+                      <h3 className="text-sm font-semibold text-[#1D2D3E] mt-0.5">{pos.title}</h3>
                     </div>
-                    <p className="text-xs font-mono text-[#17191C] tabular-nums shrink-0">
+                    <p className="text-xs font-mono text-[#1D2D3E] tabular-nums shrink-0">
                       Approval: {pos.approvalLimitIDR}
                     </p>
                   </div>
-                  <p className="text-xs text-[#525866] leading-relaxed">{pos.purpose}</p>
+                  <p className="text-xs text-[#475E75] leading-relaxed">{pos.purpose}</p>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-xs">
                     <div>
-                      <p className="font-semibold text-[#17191C]">Tanggung Jawab Utama</p>
-                      <ul className="list-disc pl-4 text-[#525866] mt-1 space-y-0.5">
+                      <p className="font-semibold text-[#1D2D3E]">Tanggung Jawab Utama</p>
+                      <ul className="list-disc pl-4 text-[#475E75] mt-1 space-y-0.5">
                         {pos.responsibilities.map((r) => (
                           <li key={r}>{r}</li>
                         ))}
                       </ul>
                     </div>
                     <div>
-                      <p className="font-semibold text-[#17191C]">Wewenang & Akuntabilitas</p>
-                      <p className="text-[#525866] mt-1">{pos.authority}</p>
-                      <p className="text-[#6E7687] mt-1">Akuntabel atas: {pos.accountability}</p>
+                      <p className="font-semibold text-[#1D2D3E]">Wewenang & Akuntabilitas</p>
+                      <p className="text-[#475E75] mt-1">{pos.authority}</p>
+                      <p className="text-[#556B82] mt-1">Akuntabel atas: {pos.accountability}</p>
                     </div>
                     <div>
-                      <p className="font-semibold text-[#17191C]">KPI & Kompetensi</p>
-                      <p className="text-[#525866] mt-1">KPI: {pos.kpis.join(', ')}</p>
-                      <p className="text-[#6E7687] mt-1">
+                      <p className="font-semibold text-[#1D2D3E]">KPI & Kompetensi</p>
+                      <p className="text-[#475E75] mt-1">KPI: {pos.kpis.join(', ')}</p>
+                      <p className="text-[#556B82] mt-1">
                         Kompetensi: {pos.competencies.join(', ')}
                       </p>
                     </div>
@@ -187,7 +187,7 @@ export function OrganizationProcessView({
                 type="button"
                 onClick={() => setProcessGroup(grp)}
                 className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  processGroup === grp ? 'bg-white text-[#17191C]' : 'text-[#525866]'
+                  processGroup === grp ? 'bg-white text-[#1D2D3E]' : 'text-[#475E75]'
                 }`}
               >
                 {grp}
@@ -199,54 +199,54 @@ export function OrganizationProcessView({
             {filteredProcesses.map((proc) => (
               <div
                 key={proc.id}
-                className="bg-white border border-[#E4E7EC] rounded-lg p-5 space-y-3"
+                className="bg-white border border-[#D5DADD] rounded-lg p-5 space-y-3"
               >
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b border-[#E4E7EC] pb-3">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b border-[#D5DADD] pb-3">
                   <div>
-                    <p className="text-xs text-[#6E7687]">
-                      <span className="font-mono font-semibold text-[#6F3E1D]">{proc.id}</span>
+                    <p className="text-xs text-[#556B82]">
+                      <span className="font-mono font-semibold text-[#0064D9]">{proc.id}</span>
                       <span className="mx-1.5" aria-hidden="true">·</span>
                       {proc.group} Process
                       <span className="mx-1.5" aria-hidden="true">·</span>
-                      SOP Terkait: <span className="font-mono text-[#17191C]">{proc.relatedSop}</span>
+                      SOP Terkait: <span className="font-mono text-[#1D2D3E]">{proc.relatedSop}</span>
                     </p>
-                    <h3 className="text-base font-semibold text-[#17191C] mt-0.5">{proc.name}</h3>
-                    <p className="text-xs text-[#525866] mt-0.5">{proc.objective}</p>
+                    <h3 className="text-base font-semibold text-[#1D2D3E] mt-0.5">{proc.name}</h3>
+                    <p className="text-xs text-[#475E75] mt-0.5">{proc.objective}</p>
                   </div>
                   <div className="text-xs text-right shrink-0">
-                    <p className="text-[#6E7687]">Process Owner</p>
-                    <p className="font-semibold text-[#17191C]">{proc.owner}</p>
+                    <p className="text-[#556B82]">Process Owner</p>
+                    <p className="font-semibold text-[#1D2D3E]">{proc.owner}</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
                   <div>
-                    <p className="font-semibold text-[#17191C]">Trigger & Input</p>
-                    <p className="text-[#525866] mt-0.5">Trigger: {proc.trigger}</p>
-                    <p className="text-[#6E7687] mt-1">Input: {proc.input}</p>
+                    <p className="font-semibold text-[#1D2D3E]">Trigger & Input</p>
+                    <p className="text-[#475E75] mt-0.5">Trigger: {proc.trigger}</p>
+                    <p className="text-[#556B82] mt-1">Input: {proc.input}</p>
                   </div>
                   <div>
-                    <p className="font-semibold text-[#17191C]">Aktivitas Utama</p>
-                    <ol className="list-decimal pl-4 text-[#525866] mt-0.5 space-y-0.5">
+                    <p className="font-semibold text-[#1D2D3E]">Aktivitas Utama</p>
+                    <ol className="list-decimal pl-4 text-[#475E75] mt-0.5 space-y-0.5">
                       {proc.activities.map((a) => (
                         <li key={a}>{a}</li>
                       ))}
                     </ol>
                   </div>
                   <div>
-                    <p className="font-semibold text-[#17191C]">Titik Keputusan & Output</p>
-                    <p className="text-[#525866] mt-0.5">{proc.decisionPoints}</p>
-                    <p className="text-[#17191C] mt-1">Output: {proc.output}</p>
-                    <p className="text-[#6E7687] mt-0.5">Customer: {proc.customer}</p>
+                    <p className="font-semibold text-[#1D2D3E]">Titik Keputusan & Output</p>
+                    <p className="text-[#475E75] mt-0.5">{proc.decisionPoints}</p>
+                    <p className="text-[#1D2D3E] mt-1">Output: {proc.output}</p>
+                    <p className="text-[#556B82] mt-0.5">Customer: {proc.customer}</p>
                   </div>
                   <div>
-                    <p className="font-semibold text-[#17191C]">Risiko, Kontrol & KPI</p>
-                    <p className="text-[#B91C1C] mt-0.5">Risiko: {proc.risk}</p>
-                    <p className="text-[#166534] mt-1">Kontrol: {proc.controlPoint}</p>
-                    <p className="text-[#525866] mt-1 font-mono text-[11px]">{proc.kpi}</p>
+                    <p className="font-semibold text-[#1D2D3E]">Risiko, Kontrol & KPI</p>
+                    <p className="text-[#AA0808] mt-0.5">Risiko: {proc.risk}</p>
+                    <p className="text-[#256F3A] mt-1">Kontrol: {proc.controlPoint}</p>
+                    <p className="text-[#475E75] mt-1 font-mono text-[11px]">{proc.kpi}</p>
                   </div>
                 </div>
-                <p className="text-[11px] text-[#6E7687] pt-2 border-t border-[#E4E7EC]">
+                <p className="text-[11px] text-[#556B82] pt-2 border-t border-[#D5DADD]">
                   Departemen Terkait: {proc.relatedDepartments}
                 </p>
               </div>

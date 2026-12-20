@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Banknote, FileSpreadsheet, RefreshCw } from 'lucide-react';
+import { Banknote, FileSpreadsheet, Printer, RefreshCw } from 'lucide-react';
 import { authFetch } from '../../../lib/firebase';
-import type { MvpUser } from '../../../types/mvp';
+import type { MvpCompany, MvpUser } from '../../../types/mvp';
 import { formatIdr, todayWib } from '../../../utils/mvpFormat';
+import { printPayrollSlips } from '../../../utils/printTemplates';
 
 interface Props {
   user: MvpUser;
+  company?: MvpCompany | null;
 }
 
-export function MvpPayrollView({ user }: Props) {
+export function MvpPayrollView({ user, company }: Props) {
   const [data, setData] = useState<{ components: any[]; employees: any[]; runs: any[] }>({
     components: [],
     employees: [],
@@ -124,8 +126,8 @@ export function MvpPayrollView({ user }: Props) {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-[#17191C]">Payroll &amp; Kompensasi (M16)</h1>
-          <p className="text-xs text-[#6E7687] mt-1">
+          <h1 className="text-xl font-bold tracking-tight text-[#1D2D3E]">Payroll &amp; Kompensasi (M16)</h1>
+          <p className="text-xs text-[#556B82] mt-1">
             Terintegrasi langsung dengan data karyawan &amp; absensi Phase 2 serta posting otomatis ke Jurnal GL.
           </p>
         </div>
@@ -134,13 +136,13 @@ export function MvpPayrollView({ user }: Props) {
             type="month"
             value={periodCode}
             onChange={(e) => setPeriodCode(e.target.value)}
-            className="px-2.5 py-1.5 text-xs bg-white border border-[#E4E7EC] rounded-md"
+            className="px-2.5 py-1.5 text-xs bg-white border border-[#D5DADD] rounded-md"
           />
           {canManage && (
             <button
               type="button"
               onClick={() => void handleRunPayroll()}
-              className="px-3 py-1.5 text-xs font-semibold text-white bg-[#6F3E1D] hover:bg-[#583015] rounded-md cursor-pointer"
+              className="px-3 py-1.5 text-xs font-semibold text-white bg-[#0064D9] hover:bg-[#004FB3] rounded-md cursor-pointer"
             >
               Hitung Payroll
             </button>
@@ -148,7 +150,7 @@ export function MvpPayrollView({ user }: Props) {
           <button
             type="button"
             onClick={() => void load()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border border-[#E4E7EC] rounded-md cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border border-[#D5DADD] rounded-md cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             Muat Ulang
@@ -156,21 +158,21 @@ export function MvpPayrollView({ user }: Props) {
         </div>
       </div>
 
-      <div className="p-3 bg-[#FFFBEB] border border-[#FCD34D] rounded-md text-[11px] text-[#92400E]">
+      <div className="p-3 bg-[#FFF8F0] border border-[#F6CFA6] rounded-md text-[11px] text-[#8E3A00]">
         <strong>[VALIDASI]</strong> Tarif PPh 21 (TER/PTKP), BPJS Ketenagakerjaan/Kesehatan, lembur, dan kepatuhan UMR bersifat configurable per karyawan dan wajib divalidasi dengan kebijakan pajak/HR perusahaan Anda sebelum pembayaran aktual.
       </div>
 
-      {error && <div className="p-3 bg-[#FEF2F2] border border-[#FECACA] rounded-md text-xs text-[#B91C1C]">{error}</div>}
-      {notice && <div className="p-3 bg-[#F0FDFA] border border-[#99F6E4] rounded-md text-xs text-[#0F766E]">{notice}</div>}
+      {error && <div className="p-3 bg-[#FFF3F3] border border-[#F5C2C2] rounded-md text-xs text-[#AA0808]">{error}</div>}
+      {notice && <div className="p-3 bg-[#F5FAF5] border border-[#C2DEC8] rounded-md text-xs text-[#256F3A]">{notice}</div>}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white border border-[#E4E7EC] rounded-lg overflow-hidden">
-          <div className="px-4 py-3 border-b border-[#E4E7EC] flex items-center gap-2 text-sm font-semibold">
-            <Banknote className="w-4 h-4 text-[#6F3E1D]" /> Kompensasi Karyawan ({data.employees.length})
+        <div className="bg-white border border-[#D5DADD] rounded-lg overflow-hidden">
+          <div className="px-4 py-3 border-b border-[#D5DADD] flex items-center gap-2 text-sm font-semibold">
+            <Banknote className="w-4 h-4 text-[#0064D9]" /> Kompensasi Karyawan ({data.employees.length})
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
-              <thead className="bg-[#F7F8FA] text-[#6E7687] border-b border-[#E4E7EC]">
+              <thead className="bg-[#F5F6F7] text-[#556B82] border-b border-[#D5DADD]">
                 <tr>
                   <th className="text-left px-3 py-2">Karyawan</th>
                   <th className="text-right px-3 py-2">Gaji Pokok</th>
@@ -178,24 +180,24 @@ export function MvpPayrollView({ user }: Props) {
                   <th className="text-right px-3 py-2">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F2F4F7]">
+              <tbody className="divide-y divide-[#EAECEE]">
                 {data.employees.length === 0 ? (
-                  <tr><td colSpan={4} className="px-3 py-6 text-center text-[#6E7687]">Tambahkan karyawan terlebih dahulu di menu HRIS &amp; Shift.</td></tr>
+                  <tr><td colSpan={4} className="px-3 py-6 text-center text-[#556B82]">Tambahkan karyawan terlebih dahulu di menu HRIS &amp; Shift.</td></tr>
                 ) : data.employees.map((emp) => (
                   <tr key={emp.id}>
                     <td className="px-3 py-2">
                       <p className="font-medium">{emp.fullName}</p>
-                      <p className="text-[11px] text-[#6E7687]">{emp.employeeCode} · {emp.outletName}</p>
+                      <p className="text-[11px] text-[#556B82]">{emp.employeeCode} · {emp.outletName}</p>
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums font-semibold">
                       {formatIdr(Number(emp.compensation?.basicSalary ?? 0))}
                     </td>
-                    <td className="px-3 py-2 text-right tabular-nums text-[#6E7687]">
+                    <td className="px-3 py-2 text-right tabular-nums text-[#556B82]">
                       {Number(emp.compensation?.bpjsDeductionPct ?? 0)}% / {Number(emp.compensation?.taxDeductionPct ?? 0)}%
                     </td>
                     <td className="px-3 py-2 text-right">
                       {canManage && (
-                        <button type="button" onClick={() => openEditComp(emp)} className="px-2 py-1 text-[11px] border border-[#E4E7EC] rounded hover:bg-[#F2F4F7] cursor-pointer">
+                        <button type="button" onClick={() => openEditComp(emp)} className="px-2 py-1 text-[11px] border border-[#D5DADD] rounded hover:bg-[#EAECEE] cursor-pointer">
                           Atur
                         </button>
                       )}
@@ -207,13 +209,13 @@ export function MvpPayrollView({ user }: Props) {
           </div>
         </div>
 
-        <div className="bg-white border border-[#E4E7EC] rounded-lg overflow-hidden">
-          <div className="px-4 py-3 border-b border-[#E4E7EC] flex items-center gap-2 text-sm font-semibold">
-            <FileSpreadsheet className="w-4 h-4 text-[#6F3E1D]" /> Riwayat Payroll Runs
+        <div className="bg-white border border-[#D5DADD] rounded-lg overflow-hidden">
+          <div className="px-4 py-3 border-b border-[#D5DADD] flex items-center gap-2 text-sm font-semibold">
+            <FileSpreadsheet className="w-4 h-4 text-[#0064D9]" /> Riwayat Payroll Runs
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
-              <thead className="bg-[#F7F8FA] text-[#6E7687] border-b border-[#E4E7EC]">
+              <thead className="bg-[#F5F6F7] text-[#556B82] border-b border-[#D5DADD]">
                 <tr>
                   <th className="text-left px-3 py-2">Nomor / Periode</th>
                   <th className="text-right px-3 py-2">Net Payroll</th>
@@ -221,23 +223,23 @@ export function MvpPayrollView({ user }: Props) {
                   <th className="text-right px-3 py-2">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F2F4F7]">
+              <tbody className="divide-y divide-[#EAECEE]">
                 {data.runs.length === 0 ? (
-                  <tr><td colSpan={4} className="px-3 py-6 text-center text-[#6E7687]">Belum ada payroll run.</td></tr>
+                  <tr><td colSpan={4} className="px-3 py-6 text-center text-[#556B82]">Belum ada payroll run.</td></tr>
                 ) : data.runs.map((r) => (
                   <tr key={r.id}>
                     <td className="px-3 py-2">
                       <p className="font-mono text-[11px] font-medium">{r.runNumber}</p>
-                      <p className="text-[11px] text-[#6E7687]">{r.periodCode} · {r.employeeCount} orang</p>
+                      <p className="text-[11px] text-[#556B82]">{r.periodCode} · {r.employeeCount} orang</p>
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums font-semibold">{formatIdr(Number(r.totalNet))}</td>
                     <td className="px-3 py-2 uppercase text-[10px] font-medium">{r.status}</td>
                     <td className="px-3 py-2 text-right space-x-1">
-                      <button type="button" onClick={() => void handleViewRun(r.id)} className="px-2 py-1 text-[11px] border border-[#E4E7EC] rounded cursor-pointer">
+                      <button type="button" onClick={() => void handleViewRun(r.id)} className="px-2 py-1 text-[11px] border border-[#D5DADD] rounded cursor-pointer">
                         Slip
                       </button>
                       {canApprove && r.status === 'approved' && (
-                        <button type="button" onClick={() => void handlePostGl(r.id)} className="px-2 py-1 text-[11px] font-medium text-white bg-[#0F766E] rounded cursor-pointer">
+                        <button type="button" onClick={() => void handlePostGl(r.id)} className="px-2 py-1 text-[11px] font-medium text-white bg-[#256F3A] rounded cursor-pointer">
                           Post GL
                         </button>
                       )}
@@ -251,52 +253,74 @@ export function MvpPayrollView({ user }: Props) {
       </div>
 
       {editingEmp && (
-        <form onSubmit={(e) => void handleSaveComp(e)} className="bg-white border border-[#6F3E1D]/40 rounded-lg p-5 space-y-3">
+        <form onSubmit={(e) => void handleSaveComp(e)} className="bg-white border border-[#0064D9]/40 rounded-lg p-5 space-y-3">
           <div className="flex justify-between items-center">
             <h2 className="text-sm font-semibold">Atur Kompensasi — {editingEmp.fullName}</h2>
-            <button type="button" onClick={() => setEditingEmp(null)} className="text-xs text-[#6E7687] cursor-pointer">Batal</button>
+            <button type="button" onClick={() => setEditingEmp(null)} className="text-xs text-[#556B82] cursor-pointer">Batal</button>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-            <div><label className="block text-[11px] text-[#6E7687] mb-1">Gaji Pokok</label><input type="number" value={basicSalary} onChange={(e) => setBasicSalary(e.target.value)} className="w-full px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md" required /></div>
-            <div><label className="block text-[11px] text-[#6E7687] mb-1">Tunjangan Tetap</label><input type="number" value={fixedAllowance} onChange={(e) => setFixedAllowance(e.target.value)} className="w-full px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md" /></div>
-            <div><label className="block text-[11px] text-[#6E7687] mb-1">Uang Makan / Hari</label><input type="number" value={mealPerDay} onChange={(e) => setMealPerDay(e.target.value)} className="w-full px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md" /></div>
-            <div><label className="block text-[11px] text-[#6E7687] mb-1">BPJS % [VALIDASI]</label><input type="number" step="0.1" value={bpjsPct} onChange={(e) => setBpjsPct(e.target.value)} className="w-full px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md" /></div>
-            <div><label className="block text-[11px] text-[#6E7687] mb-1">PPh 21 % [VALIDASI]</label><input type="number" step="0.1" value={taxPct} onChange={(e) => setTaxPct(e.target.value)} className="w-full px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md" /></div>
+            <div><label className="block text-[11px] text-[#556B82] mb-1">Gaji Pokok</label><input type="number" value={basicSalary} onChange={(e) => setBasicSalary(e.target.value)} className="w-full px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md" required /></div>
+            <div><label className="block text-[11px] text-[#556B82] mb-1">Tunjangan Tetap</label><input type="number" value={fixedAllowance} onChange={(e) => setFixedAllowance(e.target.value)} className="w-full px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md" /></div>
+            <div><label className="block text-[11px] text-[#556B82] mb-1">Uang Makan / Hari</label><input type="number" value={mealPerDay} onChange={(e) => setMealPerDay(e.target.value)} className="w-full px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md" /></div>
+            <div><label className="block text-[11px] text-[#556B82] mb-1">BPJS % [VALIDASI]</label><input type="number" step="0.1" value={bpjsPct} onChange={(e) => setBpjsPct(e.target.value)} className="w-full px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md" /></div>
+            <div><label className="block text-[11px] text-[#556B82] mb-1">PPh 21 % [VALIDASI]</label><input type="number" step="0.1" value={taxPct} onChange={(e) => setTaxPct(e.target.value)} className="w-full px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md" /></div>
           </div>
-          <button type="submit" className="px-3 py-1.5 text-xs font-semibold text-white bg-[#6F3E1D] rounded-md cursor-pointer">
+          <button type="submit" className="px-3 py-1.5 text-xs font-semibold text-white bg-[#0064D9] rounded-md cursor-pointer">
             Simpan Kompensasi
           </button>
         </form>
       )}
 
       {selectedRun && (
-        <div className="bg-white border border-[#E4E7EC] rounded-lg overflow-hidden">
-          <div className="px-4 py-3 border-b border-[#E4E7EC] flex justify-between items-center">
+        <div className="bg-white border border-[#D5DADD] rounded-lg overflow-hidden">
+          <div className="px-4 py-3 border-b border-[#D5DADD] flex flex-wrap justify-between items-center gap-2">
             <span className="text-sm font-semibold">Slip Gaji Digital — {selectedRun.run.runNumber} ({selectedRun.run.periodCode})</span>
-            <button type="button" onClick={() => setSelectedRun(null)} className="text-xs text-[#6E7687] cursor-pointer">Tutup</button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => printPayrollSlips(selectedRun.run, selectedRun.lines, company)}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium sap-btn-default cursor-pointer"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                Cetak Semua Slip
+              </button>
+              <button type="button" onClick={() => setSelectedRun(null)} className="text-xs text-[#556B82] cursor-pointer px-2 py-1 hover:text-[#1D2D3E]">Tutup</button>
+            </div>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
-              <thead className="bg-[#F7F8FA] text-[#6E7687] border-b border-[#E4E7EC]">
+              <thead className="bg-[#F5F6F7] text-[#556B82] border-b border-[#D5DADD]">
                 <tr>
                   <th className="text-left px-4 py-2">Karyawan</th>
                   <th className="text-right px-4 py-2">Hadir</th>
                   <th className="text-right px-4 py-2">Gross Pay</th>
                   <th className="text-right px-4 py-2">Potongan</th>
                   <th className="text-right px-4 py-2">Take Home Pay</th>
+                  <th className="text-right px-4 py-2">Cetak</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F2F4F7]">
+              <tbody className="divide-y divide-[#EAECEE]">
                 {selectedRun.lines.map((l: any) => (
                   <tr key={l.id}>
                     <td className="px-4 py-2">
                       <p className="font-medium">{l.employeeName}</p>
-                      <p className="text-[11px] text-[#6E7687]">{l.outletName}</p>
+                      <p className="text-[11px] text-[#556B82]">{l.outletName}</p>
                     </td>
                     <td className="px-4 py-2 text-right tabular-nums">{l.daysPresent} hr</td>
                     <td className="px-4 py-2 text-right tabular-nums">{formatIdr(Number(l.grossPay))}</td>
-                    <td className="px-4 py-2 text-right tabular-nums text-[#B91C1C]">({formatIdr(Number(l.totalDeduction))})</td>
-                    <td className="px-4 py-2 text-right tabular-nums font-bold text-[#0F766E]">{formatIdr(Number(l.netPay))}</td>
+                    <td className="px-4 py-2 text-right tabular-nums text-[#AA0808]">({formatIdr(Number(l.totalDeduction))})</td>
+                    <td className="px-4 py-2 text-right tabular-nums font-bold text-[#256F3A]">{formatIdr(Number(l.netPay))}</td>
+                    <td className="px-4 py-2 text-right">
+                      <button
+                        type="button"
+                        onClick={() => printPayrollSlips(selectedRun.run, [l], company)}
+                        className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-[#435A70] border border-[#D4DCE4] rounded hover:bg-[#EAEFF4] cursor-pointer"
+                        title={`Cetak slip gaji ${l.employeeName}`}
+                      >
+                        <Printer className="w-3 h-3" />
+                        Slip
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -305,10 +329,10 @@ export function MvpPayrollView({ user }: Props) {
         </div>
       )}
 
-      <div className="bg-white border border-[#E4E7EC] rounded-lg overflow-hidden">
-        <div className="px-4 py-3 border-b border-[#E4E7EC] text-sm font-semibold">Komponen Gaji Standar</div>
+      <div className="bg-white border border-[#D5DADD] rounded-lg overflow-hidden">
+        <div className="px-4 py-3 border-b border-[#D5DADD] text-sm font-semibold">Komponen Gaji Standar</div>
         <table className="w-full text-xs">
-          <thead className="bg-[#F7F8FA] text-[#6E7687] border-b border-[#E4E7EC]">
+          <thead className="bg-[#F5F6F7] text-[#556B82] border-b border-[#D5DADD]">
             <tr>
               <th className="text-left px-4 py-2">Kode</th>
               <th className="text-left px-4 py-2">Komponen</th>
@@ -316,13 +340,13 @@ export function MvpPayrollView({ user }: Props) {
               <th className="text-left px-4 py-2">Catatan Regulasi</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#F2F4F7]">
+          <tbody className="divide-y divide-[#EAECEE]">
             {data.components.map((c) => (
               <tr key={c.id}>
                 <td className="px-4 py-2 font-mono text-[11px]">{c.code}</td>
                 <td className="px-4 py-2 font-medium">{c.name}</td>
                 <td className="px-4 py-2 uppercase text-[10px]">{c.componentType}</td>
-                <td className="px-4 py-2 text-[#6E7687]">{c.validationNote || '-'}</td>
+                <td className="px-4 py-2 text-[#556B82]">{c.validationNote || '-'}</td>
               </tr>
             ))}
           </tbody>

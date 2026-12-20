@@ -239,17 +239,17 @@ export function MvpProductionQcView({ user, outlet }: Props) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-[#17191C]">Produksi Sederhana & Quality Control</h1>
-          <p className="text-xs text-[#6E7687] mt-1">
+          <h1 className="text-xl font-bold tracking-tight text-[#1D2D3E]">Produksi Sederhana & Quality Control</h1>
+          <p className="text-xs text-[#556B82] mt-1">
             BOM bahan setengah jadi, order produksi dengan pemotongan bahan otomatis, inspeksi mutu, dan non-conformance.
           </p>
         </div>
-        <button type="button" onClick={() => void loadAll()} disabled={loading} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border border-[#E4E7EC] rounded-md cursor-pointer self-start">
+        <button type="button" onClick={() => void loadAll()} disabled={loading} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border border-[#D5DADD] rounded-md cursor-pointer self-start">
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> Muat Ulang
         </button>
       </div>
 
-      <div className="flex flex-wrap gap-1 border-b border-[#E4E7EC] pb-2">
+      <div className="flex flex-wrap gap-1 border-b border-[#D5DADD] pb-2">
         {[
           { id: 'orders', label: 'Order Produksi', icon: Factory },
           { id: 'boms', label: 'BOM Produksi', icon: CheckSquare },
@@ -258,40 +258,40 @@ export function MvpProductionQcView({ user, outlet }: Props) {
         ].map((t) => {
           const Icon = t.icon;
           return (
-            <button key={t.id} type="button" onClick={() => setSubTab(t.id as SubTab)} className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer ${subTab === t.id ? 'bg-[#F7F1EC] text-[#6F3E1D]' : 'text-[#525866] hover:bg-[#F2F4F7]'}`}>
+            <button key={t.id} type="button" onClick={() => setSubTab(t.id as SubTab)} className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer ${subTab === t.id ? 'bg-[#EBF5FF] text-[#0064D9]' : 'text-[#475E75] hover:bg-[#EAECEE]'}`}>
               <Icon className="w-3.5 h-3.5" /> {t.label}
             </button>
           );
         })}
       </div>
 
-      {error && <div className="p-3 bg-[#FEF2F2] border border-[#FECACA] rounded-md text-xs text-[#B91C1C]">{error}</div>}
-      {notice && <div className="p-3 bg-[#F0FDFA] border border-[#99F6E4] rounded-md text-xs text-[#0F766E]">{notice}</div>}
+      {error && <div className="p-3 bg-[#FFF3F3] border border-[#F5C2C2] rounded-md text-xs text-[#AA0808]">{error}</div>}
+      {notice && <div className="p-3 bg-[#F5FAF5] border border-[#C2DEC8] rounded-md text-xs text-[#256F3A]">{notice}</div>}
 
       {subTab === 'orders' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {canProd && (
-            <form onSubmit={(e) => void createOrder(e)} className="bg-white border border-[#E4E7EC] rounded-lg p-5 space-y-3 h-fit">
-              <h2 className="text-sm font-semibold text-[#17191C]">Buat Order Produksi</h2>
-              <select required value={ordBomId} onChange={(e) => setOrdBomId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md">
+            <form onSubmit={(e) => void createOrder(e)} className="bg-white border border-[#D5DADD] rounded-lg p-5 space-y-3 h-fit">
+              <h2 className="text-sm font-semibold text-[#1D2D3E]">Buat Order Produksi</h2>
+              <select required value={ordBomId} onChange={(e) => setOrdBomId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md">
                 <option value="">Pilih BOM Produksi *</option>
                 {boms.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
               </select>
-              <select required value={ordWhId} onChange={(e) => setOrdWhId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md">
+              <select required value={ordWhId} onChange={(e) => setOrdWhId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md">
                 {warehouses.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
               </select>
-              <input required type="number" step="0.01" min="0.01" placeholder="Target Qty" value={ordQty} onChange={(e) => setOrdQty(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md" />
-              <button type="submit" disabled={!ordBomId} className="w-full py-2 text-xs font-semibold text-white bg-[#6F3E1D] disabled:opacity-50 rounded-md cursor-pointer">Jadwalkan Produksi</button>
+              <input required type="number" step="0.01" min="0.01" placeholder="Target Qty" value={ordQty} onChange={(e) => setOrdQty(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md" />
+              <button type="submit" disabled={!ordBomId} className="w-full py-2 text-xs font-semibold text-white bg-[#0064D9] disabled:opacity-50 rounded-md cursor-pointer">Jadwalkan Produksi</button>
             </form>
           )}
-          <div className={`${canProd ? 'lg:col-span-2' : 'lg:col-span-3'} bg-white border border-[#E4E7EC] rounded-lg p-5 overflow-x-auto`}>
-            <h2 className="text-sm font-semibold text-[#17191C] mb-3">Order Produksi ({orders.length})</h2>
+          <div className={`${canProd ? 'lg:col-span-2' : 'lg:col-span-3'} bg-white border border-[#D5DADD] rounded-lg p-5 overflow-x-auto`}>
+            <h2 className="text-sm font-semibold text-[#1D2D3E] mb-3">Order Produksi ({orders.length})</h2>
             {orders.length === 0 ? (
-              <p className="text-xs text-[#6E7687] py-6 text-center">Buat BOM produksi terlebih dahulu, lalu jalankan order produksi.</p>
+              <p className="text-xs text-[#556B82] py-6 text-center">Buat BOM produksi terlebih dahulu, lalu jalankan order produksi.</p>
             ) : (
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="border-b border-[#E4E7EC] text-[#6E7687] text-left">
+                  <tr className="border-b border-[#D5DADD] text-[#556B82] text-left">
                     <th className="py-2 font-medium">No. Order</th>
                     <th className="py-2 font-medium">BOM & Gudang</th>
                     <th className="py-2 font-medium text-right">Target / Yield</th>
@@ -300,17 +300,17 @@ export function MvpProductionQcView({ user, outlet }: Props) {
                     <th className="py-2 font-medium text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F2F4F7]">
+                <tbody className="divide-y divide-[#EAECEE]">
                   {orders.map((o) => (
                     <tr key={o.id}>
-                      <td className="py-2.5 font-mono">{o.prodNumber}<div className="text-[11px] text-[#6E7687]">{o.batchNumber || '-'}</div></td>
-                      <td className="py-2.5 font-medium">{o.bomName}<div className="text-[11px] font-normal text-[#6E7687]">{o.warehouseName}</div></td>
-                      <td className="py-2.5 text-right tabular-nums">{formatQty(o.plannedQty)}<div className="text-[11px] text-[#6E7687]">{o.yieldPct ? formatPct(o.yieldPct) : '—'}</div></td>
+                      <td className="py-2.5 font-mono">{o.prodNumber}<div className="text-[11px] text-[#556B82]">{o.batchNumber || '-'}</div></td>
+                      <td className="py-2.5 font-medium">{o.bomName}<div className="text-[11px] font-normal text-[#556B82]">{o.warehouseName}</div></td>
+                      <td className="py-2.5 text-right tabular-nums">{formatQty(o.plannedQty)}<div className="text-[11px] text-[#556B82]">{o.yieldPct ? formatPct(o.yieldPct) : '—'}</div></td>
                       <td className="py-2.5 text-right tabular-nums">{o.totalCost ? formatIdr(o.totalCost) : '—'}</td>
-                      <td className="py-2.5"><span className="px-2 py-0.5 rounded bg-[#F2F4F7] text-[11px]">{o.status}</span></td>
+                      <td className="py-2.5"><span className="px-2 py-0.5 rounded bg-[#EAECEE] text-[11px]">{o.status}</span></td>
                       <td className="py-2.5 text-right space-x-1">
                         {canProd && o.status === 'planned' && (
-                          <button type="button" onClick={() => void completeOrder(o, 'passed')} className="px-2 py-1 text-[11px] text-white bg-[#0F766E] rounded cursor-pointer">Selesai & QC Lolos</button>
+                          <button type="button" onClick={() => void completeOrder(o, 'passed')} className="px-2 py-1 text-[11px] text-white bg-[#256F3A] rounded cursor-pointer">Selesai & QC Lolos</button>
                         )}
                       </td>
                     </tr>
@@ -325,46 +325,46 @@ export function MvpProductionQcView({ user, outlet }: Props) {
       {subTab === 'boms' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {canProd && (
-            <form onSubmit={(e) => void createBom(e)} className="bg-white border border-[#E4E7EC] rounded-lg p-5 space-y-3 h-fit">
-              <h2 className="text-sm font-semibold text-[#17191C]">Tambah BOM Produksi</h2>
-              <input required placeholder="Nama BOM (mis. House Syrup Batch)" value={bomName} onChange={(e) => setBomName(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md" />
-              <label className="block text-[11px] text-[#6E7687]">
+            <form onSubmit={(e) => void createBom(e)} className="bg-white border border-[#D5DADD] rounded-lg p-5 space-y-3 h-fit">
+              <h2 className="text-sm font-semibold text-[#1D2D3E]">Tambah BOM Produksi</h2>
+              <input required placeholder="Nama BOM (mis. House Syrup Batch)" value={bomName} onChange={(e) => setBomName(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md" />
+              <label className="block text-[11px] text-[#556B82]">
                 Bahan Hasil (Output)
-                <select value={bomOutIngId} onChange={(e) => setBomOutIngId(e.target.value)} className="w-full mt-1 px-3 py-1.5 text-xs text-[#17191C] border border-[#E4E7EC] rounded-md">
+                <select value={bomOutIngId} onChange={(e) => setBomOutIngId(e.target.value)} className="w-full mt-1 px-3 py-1.5 text-xs text-[#1D2D3E] border border-[#D5DADD] rounded-md">
                   {ingredients.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}
                 </select>
               </label>
               <div className="grid grid-cols-2 gap-2">
-                <label className="text-[11px] text-[#6E7687]">Standar Yield<input type="number" min="1" value={bomYield} onChange={(e) => setBomYield(e.target.value)} className="w-full mt-1 px-3 py-1.5 text-xs text-[#17191C] border border-[#E4E7EC] rounded-md" /></label>
-                <label className="text-[11px] text-[#6E7687]">Umur Simpan (hr)<input type="number" min="1" value={bomShelfLife} onChange={(e) => setBomShelfLife(e.target.value)} className="w-full mt-1 px-3 py-1.5 text-xs text-[#17191C] border border-[#E4E7EC] rounded-md" /></label>
+                <label className="text-[11px] text-[#556B82]">Standar Yield<input type="number" min="1" value={bomYield} onChange={(e) => setBomYield(e.target.value)} className="w-full mt-1 px-3 py-1.5 text-xs text-[#1D2D3E] border border-[#D5DADD] rounded-md" /></label>
+                <label className="text-[11px] text-[#556B82]">Umur Simpan (hr)<input type="number" min="1" value={bomShelfLife} onChange={(e) => setBomShelfLife(e.target.value)} className="w-full mt-1 px-3 py-1.5 text-xs text-[#1D2D3E] border border-[#D5DADD] rounded-md" /></label>
               </div>
-              <label className="block text-[11px] text-[#6E7687]">
+              <label className="block text-[11px] text-[#556B82]">
                 Bahan Baku Input
-                <select value={bomInIngId} onChange={(e) => setBomInIngId(e.target.value)} className="w-full mt-1 px-3 py-1.5 text-xs text-[#17191C] border border-[#E4E7EC] rounded-md">
+                <select value={bomInIngId} onChange={(e) => setBomInIngId(e.target.value)} className="w-full mt-1 px-3 py-1.5 text-xs text-[#1D2D3E] border border-[#D5DADD] rounded-md">
                   {ingredients.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}
                 </select>
               </label>
               <div className="grid grid-cols-2 gap-2">
-                <input type="number" step="0.01" min="0.01" placeholder="Qty Input" value={bomInQty} onChange={(e) => setBomInQty(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md" />
-                <select value={bomInUomId} onChange={(e) => setBomInUomId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md">
+                <input type="number" step="0.01" min="0.01" placeholder="Qty Input" value={bomInQty} onChange={(e) => setBomInQty(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md" />
+                <select value={bomInUomId} onChange={(e) => setBomInUomId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md">
                   {uoms.map((u) => <option key={u.id} value={u.id}>{u.code}</option>)}
                 </select>
               </div>
-              <button type="submit" className="w-full py-2 text-xs font-semibold text-white bg-[#6F3E1D] rounded-md cursor-pointer">Simpan BOM</button>
+              <button type="submit" className="w-full py-2 text-xs font-semibold text-white bg-[#0064D9] rounded-md cursor-pointer">Simpan BOM</button>
             </form>
           )}
-          <div className={`${canProd ? 'lg:col-span-2' : 'lg:col-span-3'} bg-white border border-[#E4E7EC] rounded-lg p-5 space-y-3`}>
-            <h2 className="text-sm font-semibold text-[#17191C]">Daftar BOM ({boms.length})</h2>
+          <div className={`${canProd ? 'lg:col-span-2' : 'lg:col-span-3'} bg-white border border-[#D5DADD] rounded-lg p-5 space-y-3`}>
+            <h2 className="text-sm font-semibold text-[#1D2D3E]">Daftar BOM ({boms.length})</h2>
             {boms.length === 0 ? (
-              <p className="text-xs text-[#6E7687] py-6 text-center">Belum ada BOM produksi.</p>
+              <p className="text-xs text-[#556B82] py-6 text-center">Belum ada BOM produksi.</p>
             ) : boms.map((b) => (
-              <div key={b.id} className="border border-[#E4E7EC] rounded-md p-3 text-xs space-y-1">
+              <div key={b.id} className="border border-[#D5DADD] rounded-md p-3 text-xs space-y-1">
                 <div className="flex justify-between">
-                  <span className="font-semibold text-[#17191C]">{b.name}</span>
-                  <span className="font-mono text-[#6E7687]">{b.code}</span>
+                  <span className="font-semibold text-[#1D2D3E]">{b.name}</span>
+                  <span className="font-mono text-[#556B82]">{b.code}</span>
                 </div>
-                <p className="text-[#525866]">Output: {b.outputIngredientName} (Yield {formatQty(b.standardYieldQty)}, shelf life {b.shelfLifeDays} hari)</p>
-                <p className="text-[11px] text-[#6E7687]">Input: {b.items.map((it) => `${it.ingredientName} ${formatQty(it.quantity)} ${it.uomCode}`).join(', ')}</p>
+                <p className="text-[#475E75]">Output: {b.outputIngredientName} (Yield {formatQty(b.standardYieldQty)}, shelf life {b.shelfLifeDays} hari)</p>
+                <p className="text-[11px] text-[#556B82]">Input: {b.items.map((it) => `${it.ingredientName} ${formatQty(it.quantity)} ${it.uomCode}`).join(', ')}</p>
               </div>
             ))}
           </div>
@@ -374,36 +374,36 @@ export function MvpProductionQcView({ user, outlet }: Props) {
       {subTab === 'inspections' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {canQa && (
-            <form onSubmit={(e) => void submitInspection(e)} className="bg-white border border-[#E4E7EC] rounded-lg p-5 space-y-3 h-fit">
-              <h2 className="text-sm font-semibold text-[#17191C]">Catat Inspeksi Mutu (QC)</h2>
-              <select value={qcRefType} onChange={(e) => setQcRefType(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md">
+            <form onSubmit={(e) => void submitInspection(e)} className="bg-white border border-[#D5DADD] rounded-lg p-5 space-y-3 h-fit">
+              <h2 className="text-sm font-semibold text-[#1D2D3E]">Catat Inspeksi Mutu (QC)</h2>
+              <select value={qcRefType} onChange={(e) => setQcRefType(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md">
                 <option value="goods_receipt">Goods Receipt</option>
                 <option value="production_order">Order Produksi</option>
                 <option value="batch">Batch Stok</option>
               </select>
-              <input placeholder="No. Referensi (PO/GR/Batch)" value={qcRefId} onChange={(e) => setQcRefId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md" />
-              <input placeholder="Nama Checklist QC" value={qcTplName} onChange={(e) => setQcTplName(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md" />
-              <select value={qcResult} onChange={(e) => setQcResult(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md">
+              <input placeholder="No. Referensi (PO/GR/Batch)" value={qcRefId} onChange={(e) => setQcRefId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md" />
+              <input placeholder="Nama Checklist QC" value={qcTplName} onChange={(e) => setQcTplName(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md" />
+              <select value={qcResult} onChange={(e) => setQcResult(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md">
                 <option value="passed">Lolos (Passed)</option>
                 <option value="quarantine">Karantina</option>
                 <option value="failed">Gagal (Otomatis buat NC)</option>
               </select>
-              <textarea placeholder="Catatan temuan / suhu / aroma" value={qcNotes} onChange={(e) => setQcNotes(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md" rows={2} />
-              <button type="submit" className="w-full py-2 text-xs font-semibold text-white bg-[#6F3E1D] rounded-md cursor-pointer">Simpan Inspeksi</button>
+              <textarea placeholder="Catatan temuan / suhu / aroma" value={qcNotes} onChange={(e) => setQcNotes(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md" rows={2} />
+              <button type="submit" className="w-full py-2 text-xs font-semibold text-white bg-[#0064D9] rounded-md cursor-pointer">Simpan Inspeksi</button>
             </form>
           )}
-          <div className={`${canQa ? 'lg:col-span-2' : 'lg:col-span-3'} bg-white border border-[#E4E7EC] rounded-lg p-5 overflow-x-auto`}>
-            <h2 className="text-sm font-semibold text-[#17191C] mb-3">Riwayat Inspeksi ({inspections.length})</h2>
-            {inspections.length === 0 ? <p className="text-xs text-[#6E7687] py-6 text-center">Belum ada catatan inspeksi QC.</p> : (
+          <div className={`${canQa ? 'lg:col-span-2' : 'lg:col-span-3'} bg-white border border-[#D5DADD] rounded-lg p-5 overflow-x-auto`}>
+            <h2 className="text-sm font-semibold text-[#1D2D3E] mb-3">Riwayat Inspeksi ({inspections.length})</h2>
+            {inspections.length === 0 ? <p className="text-xs text-[#556B82] py-6 text-center">Belum ada catatan inspeksi QC.</p> : (
               <table className="w-full text-xs">
-                <thead><tr className="border-b border-[#E4E7EC] text-[#6E7687] text-left"><th className="py-2 font-medium">No. QC</th><th className="py-2 font-medium">Referensi</th><th className="py-2 font-medium">Hasil</th><th className="py-2 font-medium">Catatan</th></tr></thead>
-                <tbody className="divide-y divide-[#F2F4F7]">
+                <thead><tr className="border-b border-[#D5DADD] text-[#556B82] text-left"><th className="py-2 font-medium">No. QC</th><th className="py-2 font-medium">Referensi</th><th className="py-2 font-medium">Hasil</th><th className="py-2 font-medium">Catatan</th></tr></thead>
+                <tbody className="divide-y divide-[#EAECEE]">
                   {inspections.map((i) => (
                     <tr key={i.id}>
                       <td className="py-2.5 font-mono">{i.inspectionNumber}</td>
                       <td className="py-2.5">{i.refType} · {i.refId}</td>
-                      <td className="py-2.5"><span className={`px-2 py-0.5 rounded text-[11px] font-medium ${i.result === 'passed' ? 'bg-[#F0FDFA] text-[#0F766E]' : 'bg-[#FEF2F2] text-[#B91C1C]'}`}>{i.result}</span></td>
-                      <td className="py-2.5 text-[#525866]">{i.notes || '-'}</td>
+                      <td className="py-2.5"><span className={`px-2 py-0.5 rounded text-[11px] font-medium ${i.result === 'passed' ? 'bg-[#F5FAF5] text-[#256F3A]' : 'bg-[#FFF3F3] text-[#AA0808]'}`}>{i.result}</span></td>
+                      <td className="py-2.5 text-[#475E75]">{i.notes || '-'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -414,19 +414,19 @@ export function MvpProductionQcView({ user, outlet }: Props) {
       )}
 
       {subTab === 'nc' && (
-        <div className="bg-white border border-[#E4E7EC] rounded-lg p-5 overflow-x-auto">
-          <h2 className="text-sm font-semibold text-[#17191C] mb-3">Non-Conformance & Tindakan Korektif ({ncs.length})</h2>
-          {ncs.length === 0 ? <p className="text-xs text-[#0F766E] py-6 text-center">Tidak ada temuan non-conformance terbuka.</p> : (
+        <div className="bg-white border border-[#D5DADD] rounded-lg p-5 overflow-x-auto">
+          <h2 className="text-sm font-semibold text-[#1D2D3E] mb-3">Non-Conformance & Tindakan Korektif ({ncs.length})</h2>
+          {ncs.length === 0 ? <p className="text-xs text-[#256F3A] py-6 text-center">Tidak ada temuan non-conformance terbuka.</p> : (
             <table className="w-full text-xs">
-              <thead><tr className="border-b border-[#E4E7EC] text-[#6E7687] text-left"><th className="py-2 font-medium">No. NC</th><th className="py-2 font-medium">Deskripsi</th><th className="py-2 font-medium">Severity</th><th className="py-2 font-medium">Status</th><th className="py-2 font-medium text-right">Aksi</th></tr></thead>
-              <tbody className="divide-y divide-[#F2F4F7]">
+              <thead><tr className="border-b border-[#D5DADD] text-[#556B82] text-left"><th className="py-2 font-medium">No. NC</th><th className="py-2 font-medium">Deskripsi</th><th className="py-2 font-medium">Severity</th><th className="py-2 font-medium">Status</th><th className="py-2 font-medium text-right">Aksi</th></tr></thead>
+              <tbody className="divide-y divide-[#EAECEE]">
                 {ncs.map((n) => (
                   <tr key={n.id}>
                     <td className="py-2.5 font-mono">{n.ncNumber}</td>
-                    <td className="py-2.5">{n.description}<div className="text-[11px] text-[#6E7687]">{n.correctiveAction || 'Belum ada tindakan korektif'}</div></td>
+                    <td className="py-2.5">{n.description}<div className="text-[11px] text-[#556B82]">{n.correctiveAction || 'Belum ada tindakan korektif'}</div></td>
                     <td className="py-2.5 uppercase text-[11px] font-medium">{n.severity}</td>
-                    <td className="py-2.5"><span className="px-2 py-0.5 rounded bg-[#F2F4F7] text-[11px]">{n.status}</span></td>
-                    <td className="py-2.5 text-right">{canQa && n.status !== 'closed' && <button type="button" onClick={() => void closeNc(n.id)} className="px-2 py-1 text-[11px] text-white bg-[#0F766E] rounded cursor-pointer">Tutup</button>}</td>
+                    <td className="py-2.5"><span className="px-2 py-0.5 rounded bg-[#EAECEE] text-[11px]">{n.status}</span></td>
+                    <td className="py-2.5 text-right">{canQa && n.status !== 'closed' && <button type="button" onClick={() => void closeNc(n.id)} className="px-2 py-1 text-[11px] text-white bg-[#256F3A] rounded cursor-pointer">Tutup</button>}</td>
                   </tr>
                 ))}
               </tbody>

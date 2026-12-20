@@ -1,8 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
-import { RefreshCw, X } from 'lucide-react';
+import { Printer, RefreshCw, X } from 'lucide-react';
 import { authFetch } from '../../lib/firebase';
 import type { MvpOrder, MvpOutlet, MvpShift, MvpUser } from '../../types/mvp';
 import { formatDateTime, formatIdr, formatQty } from '../../utils/mvpFormat';
+import {
+  getSavedThermalWidth,
+  printThermalReceipt,
+  saveThermalWidth,
+  type ThermalWidth,
+} from '../../utils/printTemplates';
 
 interface Props {
   user: MvpUser;
@@ -20,6 +26,7 @@ export function MvpOrdersView({ user, outlet }: Props) {
   const [reason, setReason] = useState('');
   const [pin, setPin] = useState('');
   const [message, setMessage] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+  const [thermalWidth, setThermalWidth] = useState<ThermalWidth>(() => getSavedThermalWidth());
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -77,21 +84,21 @@ export function MvpOrdersView({ user, outlet }: Props) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-[#17191C]">
+          <h1 className="text-xl font-bold tracking-tight text-[#1D2D3E]">
             Riwayat Transaksi & Shift
           </h1>
-          <p className="text-xs text-[#6E7687] mt-1">
+          <p className="text-xs text-[#556B82] mt-1">
             Pembatalan (void) dan refund tercatat permanen dengan pembalikan stok otomatis.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="inline-flex border border-[#E4E7EC] rounded-md bg-white p-0.5">
+          <div className="inline-flex border border-[#D5DADD] rounded-md bg-white p-0.5">
             <button
               type="button"
               onClick={() => setTab('orders')}
               className={`px-3 py-1 text-xs font-medium rounded-sm cursor-pointer ${
-                tab === 'orders' ? 'bg-[#F7F1EC] text-[#6F3E1D]' : 'text-[#525866]'
+                tab === 'orders' ? 'bg-[#EBF5FF] text-[#0064D9]' : 'text-[#475E75]'
               }`}
             >
               Order ({orders.length})
@@ -100,7 +107,7 @@ export function MvpOrdersView({ user, outlet }: Props) {
               type="button"
               onClick={() => setTab('shifts')}
               className={`px-3 py-1 text-xs font-medium rounded-sm cursor-pointer ${
-                tab === 'shifts' ? 'bg-[#F7F1EC] text-[#6F3E1D]' : 'text-[#525866]'
+                tab === 'shifts' ? 'bg-[#EBF5FF] text-[#0064D9]' : 'text-[#475E75]'
               }`}
             >
               Shift ({shifts.length})
@@ -111,13 +118,13 @@ export function MvpOrdersView({ user, outlet }: Props) {
               type="date"
               value={dateFilter}
               onChange={(e) => setDateFilter(e.target.value)}
-              className="px-2.5 py-1.5 text-xs bg-white border border-[#E4E7EC] rounded-md"
+              className="px-2.5 py-1.5 text-xs bg-white border border-[#D5DADD] rounded-md"
             />
           )}
           <button
             type="button"
             onClick={() => void load()}
-            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs bg-white border border-[#E4E7EC] rounded-md cursor-pointer hover:bg-[#F2F4F7]"
+            className="inline-flex items-center gap-1 px-3 py-1.5 text-xs bg-white border border-[#D5DADD] rounded-md cursor-pointer hover:bg-[#EAECEE]"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           </button>
@@ -128,8 +135,8 @@ export function MvpOrdersView({ user, outlet }: Props) {
         <div
           className={`p-3 text-xs rounded-md border ${
             message.type === 'ok'
-              ? 'bg-[#F0FDFA] border-[#99F6E4] text-[#0F766E]'
-              : 'bg-[#FEF2F2] border-[#FECACA] text-[#B91C1C]'
+              ? 'bg-[#F5FAF5] border-[#C2DEC8] text-[#256F3A]'
+              : 'bg-[#FFF3F3] border-[#F5C2C2] text-[#AA0808]'
           }`}
         >
           {message.text}
@@ -137,10 +144,10 @@ export function MvpOrdersView({ user, outlet }: Props) {
       )}
 
       {tab === 'orders' ? (
-        <div className="bg-white border border-[#E4E7EC] rounded-lg overflow-hidden">
+        <div className="bg-white border border-[#D5DADD] rounded-lg overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
-              <thead className="bg-[#F7F8FA] border-b border-[#E4E7EC] text-[#6E7687] text-left">
+              <thead className="bg-[#F5F6F7] border-b border-[#D5DADD] text-[#556B82] text-left">
                 <tr>
                   <th className="px-4 py-2.5 font-medium">No. Order</th>
                   <th className="px-4 py-2.5 font-medium">Waktu</th>
@@ -151,26 +158,26 @@ export function MvpOrdersView({ user, outlet }: Props) {
                   <th className="px-4 py-2.5 font-medium text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F2F4F7]">
+              <tbody className="divide-y divide-[#EAECEE]">
                 {orders.map((o) => (
-                  <tr key={o.id} className="hover:bg-[#F7F8FA]">
-                    <td className="px-4 py-2.5 font-mono text-[#17191C]">
+                  <tr key={o.id} className="hover:bg-[#F5F6F7]">
+                    <td className="px-4 py-2.5 font-mono text-[#1D2D3E]">
                       {o.orderNumber}
                       {o.isOfflineOrigin && (
-                        <span className="ml-1.5 text-[10px] font-sans text-[#B45309]">[Offline]</span>
+                        <span className="ml-1.5 text-[10px] font-sans text-[#B44B00]">[Offline]</span>
                       )}
                     </td>
-                    <td className="px-4 py-2.5 text-[#525866] whitespace-nowrap">{formatDateTime(o.createdAt)}</td>
-                    <td className="px-4 py-2.5 text-[#525866]">{o.cashierName}</td>
-                    <td className="px-4 py-2.5 text-[#525866]">{o.payments[0]?.paymentNameSnapshot || '-'}</td>
+                    <td className="px-4 py-2.5 text-[#475E75] whitespace-nowrap">{formatDateTime(o.createdAt)}</td>
+                    <td className="px-4 py-2.5 text-[#475E75]">{o.cashierName}</td>
+                    <td className="px-4 py-2.5 text-[#475E75]">{o.payments[0]?.paymentNameSnapshot || '-'}</td>
                     <td className="px-4 py-2.5 font-medium">
                       <span
                         className={
                           o.orderStatus === 'paid'
-                            ? 'text-[#0F766E]'
+                            ? 'text-[#256F3A]'
                             : o.orderStatus === 'refunded'
-                              ? 'text-[#B45309]'
-                              : 'text-[#B91C1C]'
+                              ? 'text-[#B44B00]'
+                              : 'text-[#AA0808]'
                         }
                       >
                         {o.orderStatus === 'paid' ? 'Lunas' : o.orderStatus === 'refunded' ? 'Refund' : 'Void'}
@@ -181,7 +188,7 @@ export function MvpOrdersView({ user, outlet }: Props) {
                       <button
                         type="button"
                         onClick={() => setSelected(o)}
-                        className="text-[#6F3E1D] font-medium hover:underline cursor-pointer"
+                        className="text-[#0064D9] font-medium hover:underline cursor-pointer"
                       >
                         Detail
                       </button>
@@ -190,7 +197,7 @@ export function MvpOrdersView({ user, outlet }: Props) {
                 ))}
                 {orders.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="px-4 py-8 text-center text-[#6E7687]">
+                    <td colSpan={7} className="px-4 py-8 text-center text-[#556B82]">
                       Belum ada transaksi tercatat di outlet ini.
                     </td>
                   </tr>
@@ -200,10 +207,10 @@ export function MvpOrdersView({ user, outlet }: Props) {
           </div>
         </div>
       ) : (
-        <div className="bg-white border border-[#E4E7EC] rounded-lg overflow-hidden">
+        <div className="bg-white border border-[#D5DADD] rounded-lg overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
-              <thead className="bg-[#F7F8FA] border-b border-[#E4E7EC] text-[#6E7687] text-left">
+              <thead className="bg-[#F5F6F7] border-b border-[#D5DADD] text-[#556B82] text-left">
                 <tr>
                   <th className="px-4 py-2.5 font-medium">No. Shift</th>
                   <th className="px-4 py-2.5 font-medium">Kasir</th>
@@ -214,12 +221,12 @@ export function MvpOrdersView({ user, outlet }: Props) {
                   <th className="px-4 py-2.5 font-medium text-right">Selisih</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F2F4F7]">
+              <tbody className="divide-y divide-[#EAECEE]">
                 {shifts.map((s) => (
                   <tr key={s.id}>
                     <td className="px-4 py-2.5 font-mono">{s.shiftNumber}</td>
                     <td className="px-4 py-2.5">{s.cashierName}</td>
-                    <td className={`px-4 py-2.5 font-medium ${s.status === 'open' ? 'text-[#0F766E]' : 'text-[#525866]'}`}>
+                    <td className={`px-4 py-2.5 font-medium ${s.status === 'open' ? 'text-[#256F3A]' : 'text-[#475E75]'}`}>
                       {s.status === 'open' ? 'Terbuka' : 'Ditutup'}
                     </td>
                     <td className="px-4 py-2.5 text-right tabular-nums">{formatIdr(s.openingCash)}</td>
@@ -229,14 +236,14 @@ export function MvpOrdersView({ user, outlet }: Props) {
                     <td className="px-4 py-2.5 text-right tabular-nums">
                       {formatIdr(s.expectedCash)} / {s.actualCash != null ? formatIdr(s.actualCash) : '—'}
                     </td>
-                    <td className={`px-4 py-2.5 text-right tabular-nums font-semibold ${Number(s.cashVariance) !== 0 ? 'text-[#B91C1C]' : 'text-[#0F766E]'}`}>
+                    <td className={`px-4 py-2.5 text-right tabular-nums font-semibold ${Number(s.cashVariance) !== 0 ? 'text-[#AA0808]' : 'text-[#256F3A]'}`}>
                       {s.cashVariance != null ? formatIdr(s.cashVariance) : '—'}
                     </td>
                   </tr>
                 ))}
                 {shifts.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="px-4 py-8 text-center text-[#6E7687]">
+                    <td colSpan={7} className="px-4 py-8 text-center text-[#556B82]">
                       Belum ada riwayat shift.
                     </td>
                   </tr>
@@ -249,15 +256,15 @@ export function MvpOrdersView({ user, outlet }: Props) {
 
       {selected && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="fixed inset-0 bg-[#17191C]/40" onClick={() => { setSelected(null); setActionType(null); }} />
-          <div className="relative bg-white border border-[#E4E7EC] rounded-lg w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#E4E7EC] pb-3">
+          <div className="fixed inset-0 bg-[#1D2D3E]/40" onClick={() => { setSelected(null); setActionType(null); }} />
+          <div className="relative bg-white border border-[#D5DADD] rounded-lg w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#D5DADD] pb-3">
               <div>
-                <h3 className="text-sm font-semibold text-[#17191C]">{selected.orderNumber}</h3>
-                <p className="text-[11px] text-[#6E7687]">{formatDateTime(selected.createdAt)}</p>
+                <h3 className="text-sm font-semibold text-[#1D2D3E]">{selected.orderNumber}</h3>
+                <p className="text-[11px] text-[#556B82]">{formatDateTime(selected.createdAt)}</p>
               </div>
               <button type="button" onClick={() => { setSelected(null); setActionType(null); }} className="cursor-pointer">
-                <X className="w-4 h-4 text-[#6E7687]" />
+                <X className="w-4 h-4 text-[#556B82]" />
               </button>
             </div>
 
@@ -268,39 +275,104 @@ export function MvpOrdersView({ user, outlet }: Props) {
                   <span className="tabular-nums font-medium">{formatIdr(it.lineTotal)}</span>
                 </div>
               ))}
-              <div className="border-t border-[#E4E7EC] pt-2 space-y-1">
-                <div className="flex justify-between text-[#525866]"><span>Subtotal</span><span className="tabular-nums">{formatIdr(selected.subtotal)}</span></div>
-                <div className="flex justify-between text-[#525866]"><span>Diskon</span><span className="tabular-nums">-{formatIdr(selected.discountAmount)}</span></div>
-                <div className="flex justify-between text-[#525866]"><span>Pajak ({selected.taxRatePercent}%)</span><span className="tabular-nums">{formatIdr(selected.taxAmount)}</span></div>
+              <div className="border-t border-[#D5DADD] pt-2 space-y-1">
+                <div className="flex justify-between text-[#475E75]"><span>Subtotal</span><span className="tabular-nums">{formatIdr(selected.subtotal)}</span></div>
+                <div className="flex justify-between text-[#475E75]"><span>Diskon</span><span className="tabular-nums">-{formatIdr(selected.discountAmount)}</span></div>
+                <div className="flex justify-between text-[#475E75]"><span>Pajak ({selected.taxRatePercent}%)</span><span className="tabular-nums">{formatIdr(selected.taxAmount)}</span></div>
                 <div className="flex justify-between font-bold text-sm"><span>Total</span><span className="tabular-nums">{formatIdr(selected.grandTotal)}</span></div>
               </div>
-              {selected.voidReason && <p className="text-[#B91C1C]">Alasan Void: {selected.voidReason}</p>}
-              {selected.refundReason && <p className="text-[#B45309]">Alasan Refund: {selected.refundReason}</p>}
-              {selected.conflictNote && <p className="text-[#B45309]">Catatan Konflik: {selected.conflictNote}</p>}
+              {selected.voidReason && <p className="text-[#AA0808]">Alasan Void: {selected.voidReason}</p>}
+              {selected.refundReason && <p className="text-[#B44B00]">Alasan Refund: {selected.refundReason}</p>}
+              {selected.conflictNote && <p className="text-[#B44B00]">Catatan Konflik: {selected.conflictNote}</p>}
             </div>
 
-            {selected.orderStatus === 'paid' && !actionType && (
-              <div className="flex gap-2 pt-2 border-t border-[#E4E7EC]">
-                <button
-                  type="button"
-                  onClick={() => setActionType('void')}
-                  className="flex-1 py-2 text-xs font-medium border border-[#FECACA] text-[#B91C1C] rounded-md cursor-pointer hover:bg-[#FEF2F2]"
-                >
-                  Void Order
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActionType('refund')}
-                  className="flex-1 py-2 text-xs font-medium border border-[#FCD34D] text-[#B45309] rounded-md cursor-pointer hover:bg-[#FFFBEB]"
-                >
-                  Refund Order
-                </button>
+            {!actionType && (
+              <div className="space-y-2 pt-2 border-t border-[#D5DADD]">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="inline-flex rounded-md border border-[#D4DCE4] bg-[#F3F5F8] p-0.5">
+                    {(['58mm', '80mm'] as ThermalWidth[]).map((w) => (
+                      <button
+                        key={w}
+                        type="button"
+                        onClick={() => {
+                          setThermalWidth(w);
+                          saveThermalWidth(w);
+                        }}
+                        className={`px-2 py-0.5 text-[10.5px] font-semibold rounded cursor-pointer ${
+                          thermalWidth === w
+                            ? 'bg-white text-[#0052B3] border border-[#CBD5E1]'
+                            : 'text-[#556B82]'
+                        }`}
+                      >
+                        {w}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const pay = selected.payments[0];
+                      printThermalReceipt(
+                        {
+                          orderNumber: selected.orderNumber,
+                          outletName: selected.outletName || outlet.name,
+                          outletAddress: outlet.address,
+                          outletPhone: outlet.phone,
+                          receiptHeader: outlet.receiptHeader,
+                          customerName: selected.customerName,
+                          cashierName: selected.cashierName,
+                          paymentName: pay?.paymentNameSnapshot || 'Pembayaran',
+                          subtotal: Number(selected.subtotal),
+                          discountAmount: Number(selected.discountAmount),
+                          taxAmount: Number(selected.taxAmount),
+                          taxRatePercent: selected.taxRatePercent,
+                          grandTotal: Number(selected.grandTotal),
+                          amountTendered: Number(pay?.amountTendered ?? selected.grandTotal),
+                          changeAmount: Number(pay?.changeAmount ?? 0),
+                          createdAt: selected.createdAt,
+                          isOfflineQueued: selected.isOfflineOrigin && selected.syncStatus !== 'synced',
+                          items: selected.items.map((it) => ({
+                            name: it.productNameSnapshot,
+                            qty: Number(it.quantity),
+                            mods: it.notes || undefined,
+                            total: Number(it.lineTotal),
+                          })),
+                          footer: outlet.receiptFooter || 'Terima kasih!',
+                        },
+                        thermalWidth
+                      );
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium sap-btn-default cursor-pointer"
+                  >
+                    <Printer className="w-3.5 h-3.5" />
+                    Cetak Struk {thermalWidth}
+                  </button>
+                </div>
+
+                {selected.orderStatus === 'paid' && (
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setActionType('void')}
+                      className="flex-1 py-2 text-xs font-medium border border-[#F5C2C2] text-[#AA0808] rounded-md cursor-pointer hover:bg-[#FFF3F3]"
+                    >
+                      Void Order
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActionType('refund')}
+                      className="flex-1 py-2 text-xs font-medium border border-[#F6CFA6] text-[#B44B00] rounded-md cursor-pointer hover:bg-[#FFF8F0]"
+                    >
+                      Refund Order
+                    </button>
+                  </div>
+                )}
               </div>
             )}
 
             {actionType && (
-              <div className="space-y-2.5 pt-2 border-t border-[#E4E7EC]">
-                <p className="text-xs font-semibold text-[#17191C]">
+              <div className="space-y-2.5 pt-2 border-t border-[#D5DADD]">
+                <p className="text-xs font-semibold text-[#1D2D3E]">
                   Konfirmasi {actionType === 'void' ? 'Void' : 'Refund'}
                 </p>
                 <input
@@ -308,7 +380,7 @@ export function MvpOrdersView({ user, outlet }: Props) {
                   placeholder="Alasan wajib diisi..."
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
-                  className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md"
+                  className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md"
                 />
                 {((actionType === 'void' && !canVoid) || (actionType === 'refund' && !canRefund)) && (
                   <input
@@ -317,21 +389,21 @@ export function MvpOrdersView({ user, outlet }: Props) {
                     placeholder="PIN otorisasi Supervisor/Manajer"
                     value={pin}
                     onChange={(e) => setPin(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-[#FCD34D] rounded-md"
+                    className="w-full px-3 py-2 text-xs border border-[#F6CFA6] rounded-md"
                   />
                 )}
                 <div className="flex gap-2">
                   <button
                     type="button"
                     onClick={() => setActionType(null)}
-                    className="px-3 py-2 text-xs border border-[#E4E7EC] rounded-md cursor-pointer"
+                    className="px-3 py-2 text-xs border border-[#D5DADD] rounded-md cursor-pointer"
                   >
                     Batal
                   </button>
                   <button
                     type="button"
                     onClick={() => void handleVoidRefund()}
-                    className="flex-1 py-2 text-xs font-semibold text-white bg-[#B91C1C] rounded-md cursor-pointer"
+                    className="flex-1 py-2 text-xs font-semibold text-white bg-[#AA0808] rounded-md cursor-pointer"
                   >
                     Konfirmasi {actionType === 'void' ? 'Void' : 'Refund'}
                   </button>

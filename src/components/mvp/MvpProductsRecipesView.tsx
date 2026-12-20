@@ -172,16 +172,16 @@ export function MvpProductsRecipesView({ user }: Props) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-[#17191C]">
+          <h1 className="text-xl font-bold tracking-tight text-[#1D2D3E]">
             Produk, Resep & HPP
           </h1>
-          <p className="text-xs text-[#6E7687] mt-1">
+          <p className="text-xs text-[#556B82] mt-1">
             Kelola katalog menu, bahan baku, resep berversi, serta perhitungan biaya & margin otomatis.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="inline-flex border border-[#E4E7EC] rounded-md bg-white p-0.5">
+          <div className="inline-flex border border-[#D5DADD] rounded-md bg-white p-0.5">
             {([
               ['products', 'Menu & Bahan'],
               ['recipes', 'Resep Berversi'],
@@ -192,7 +192,7 @@ export function MvpProductsRecipesView({ user }: Props) {
                 type="button"
                 onClick={() => setSubTab(id)}
                 className={`px-3 py-1 text-xs font-medium rounded-sm cursor-pointer ${
-                  subTab === id ? 'bg-[#F7F1EC] text-[#6F3E1D]' : 'text-[#525866]'
+                  subTab === id ? 'bg-[#EBF5FF] text-[#0064D9]' : 'text-[#475E75]'
                 }`}
               >
                 {label}
@@ -202,7 +202,7 @@ export function MvpProductsRecipesView({ user }: Props) {
           <button
             type="button"
             onClick={() => void load()}
-            className="p-1.5 bg-white border border-[#E4E7EC] rounded-md cursor-pointer hover:bg-[#F2F4F7]"
+            className="p-1.5 bg-white border border-[#D5DADD] rounded-md cursor-pointer hover:bg-[#EAECEE]"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           </button>
@@ -213,8 +213,8 @@ export function MvpProductsRecipesView({ user }: Props) {
         <div
           className={`p-3 text-xs rounded-md border ${
             notice.type === 'ok'
-              ? 'bg-[#F0FDFA] border-[#99F6E4] text-[#0F766E]'
-              : 'bg-[#FEF2F2] border-[#FECACA] text-[#B91C1C]'
+              ? 'bg-[#F5FAF5] border-[#C2DEC8] text-[#256F3A]'
+              : 'bg-[#FFF3F3] border-[#F5C2C2] text-[#AA0808]'
           }`}
         >
           {notice.text}
@@ -224,17 +224,17 @@ export function MvpProductsRecipesView({ user }: Props) {
       {subTab === 'products' && (
         <div className="space-y-6">
           {canManageProduct && catalog && (
-            <form onSubmit={handleCreateProduct} className="bg-white border border-[#E4E7EC] rounded-lg p-4 space-y-3">
-              <h2 className="text-sm font-semibold text-[#17191C]">Tambah Menu Baru</h2>
+            <form onSubmit={handleCreateProduct} className="bg-white border border-[#D5DADD] rounded-lg p-4 space-y-3">
+              <h2 className="text-sm font-semibold text-[#1D2D3E]">Tambah Menu Baru</h2>
               <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
-                <input required placeholder="SKU (mis. ESP-02)" value={pSku} onChange={(e) => setPSku(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md" />
-                <input required placeholder="Nama produk" value={pName} onChange={(e) => setPName(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md md:col-span-2" />
-                <select value={pCatId} onChange={(e) => setPCatId(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md bg-white">
+                <input required placeholder="SKU (mis. ESP-02)" value={pSku} onChange={(e) => setPSku(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md" />
+                <input required placeholder="Nama produk" value={pName} onChange={(e) => setPName(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md md:col-span-2" />
+                <select value={pCatId} onChange={(e) => setPCatId(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md bg-white">
                   {catalog.categories.map((c) => <option key={c.id} value={String(c.id)}>{c.name}</option>)}
                 </select>
                 <div className="flex gap-2">
-                  <input required type="number" min="0" placeholder="Harga Rp" value={pPrice} onChange={(e) => setPPrice(e.target.value)} className="w-full px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md" />
-                  <button type="submit" className="px-3 py-1.5 text-xs font-medium text-white bg-[#6F3E1D] rounded-md cursor-pointer whitespace-nowrap">
+                  <input required type="number" min="0" placeholder="Harga Rp" value={pPrice} onChange={(e) => setPPrice(e.target.value)} className="w-full px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md" />
+                  <button type="submit" className="px-3 py-1.5 text-xs font-medium text-white bg-[#0064D9] rounded-md cursor-pointer whitespace-nowrap">
                     Simpan
                   </button>
                 </div>
@@ -242,13 +242,13 @@ export function MvpProductsRecipesView({ user }: Props) {
             </form>
           )}
 
-          <div className="bg-white border border-[#E4E7EC] rounded-lg overflow-hidden">
-            <div className="px-4 py-3 border-b border-[#E4E7EC] text-sm font-semibold text-[#17191C]">
+          <div className="bg-white border border-[#D5DADD] rounded-lg overflow-hidden">
+            <div className="px-4 py-3 border-b border-[#D5DADD] text-sm font-semibold text-[#1D2D3E]">
               Daftar Produk ({catalog?.products.length || 0})
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-xs">
-                <thead className="bg-[#F7F8FA] border-b border-[#E4E7EC] text-[#6E7687] text-left">
+                <thead className="bg-[#F5F6F7] border-b border-[#D5DADD] text-[#556B82] text-left">
                   <tr>
                     <th className="px-4 py-2 font-medium">SKU</th>
                     <th className="px-4 py-2 font-medium">Produk</th>
@@ -258,14 +258,14 @@ export function MvpProductsRecipesView({ user }: Props) {
                     <th className="px-4 py-2 font-medium text-right">Ketersediaan</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F2F4F7]">
+                <tbody className="divide-y divide-[#EAECEE]">
                   {(catalog?.products || []).map((p) => (
                     <tr key={p.id}>
-                      <td className="px-4 py-2 font-mono text-[#6E7687]">{p.sku}</td>
-                      <td className="px-4 py-2 font-medium text-[#17191C]">{p.name}</td>
-                      <td className="px-4 py-2 text-[#525866]">{p.categoryName}</td>
+                      <td className="px-4 py-2 font-mono text-[#556B82]">{p.sku}</td>
+                      <td className="px-4 py-2 font-medium text-[#1D2D3E]">{p.name}</td>
+                      <td className="px-4 py-2 text-[#475E75]">{p.categoryName}</td>
                       <td className="px-4 py-2 text-right tabular-nums font-medium">{formatIdr(p.sellingPrice)}</td>
-                      <td className="px-4 py-2 text-[#525866]">
+                      <td className="px-4 py-2 text-[#475E75]">
                         {p.activeRecipeVersionNumber ? `v${p.activeRecipeVersionNumber}` : 'Belum ada'}
                       </td>
                       <td className="px-4 py-2 text-right">
@@ -274,7 +274,7 @@ export function MvpProductsRecipesView({ user }: Props) {
                           disabled={!canManageProduct}
                           onClick={() => void handleToggleAvailability(p.id, p.isAvailable)}
                           className={`text-xs font-medium cursor-pointer disabled:cursor-default ${
-                            p.isAvailable ? 'text-[#0F766E]' : 'text-[#B91C1C]'
+                            p.isAvailable ? 'text-[#256F3A]' : 'text-[#AA0808]'
                           }`}
                         >
                           {p.isAvailable ? 'Tersedia' : 'Habis'}
@@ -288,18 +288,18 @@ export function MvpProductsRecipesView({ user }: Props) {
           </div>
 
           {canManageInv && catalog && (
-            <form onSubmit={handleCreateIngredient} className="bg-white border border-[#E4E7EC] rounded-lg p-4 space-y-3">
-              <h2 className="text-sm font-semibold text-[#17191C]">Tambah Bahan Baku Baru</h2>
+            <form onSubmit={handleCreateIngredient} className="bg-white border border-[#D5DADD] rounded-lg p-4 space-y-3">
+              <h2 className="text-sm font-semibold text-[#1D2D3E]">Tambah Bahan Baku Baru</h2>
               <div className="grid grid-cols-2 md:grid-cols-6 gap-2">
-                <input required placeholder="Kode (ING-XX)" value={iCode} onChange={(e) => setICode(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md" />
-                <input required placeholder="Nama bahan" value={iName} onChange={(e) => setIName(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md md:col-span-2" />
-                <select value={iUomId} onChange={(e) => setIUomId(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md bg-white">
+                <input required placeholder="Kode (ING-XX)" value={iCode} onChange={(e) => setICode(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md" />
+                <input required placeholder="Nama bahan" value={iName} onChange={(e) => setIName(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md md:col-span-2" />
+                <select value={iUomId} onChange={(e) => setIUomId(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md bg-white">
                   {catalog.uoms.map((u) => <option key={u.id} value={String(u.id)}>{u.code} ({u.name})</option>)}
                 </select>
-                <input type="number" min="0" placeholder="Stok min" value={iMin} onChange={(e) => setIMin(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md" />
+                <input type="number" min="0" placeholder="Stok min" value={iMin} onChange={(e) => setIMin(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md" />
                 <div className="flex gap-2">
-                  <input type="number" min="0" step="any" placeholder="HPP/satuan" value={iCost} onChange={(e) => setICost(e.target.value)} className="w-full px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md" />
-                  <button type="submit" className="px-3 py-1.5 text-xs font-medium text-white bg-[#6F3E1D] rounded-md cursor-pointer">
+                  <input type="number" min="0" step="any" placeholder="HPP/satuan" value={iCost} onChange={(e) => setICost(e.target.value)} className="w-full px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md" />
+                  <button type="submit" className="px-3 py-1.5 text-xs font-medium text-white bg-[#0064D9] rounded-md cursor-pointer">
                     +
                   </button>
                 </div>
@@ -312,10 +312,10 @@ export function MvpProductsRecipesView({ user }: Props) {
       {subTab === 'recipes' && (
         <div className="space-y-6">
           {canManageRecipe && catalog && (
-            <form onSubmit={handleSaveRecipe} className="bg-white border border-[#E4E7EC] rounded-lg p-4 space-y-3">
+            <form onSubmit={handleSaveRecipe} className="bg-white border border-[#D5DADD] rounded-lg p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-semibold text-[#17191C]">Buat / Perbarui Versi Resep</h2>
-                <select value={rProdId} onChange={(e) => setRProdId(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md bg-white">
+                <h2 className="text-sm font-semibold text-[#1D2D3E]">Buat / Perbarui Versi Resep</h2>
+                <select value={rProdId} onChange={(e) => setRProdId(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md bg-white">
                   {catalog.products.map((p) => <option key={p.id} value={String(p.id)}>{p.name} ({p.sku})</option>)}
                 </select>
               </div>
@@ -332,7 +332,7 @@ export function MvpProductsRecipesView({ user }: Props) {
                           )
                         );
                       }}
-                      className="col-span-6 px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md bg-white"
+                      className="col-span-6 px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md bg-white"
                     >
                       <option value="">Pilih bahan baku...</option>
                       {catalog.ingredients.map((ing) => <option key={ing.id} value={String(ing.id)}>{ing.name}</option>)}
@@ -344,12 +344,12 @@ export function MvpProductsRecipesView({ user }: Props) {
                       placeholder="Takaran"
                       value={line.quantity}
                       onChange={(e) => setRLines((prev) => prev.map((l, i) => (i === idx ? { ...l, quantity: e.target.value } : l)))}
-                      className="col-span-3 px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md"
+                      className="col-span-3 px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md"
                     />
                     <select
                       value={line.uomId}
                       onChange={(e) => setRLines((prev) => prev.map((l, i) => (i === idx ? { ...l, uomId: e.target.value } : l)))}
-                      className="col-span-2 px-2 py-1.5 text-xs border border-[#E4E7EC] rounded-md bg-white"
+                      className="col-span-2 px-2 py-1.5 text-xs border border-[#D5DADD] rounded-md bg-white"
                     >
                       <option value="">Unit</option>
                       {catalog.uoms.map((u) => <option key={u.id} value={String(u.id)}>{u.code}</option>)}
@@ -357,7 +357,7 @@ export function MvpProductsRecipesView({ user }: Props) {
                     <button
                       type="button"
                       onClick={() => setRLines((prev) => (prev.length > 1 ? prev.filter((_, i) => i !== idx) : prev))}
-                      className="col-span-1 flex items-center justify-center text-[#6E7687] hover:text-[#B91C1C] cursor-pointer"
+                      className="col-span-1 flex items-center justify-center text-[#556B82] hover:text-[#AA0808] cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -368,11 +368,11 @@ export function MvpProductsRecipesView({ user }: Props) {
                 <button
                   type="button"
                   onClick={() => setRLines((prev) => [...prev, { ingredientId: '', quantity: '', uomId: '' }])}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#6F3E1D] cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#0064D9] cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" /> Tambah Baris Bahan
                 </button>
-                <button type="submit" className="px-4 py-1.5 text-xs font-semibold text-white bg-[#6F3E1D] rounded-md cursor-pointer">
+                <button type="submit" className="px-4 py-1.5 text-xs font-semibold text-white bg-[#0064D9] rounded-md cursor-pointer">
                   Simpan Versi Baru
                 </button>
               </div>
@@ -381,27 +381,27 @@ export function MvpProductsRecipesView({ user }: Props) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {recipes.map((r) => (
-              <div key={r.id} className="bg-white border border-[#E4E7EC] rounded-lg p-4 space-y-3">
+              <div key={r.id} className="bg-white border border-[#D5DADD] rounded-lg p-4 space-y-3">
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className="text-sm font-semibold text-[#17191C]">{r.productName}</p>
-                    <p className="text-[11px] font-mono text-[#6E7687]">
+                    <p className="text-sm font-semibold text-[#1D2D3E]">{r.productName}</p>
+                    <p className="text-[11px] font-mono text-[#556B82]">
                       {r.code} · {r.activeVersion ? `Versi aktif v${r.activeVersion.versionNumber}` : 'Kosong'} ({r.versions.length} riwayat)
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-[11px] text-[#6E7687]">Biaya Resep</p>
-                    <p className={`text-xs font-bold tabular-nums ${r.isCostComplete ? 'text-[#17191C]' : 'text-[#B45309]'}`}>
+                    <p className="text-[11px] text-[#556B82]">Biaya Resep</p>
+                    <p className={`text-xs font-bold tabular-nums ${r.isCostComplete ? 'text-[#1D2D3E]' : 'text-[#B44B00]'}`}>
                       {r.isCostComplete && r.recipeCost !== null ? formatIdr(r.recipeCost) : 'Belum Lengkap'}
                     </p>
                   </div>
                 </div>
                 {r.activeVersion && (
-                  <div className="divide-y divide-[#F2F4F7] text-xs">
+                  <div className="divide-y divide-[#EAECEE] text-xs">
                     {r.activeVersion.ingredients.map((li) => (
                       <div key={li.id} className="py-1.5 flex justify-between">
-                        <span className="text-[#525866]">{li.ingredientName} ({formatQty(li.quantity)} {li.uomCode})</span>
-                        <span className="tabular-nums text-[#17191C]">
+                        <span className="text-[#475E75]">{li.ingredientName} ({formatQty(li.quantity)} {li.uomCode})</span>
+                        <span className="tabular-nums text-[#1D2D3E]">
                           {li.lineCost !== null ? formatIdr(li.lineCost) : 'Belum ada biaya'}
                         </span>
                       </div>
@@ -415,10 +415,10 @@ export function MvpProductsRecipesView({ user }: Props) {
       )}
 
       {subTab === 'costing' && (
-        <div className="bg-white border border-[#E4E7EC] rounded-lg overflow-hidden">
+        <div className="bg-white border border-[#D5DADD] rounded-lg overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
-              <thead className="bg-[#F7F8FA] border-b border-[#E4E7EC] text-[#6E7687] text-left">
+              <thead className="bg-[#F5F6F7] border-b border-[#D5DADD] text-[#556B82] text-left">
                 <tr>
                   <th className="px-4 py-2.5 font-medium">SKU</th>
                   <th className="px-4 py-2.5 font-medium">Produk</th>
@@ -430,20 +430,20 @@ export function MvpProductsRecipesView({ user }: Props) {
                   <th className="px-4 py-2.5 font-medium text-right">Food Cost %</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F2F4F7]">
+              <tbody className="divide-y divide-[#EAECEE]">
                 {costing.map((c) => (
                   <tr key={c.productId}>
-                    <td className="px-4 py-2.5 font-mono text-[#6E7687]">{c.sku}</td>
-                    <td className="px-4 py-2.5 font-medium text-[#17191C]">{c.name}</td>
-                    <td className="px-4 py-2.5 text-[#525866]">{c.recipeVersion || 'Belum ada'}</td>
+                    <td className="px-4 py-2.5 font-mono text-[#556B82]">{c.sku}</td>
+                    <td className="px-4 py-2.5 font-medium text-[#1D2D3E]">{c.name}</td>
+                    <td className="px-4 py-2.5 text-[#475E75]">{c.recipeVersion || 'Belum ada'}</td>
                     <td className="px-4 py-2.5 text-right tabular-nums">{formatIdr(c.sellingPrice)}</td>
                     <td className="px-4 py-2.5 text-right tabular-nums">
-                      {c.isCostComplete ? formatIdr(c.recipeCost) : <span className="text-[#B45309]">Belum Lengkap</span>}
+                      {c.isCostComplete ? formatIdr(c.recipeCost) : <span className="text-[#B44B00]">Belum Lengkap</span>}
                     </td>
                     <td className="px-4 py-2.5 text-right tabular-nums font-medium">
                       {c.isCostComplete ? formatIdr(c.grossProfit) : '—'}
                     </td>
-                    <td className="px-4 py-2.5 text-right tabular-nums text-[#0F766E] font-medium">
+                    <td className="px-4 py-2.5 text-right tabular-nums text-[#256F3A] font-medium">
                       {c.isCostComplete ? formatPct(c.grossMarginPct) : '—'}
                     </td>
                     <td className="px-4 py-2.5 text-right tabular-nums">

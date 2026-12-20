@@ -742,7 +742,16 @@ router.get('/dashboard', requirePermission('dashboard.view'), async (req: AuthRe
       return;
     }
 
-    const [ordRows, balRows, ingRows, wasteRows, shiftRows] = await Promise.all([
+    // Compute equivalent previous period range for MoM/WoW/DoD KPI comparison
+    const sDateObj = new Date(`${startDate}T00:00:00Z`);
+    const eDateObj = new Date(`${endDate}T00:00:00Z`);
+    const spanDays = Math.max(1, Math.round((eDateObj.getTime() - sDateObj.getTime()) / 86400000) + 1);
+    const prevEndObj = new Date(sDateObj.getTime() - 86400000);
+    const prevStartObj = new Date(prevEndObj.getTime() - (spanDays - 1) * 86400000);
+    const prevStartDate = prevStartObj.toISOString().slice(0, 10);
+    const prevEndDate = prevEndObj.toISOString().slice(0, 10);
+
+    const [ordRows, balRows, ingRows, wasteRows, shiftRows, prevOrdRows, prevWasteRows] = await Promise.all([
       db
         .select()
         .from(orders)
@@ -766,6 +775,26 @@ router.get('/dashboard', requirePermission('dashboard.view'), async (req: AuthRe
           )
         ),
       db.select().from(cashierShifts).where(inArray(cashierShifts.outletId, targetOutletIds)),
+      db
+        .select()
+        .from(orders)
+        .where(
+          and(
+            inArray(orders.outletId, targetOutletIds),
+            gte(orders.businessDate, prevStartDate),
+            lte(orders.businessDate, prevEndDate)
+          )
+        ),
+      db
+        .select()
+        .from(wasteRecords)
+        .where(
+          and(
+            inArray(wasteRecords.outletId, targetOutletIds),
+            gte(wasteRecords.wasteDate, prevStartDate),
+            lte(wasteRecords.wasteDate, prevEndDate)
+          )
+        ),
     ]);
 
     const paidOrders = ordRows.filter((o) => o.orderStatus === 'paid');
@@ -850,18 +879,79 @@ router.get('/dashboard', requirePermission('dashboard.view'), async (req: AuthRe
       return { outletId: oid, name: o?.name || '-', orders: ords.length, netSales: sales };
     });
 
-    const dailyAgg = new Map<string, { date: string; netSales: number; orders: number }>();
+    const dailyAgg = new Map<string, { date: string; netSales: number; orders: number; cogs: number; allComplete: boolean }>();
+    const channelAgg = new Map<string, { channel: string; revenue: number; orders: number }>();
     for (const o of paidOrders) {
-      const cur = dailyAgg.get(o.businessDate) || { date: o.businessDate, netSales: 0, orders: 0 };
-      cur.netSales = roundMoney(cur.netSales + toNum(o.subtotal) - toNum(o.discountAmount));
+      const orderNet = roundMoney(toNum(o.subtotal) - toNum(o.discountAmount));
+      const cur = dailyAgg.get(o.businessDate) || { date: o.businessDate, netSales: 0, orders: 0, cogs: 0, allComplete: true };
+      cur.netSales = roundMoney(cur.netSales + orderNet);
       cur.orders += 1;
+      if (o.isCostComplete && o.totalRecipeCost != null) {
+        cur.cogs = roundMoney(cur.cogs + toNum(o.totalRecipeCost));
+      } else {
+        cur.allComplete = false;
+      }
       dailyAgg.set(o.businessDate, cur);
+
+      const chKey = o.channel || 'pos';
+      const chCur = channelAgg.get(chKey) || { channel: chKey, revenue: 0, orders: 0 };
+      chCur.revenue = roundMoney(chCur.revenue + orderNet);
+      chCur.orders += 1;
+      channelAgg.set(chKey, chCur);
     }
-    const dailyTrend = Array.from(dailyAgg.values()).sort((a, b) => a.date.localeCompare(b.date));
+    const dailyTrend = Array.from(dailyAgg.values())
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map((d) => ({
+        date: d.date,
+        netSales: d.netSales,
+        orders: d.orders,
+        cogs: d.allComplete ? d.cogs : null,
+        grossProfit: d.allComplete ? roundMoney(d.netSales - d.cogs) : null,
+      }));
+    const channelSales = Array.from(channelAgg.values()).sort((a, b) => b.revenue - a.revenue);
+
+    const prevPaidOrders = prevOrdRows.filter((o) => o.orderStatus === 'paid');
+    const prevGrossSales = roundMoney(prevPaidOrders.reduce((s, o) => s + toNum(o.subtotal), 0));
+    const prevDiscountTotal = roundMoney(prevPaidOrders.reduce((s, o) => s + toNum(o.discountAmount), 0));
+    const prevNetSales = roundMoney(prevGrossSales - prevDiscountTotal);
+    const prevTxnCount = prevPaidOrders.length;
+    const prevAvgOrderValue = prevTxnCount > 0 ? roundMoney(prevNetSales / prevTxnCount) : 0;
+    const prevAllCostsComplete = prevPaidOrders.length > 0 && prevPaidOrders.every((o) => o.isCostComplete && o.totalRecipeCost != null);
+    const prevTotalCogs = prevAllCostsComplete
+      ? roundMoney(prevPaidOrders.reduce((s, o) => s + toNum(o.totalRecipeCost), 0))
+      : null;
+    const prevGrossProfit = prevTotalCogs != null ? roundMoney(prevNetSales - prevTotalCogs) : null;
+    const prevGrossMarginPct = prevGrossProfit != null && prevNetSales > 0 ? roundMoney((prevGrossProfit / prevNetSales) * 100) : null;
+    const prevWasteValue = roundMoney(prevWasteRows.reduce((s, w) => s + toNum(w.estimatedValue), 0));
+
+    const calcDeltaPct = (curr: number | null, prev: number | null): number | null => {
+      if (curr == null || prev == null || prev === 0) return null;
+      return roundMoney(((curr - prev) / Math.abs(prev)) * 100);
+    };
 
     res.json({
       empty: false,
       period: { startDate, endDate },
+      comparison: {
+        prevPeriod: { startDate: prevStartDate, endDate: prevEndDate, days: spanDays },
+        netSales: prevNetSales,
+        transactionCount: prevTxnCount,
+        avgOrderValue: prevAvgOrderValue,
+        grossProfit: prevGrossProfit,
+        grossMarginPct: prevGrossMarginPct,
+        wasteValue: prevWasteValue,
+        deltas: {
+          netSalesPct: calcDeltaPct(netSales, prevNetSales),
+          transactionCountPct: calcDeltaPct(transactionCount, prevTxnCount),
+          avgOrderValuePct: calcDeltaPct(avgOrderValue, prevAvgOrderValue),
+          grossProfitPct: calcDeltaPct(grossProfit, prevGrossProfit),
+          grossMarginDiffPts:
+            grossMarginPct != null && prevGrossMarginPct != null
+              ? roundMoney(grossMarginPct - prevGrossMarginPct)
+              : null,
+          wasteValuePct: calcDeltaPct(wasteValue, prevWasteValue),
+        },
+      },
       kpis: {
         grossSales,
         discountTotal,
@@ -886,6 +976,7 @@ router.get('/dashboard', requirePermission('dashboard.view'), async (req: AuthRe
       categorySales,
       paymentBreakdown,
       outletSales,
+      channelSales,
       dailyTrend,
     });
   } catch (err) {

@@ -235,17 +235,17 @@ export function MvpHrWorkforceView({ user, outlet }: Props) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-[#17191C]">HRIS & Shift Karyawan</h1>
-          <p className="text-xs text-[#6E7687] mt-1">
+          <h1 className="text-xl font-bold tracking-tight text-[#1D2D3E]">HRIS & Shift Karyawan</h1>
+          <p className="text-xs text-[#556B82] mt-1">
             Master karyawan, jadwal shift, absensi clock-in/clock-out, dan persetujuan cuti/izin.
           </p>
         </div>
-        <button type="button" onClick={() => void loadAll()} disabled={loading} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border border-[#E4E7EC] rounded-md cursor-pointer self-start">
+        <button type="button" onClick={() => void loadAll()} disabled={loading} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border border-[#D5DADD] rounded-md cursor-pointer self-start">
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> Muat Ulang
         </button>
       </div>
 
-      <div className="flex flex-wrap gap-1 border-b border-[#E4E7EC] pb-2">
+      <div className="flex flex-wrap gap-1 border-b border-[#D5DADD] pb-2">
         {[
           { id: 'employees', label: 'Karyawan', icon: Users },
           { id: 'shifts', label: 'Jadwal Shift', icon: CalendarDays },
@@ -254,51 +254,51 @@ export function MvpHrWorkforceView({ user, outlet }: Props) {
         ].map((t) => {
           const Icon = t.icon;
           return (
-            <button key={t.id} type="button" onClick={() => setSubTab(t.id as SubTab)} className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer ${subTab === t.id ? 'bg-[#F7F1EC] text-[#6F3E1D]' : 'text-[#525866] hover:bg-[#F2F4F7]'}`}>
+            <button key={t.id} type="button" onClick={() => setSubTab(t.id as SubTab)} className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer ${subTab === t.id ? 'bg-[#EBF5FF] text-[#0064D9]' : 'text-[#475E75] hover:bg-[#EAECEE]'}`}>
               <Icon className="w-3.5 h-3.5" /> {t.label}
             </button>
           );
         })}
       </div>
 
-      {error && <div className="p-3 bg-[#FEF2F2] border border-[#FECACA] rounded-md text-xs text-[#B91C1C]">{error}</div>}
-      {notice && <div className="p-3 bg-[#F0FDFA] border border-[#99F6E4] rounded-md text-xs text-[#0F766E]">{notice}</div>}
+      {error && <div className="p-3 bg-[#FFF3F3] border border-[#F5C2C2] rounded-md text-xs text-[#AA0808]">{error}</div>}
+      {notice && <div className="p-3 bg-[#F5FAF5] border border-[#C2DEC8] rounded-md text-xs text-[#256F3A]">{notice}</div>}
 
       {subTab === 'employees' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {canHrManage && (
-            <form onSubmit={(e) => void createEmployee(e)} className="bg-white border border-[#E4E7EC] rounded-lg p-5 space-y-3 h-fit">
-              <h2 className="text-sm font-semibold text-[#17191C]">Tambah Karyawan</h2>
-              <input required placeholder="Nama Lengkap *" value={empName} onChange={(e) => setEmpName(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md" />
-              <input placeholder="No. HP" value={empPhone} onChange={(e) => setEmpPhone(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md" />
-              <select value={empDept} onChange={(e) => setEmpDept(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md">
+            <form onSubmit={(e) => void createEmployee(e)} className="bg-white border border-[#D5DADD] rounded-lg p-5 space-y-3 h-fit">
+              <h2 className="text-sm font-semibold text-[#1D2D3E]">Tambah Karyawan</h2>
+              <input required placeholder="Nama Lengkap *" value={empName} onChange={(e) => setEmpName(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md" />
+              <input placeholder="No. HP" value={empPhone} onChange={(e) => setEmpPhone(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md" />
+              <select value={empDept} onChange={(e) => setEmpDept(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md">
                 <option value="">Departemen</option>
                 {departments.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
               </select>
-              <select value={empPos} onChange={(e) => setEmpPos(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md">
+              <select value={empPos} onChange={(e) => setEmpPos(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md">
                 <option value="">Jabatan</option>
                 {positions.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
               </select>
               <div className="grid grid-cols-2 gap-2">
-                <label className="text-[11px] text-[#6E7687]">Tgl Masuk<input type="date" value={empJoin} onChange={(e) => setEmpJoin(e.target.value)} className="w-full mt-1 px-2 py-1.5 text-xs text-[#17191C] border border-[#E4E7EC] rounded-md" /></label>
-                <label className="text-[11px] text-[#6E7687]">Akhir Kontrak<input type="date" value={empContractEnd} onChange={(e) => setEmpContractEnd(e.target.value)} className="w-full mt-1 px-2 py-1.5 text-xs text-[#17191C] border border-[#E4E7EC] rounded-md" /></label>
+                <label className="text-[11px] text-[#556B82]">Tgl Masuk<input type="date" value={empJoin} onChange={(e) => setEmpJoin(e.target.value)} className="w-full mt-1 px-2 py-1.5 text-xs text-[#1D2D3E] border border-[#D5DADD] rounded-md" /></label>
+                <label className="text-[11px] text-[#556B82]">Akhir Kontrak<input type="date" value={empContractEnd} onChange={(e) => setEmpContractEnd(e.target.value)} className="w-full mt-1 px-2 py-1.5 text-xs text-[#1D2D3E] border border-[#D5DADD] rounded-md" /></label>
               </div>
-              <button type="submit" className="w-full py-2 text-xs font-semibold text-white bg-[#6F3E1D] rounded-md cursor-pointer">Simpan Karyawan</button>
+              <button type="submit" className="w-full py-2 text-xs font-semibold text-white bg-[#0064D9] rounded-md cursor-pointer">Simpan Karyawan</button>
             </form>
           )}
-          <div className={`${canHrManage ? 'lg:col-span-2' : 'lg:col-span-3'} bg-white border border-[#E4E7EC] rounded-lg p-5 overflow-x-auto`}>
-            <h2 className="text-sm font-semibold text-[#17191C] mb-3">Daftar Karyawan ({employees.length})</h2>
-            {employees.length === 0 ? <p className="text-xs text-[#6E7687] py-6 text-center">Belum ada karyawan terdaftar.</p> : (
+          <div className={`${canHrManage ? 'lg:col-span-2' : 'lg:col-span-3'} bg-white border border-[#D5DADD] rounded-lg p-5 overflow-x-auto`}>
+            <h2 className="text-sm font-semibold text-[#1D2D3E] mb-3">Daftar Karyawan ({employees.length})</h2>
+            {employees.length === 0 ? <p className="text-xs text-[#556B82] py-6 text-center">Belum ada karyawan terdaftar.</p> : (
               <table className="w-full text-xs">
-                <thead><tr className="border-b border-[#E4E7EC] text-[#6E7687] text-left"><th className="py-2 font-medium">Kode</th><th className="py-2 font-medium">Nama & Jabatan</th><th className="py-2 font-medium">Outlet</th><th className="py-2 font-medium">Kontrak</th><th className="py-2 font-medium">Status</th></tr></thead>
-                <tbody className="divide-y divide-[#F2F4F7]">
+                <thead><tr className="border-b border-[#D5DADD] text-[#556B82] text-left"><th className="py-2 font-medium">Kode</th><th className="py-2 font-medium">Nama & Jabatan</th><th className="py-2 font-medium">Outlet</th><th className="py-2 font-medium">Kontrak</th><th className="py-2 font-medium">Status</th></tr></thead>
+                <tbody className="divide-y divide-[#EAECEE]">
                   {employees.map((e) => (
                     <tr key={e.id}>
-                      <td className="py-2.5 font-mono text-[#6E7687]">{e.employeeCode}</td>
-                      <td className="py-2.5 font-medium">{e.fullName}<div className="text-[11px] font-normal text-[#6E7687]">{e.positionName} · {e.departmentName}</div></td>
-                      <td className="py-2.5 text-[#525866]">{e.outletName}</td>
-                      <td className={`py-2.5 font-mono text-[11px] ${e.contractExpiringSoon ? 'text-[#B45309] font-semibold' : 'text-[#525866]'}`}>{e.contractEndDate || 'Tetap'}</td>
-                      <td className="py-2.5"><span className="px-2 py-0.5 rounded bg-[#F2F4F7] text-[11px]">{e.status}</span></td>
+                      <td className="py-2.5 font-mono text-[#556B82]">{e.employeeCode}</td>
+                      <td className="py-2.5 font-medium">{e.fullName}<div className="text-[11px] font-normal text-[#556B82]">{e.positionName} · {e.departmentName}</div></td>
+                      <td className="py-2.5 text-[#475E75]">{e.outletName}</td>
+                      <td className={`py-2.5 font-mono text-[11px] ${e.contractExpiringSoon ? 'text-[#B44B00] font-semibold' : 'text-[#475E75]'}`}>{e.contractEndDate || 'Tetap'}</td>
+                      <td className="py-2.5"><span className="px-2 py-0.5 rounded bg-[#EAECEE] text-[11px]">{e.status}</span></td>
                     </tr>
                   ))}
                 </tbody>
@@ -311,30 +311,30 @@ export function MvpHrWorkforceView({ user, outlet }: Props) {
       {subTab === 'shifts' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {canWfManage && (
-            <form onSubmit={(e) => void assignShift(e)} className="bg-white border border-[#E4E7EC] rounded-lg p-5 space-y-3 h-fit">
-              <h2 className="text-sm font-semibold text-[#17191C]">Jadwalkan Shift</h2>
-              <select required value={shEmpId} onChange={(e) => setShEmpId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md">
+            <form onSubmit={(e) => void assignShift(e)} className="bg-white border border-[#D5DADD] rounded-lg p-5 space-y-3 h-fit">
+              <h2 className="text-sm font-semibold text-[#1D2D3E]">Jadwalkan Shift</h2>
+              <select required value={shEmpId} onChange={(e) => setShEmpId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md">
                 {employees.map((e) => <option key={e.id} value={e.id}>{e.fullName}</option>)}
               </select>
-              <select required value={shTplId} onChange={(e) => setShTplId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md">
+              <select required value={shTplId} onChange={(e) => setShTplId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md">
                 {templates.map((t) => <option key={t.id} value={t.id}>{t.name} ({t.startTime}-{t.endTime})</option>)}
               </select>
-              <input type="date" value={shDate} onChange={(e) => setShDate(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md" />
-              <button type="submit" disabled={!shEmpId} className="w-full py-2 text-xs font-semibold text-white bg-[#6F3E1D] disabled:opacity-50 rounded-md cursor-pointer">Simpan Jadwal</button>
+              <input type="date" value={shDate} onChange={(e) => setShDate(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md" />
+              <button type="submit" disabled={!shEmpId} className="w-full py-2 text-xs font-semibold text-white bg-[#0064D9] disabled:opacity-50 rounded-md cursor-pointer">Simpan Jadwal</button>
             </form>
           )}
-          <div className={`${canWfManage ? 'lg:col-span-2' : 'lg:col-span-3'} bg-white border border-[#E4E7EC] rounded-lg p-5 overflow-x-auto`}>
-            <h2 className="text-sm font-semibold text-[#17191C] mb-3">Jadwal Shift ({shifts.length})</h2>
-            {shifts.length === 0 ? <p className="text-xs text-[#6E7687] py-6 text-center">Belum ada jadwal shift dibuat.</p> : (
+          <div className={`${canWfManage ? 'lg:col-span-2' : 'lg:col-span-3'} bg-white border border-[#D5DADD] rounded-lg p-5 overflow-x-auto`}>
+            <h2 className="text-sm font-semibold text-[#1D2D3E] mb-3">Jadwal Shift ({shifts.length})</h2>
+            {shifts.length === 0 ? <p className="text-xs text-[#556B82] py-6 text-center">Belum ada jadwal shift dibuat.</p> : (
               <table className="w-full text-xs">
-                <thead><tr className="border-b border-[#E4E7EC] text-[#6E7687] text-left"><th className="py-2 font-medium">Tanggal</th><th className="py-2 font-medium">Karyawan</th><th className="py-2 font-medium">Shift</th><th className="py-2 font-medium">Status</th></tr></thead>
-                <tbody className="divide-y divide-[#F2F4F7]">
+                <thead><tr className="border-b border-[#D5DADD] text-[#556B82] text-left"><th className="py-2 font-medium">Tanggal</th><th className="py-2 font-medium">Karyawan</th><th className="py-2 font-medium">Shift</th><th className="py-2 font-medium">Status</th></tr></thead>
+                <tbody className="divide-y divide-[#EAECEE]">
                   {shifts.map((s) => (
                     <tr key={s.id}>
                       <td className="py-2.5 font-mono">{s.shiftDate}</td>
                       <td className="py-2.5 font-medium">{s.employeeName}</td>
                       <td className="py-2.5">{s.shiftName} ({s.startTime}-{s.endTime})</td>
-                      <td className="py-2.5"><span className="px-2 py-0.5 rounded bg-[#F2F4F7] text-[11px]">{s.status}</span></td>
+                      <td className="py-2.5"><span className="px-2 py-0.5 rounded bg-[#EAECEE] text-[11px]">{s.status}</span></td>
                     </tr>
                   ))}
                 </tbody>
@@ -347,20 +347,20 @@ export function MvpHrWorkforceView({ user, outlet }: Props) {
       {subTab === 'attendance' && (
         <div className="space-y-4">
           {canWfManage && employees.length > 0 && (
-            <div className="bg-white border border-[#E4E7EC] rounded-lg p-4 flex flex-wrap gap-2 items-center">
-              <select value={attEmpId} onChange={(e) => setAttEmpId(e.target.value)} className="px-3 py-2 text-xs border border-[#E4E7EC] rounded-md min-w-[200px]">
+            <div className="bg-white border border-[#D5DADD] rounded-lg p-4 flex flex-wrap gap-2 items-center">
+              <select value={attEmpId} onChange={(e) => setAttEmpId(e.target.value)} className="px-3 py-2 text-xs border border-[#D5DADD] rounded-md min-w-[200px]">
                 {employees.map((e) => <option key={e.id} value={e.id}>{e.fullName}</option>)}
               </select>
-              <button type="button" onClick={() => void clock('clock_in')} className="px-4 py-2 text-xs font-semibold text-white bg-[#0F766E] rounded-md cursor-pointer">Clock In</button>
-              <button type="button" onClick={() => void clock('clock_out')} className="px-4 py-2 text-xs font-semibold text-[#6F3E1D] border border-[#D8BFA8] rounded-md cursor-pointer">Clock Out</button>
+              <button type="button" onClick={() => void clock('clock_in')} className="px-4 py-2 text-xs font-semibold text-white bg-[#256F3A] rounded-md cursor-pointer">Clock In</button>
+              <button type="button" onClick={() => void clock('clock_out')} className="px-4 py-2 text-xs font-semibold text-[#0064D9] border border-[#B3D7FF] rounded-md cursor-pointer">Clock Out</button>
             </div>
           )}
-          <div className="bg-white border border-[#E4E7EC] rounded-lg p-5 overflow-x-auto">
-            <h2 className="text-sm font-semibold text-[#17191C] mb-3">Riwayat Absensi ({attendance.length})</h2>
-            {attendance.length === 0 ? <p className="text-xs text-[#6E7687] py-6 text-center">Belum ada catatan absensi.</p> : (
+          <div className="bg-white border border-[#D5DADD] rounded-lg p-5 overflow-x-auto">
+            <h2 className="text-sm font-semibold text-[#1D2D3E] mb-3">Riwayat Absensi ({attendance.length})</h2>
+            {attendance.length === 0 ? <p className="text-xs text-[#556B82] py-6 text-center">Belum ada catatan absensi.</p> : (
               <table className="w-full text-xs">
-                <thead><tr className="border-b border-[#E4E7EC] text-[#6E7687] text-left"><th className="py-2 font-medium">Tanggal</th><th className="py-2 font-medium">Karyawan</th><th className="py-2 font-medium">Masuk</th><th className="py-2 font-medium">Pulang</th><th className="py-2 font-medium text-right">Durasi</th><th className="py-2 font-medium text-right">Telat</th></tr></thead>
-                <tbody className="divide-y divide-[#F2F4F7]">
+                <thead><tr className="border-b border-[#D5DADD] text-[#556B82] text-left"><th className="py-2 font-medium">Tanggal</th><th className="py-2 font-medium">Karyawan</th><th className="py-2 font-medium">Masuk</th><th className="py-2 font-medium">Pulang</th><th className="py-2 font-medium text-right">Durasi</th><th className="py-2 font-medium text-right">Telat</th></tr></thead>
+                <tbody className="divide-y divide-[#EAECEE]">
                   {attendance.map((a) => (
                     <tr key={a.id}>
                       <td className="py-2.5 font-mono">{a.attendanceDate}</td>
@@ -368,7 +368,7 @@ export function MvpHrWorkforceView({ user, outlet }: Props) {
                       <td className="py-2.5 text-[11px]">{formatDateTime(a.clockInAt)}</td>
                       <td className="py-2.5 text-[11px]">{formatDateTime(a.clockOutAt)}</td>
                       <td className="py-2.5 text-right tabular-nums">{a.workMinutes} mnt</td>
-                      <td className={`py-2.5 text-right tabular-nums ${a.lateMinutes > 0 ? 'text-[#B91C1C] font-medium' : ''}`}>{a.lateMinutes} mnt</td>
+                      <td className={`py-2.5 text-right tabular-nums ${a.lateMinutes > 0 ? 'text-[#AA0808] font-medium' : ''}`}>{a.lateMinutes} mnt</td>
                     </tr>
                   ))}
                 </tbody>
@@ -381,41 +381,41 @@ export function MvpHrWorkforceView({ user, outlet }: Props) {
       {subTab === 'leaves' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {canWfManage && (
-            <form onSubmit={(e) => void submitLeave(e)} className="bg-white border border-[#E4E7EC] rounded-lg p-5 space-y-3 h-fit">
-              <h2 className="text-sm font-semibold text-[#17191C]">Ajukan Cuti / Izin</h2>
-              <select required value={lvEmpId} onChange={(e) => setLvEmpId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md">
+            <form onSubmit={(e) => void submitLeave(e)} className="bg-white border border-[#D5DADD] rounded-lg p-5 space-y-3 h-fit">
+              <h2 className="text-sm font-semibold text-[#1D2D3E]">Ajukan Cuti / Izin</h2>
+              <select required value={lvEmpId} onChange={(e) => setLvEmpId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md">
                 {employees.map((e) => <option key={e.id} value={e.id}>{e.fullName}</option>)}
               </select>
-              <select value={lvType} onChange={(e) => setLvType(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md">
+              <select value={lvType} onChange={(e) => setLvType(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md">
                 <option value="annual">Cuti Tahunan</option>
                 <option value="sick">Izin Sakit</option>
                 <option value="permit">Izin Khusus</option>
                 <option value="unpaid">Cuti Tanpa Gaji</option>
               </select>
               <div className="grid grid-cols-2 gap-2">
-                <input type="date" value={lvStart} onChange={(e) => setLvStart(e.target.value)} className="w-full px-2 py-1.5 text-xs border border-[#E4E7EC] rounded-md" />
-                <input type="date" value={lvEnd} onChange={(e) => setLvEnd(e.target.value)} className="w-full px-2 py-1.5 text-xs border border-[#E4E7EC] rounded-md" />
+                <input type="date" value={lvStart} onChange={(e) => setLvStart(e.target.value)} className="w-full px-2 py-1.5 text-xs border border-[#D5DADD] rounded-md" />
+                <input type="date" value={lvEnd} onChange={(e) => setLvEnd(e.target.value)} className="w-full px-2 py-1.5 text-xs border border-[#D5DADD] rounded-md" />
               </div>
-              <input required placeholder="Alasan *" value={lvReason} onChange={(e) => setLvReason(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md" />
-              <button type="submit" disabled={!lvEmpId} className="w-full py-2 text-xs font-semibold text-white bg-[#6F3E1D] disabled:opacity-50 rounded-md cursor-pointer">Ajukan</button>
+              <input required placeholder="Alasan *" value={lvReason} onChange={(e) => setLvReason(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md" />
+              <button type="submit" disabled={!lvEmpId} className="w-full py-2 text-xs font-semibold text-white bg-[#0064D9] disabled:opacity-50 rounded-md cursor-pointer">Ajukan</button>
             </form>
           )}
-          <div className={`${canWfManage ? 'lg:col-span-2' : 'lg:col-span-3'} bg-white border border-[#E4E7EC] rounded-lg p-5 overflow-x-auto`}>
-            <h2 className="text-sm font-semibold text-[#17191C] mb-3">Pengajuan Cuti ({leaves.length})</h2>
-            {leaves.length === 0 ? <p className="text-xs text-[#6E7687] py-6 text-center">Belum ada pengajuan cuti.</p> : (
+          <div className={`${canWfManage ? 'lg:col-span-2' : 'lg:col-span-3'} bg-white border border-[#D5DADD] rounded-lg p-5 overflow-x-auto`}>
+            <h2 className="text-sm font-semibold text-[#1D2D3E] mb-3">Pengajuan Cuti ({leaves.length})</h2>
+            {leaves.length === 0 ? <p className="text-xs text-[#556B82] py-6 text-center">Belum ada pengajuan cuti.</p> : (
               <table className="w-full text-xs">
-                <thead><tr className="border-b border-[#E4E7EC] text-[#6E7687] text-left"><th className="py-2 font-medium">Karyawan</th><th className="py-2 font-medium">Jenis & Tanggal</th><th className="py-2 font-medium">Status</th><th className="py-2 font-medium text-right">Aksi</th></tr></thead>
-                <tbody className="divide-y divide-[#F2F4F7]">
+                <thead><tr className="border-b border-[#D5DADD] text-[#556B82] text-left"><th className="py-2 font-medium">Karyawan</th><th className="py-2 font-medium">Jenis & Tanggal</th><th className="py-2 font-medium">Status</th><th className="py-2 font-medium text-right">Aksi</th></tr></thead>
+                <tbody className="divide-y divide-[#EAECEE]">
                   {leaves.map((l) => (
                     <tr key={l.id}>
-                      <td className="py-2.5 font-medium">{l.employeeName}<div className="text-[11px] font-normal text-[#6E7687]">{l.reason}</div></td>
-                      <td className="py-2.5">{l.leaveType} ({l.daysCount} hr)<div className="text-[11px] font-mono text-[#6E7687]">{l.startDate} s/d {l.endDate}</div></td>
-                      <td className="py-2.5"><span className="px-2 py-0.5 rounded bg-[#F2F4F7] text-[11px]">{l.status}</span></td>
+                      <td className="py-2.5 font-medium">{l.employeeName}<div className="text-[11px] font-normal text-[#556B82]">{l.reason}</div></td>
+                      <td className="py-2.5">{l.leaveType} ({l.daysCount} hr)<div className="text-[11px] font-mono text-[#556B82]">{l.startDate} s/d {l.endDate}</div></td>
+                      <td className="py-2.5"><span className="px-2 py-0.5 rounded bg-[#EAECEE] text-[11px]">{l.status}</span></td>
                       <td className="py-2.5 text-right space-x-1">
                         {canWfApprove && l.status === 'pending' && (
                           <>
-                            <button type="button" onClick={() => void decideLeave(l.id, 'approve')} className="px-2 py-1 text-[11px] text-white bg-[#0F766E] rounded cursor-pointer">Setujui</button>
-                            <button type="button" onClick={() => void decideLeave(l.id, 'reject')} className="px-2 py-1 text-[11px] text-[#B91C1C] border border-[#FECACA] rounded cursor-pointer">Tolak</button>
+                            <button type="button" onClick={() => void decideLeave(l.id, 'approve')} className="px-2 py-1 text-[11px] text-white bg-[#256F3A] rounded cursor-pointer">Setujui</button>
+                            <button type="button" onClick={() => void decideLeave(l.id, 'reject')} className="px-2 py-1 text-[11px] text-[#AA0808] border border-[#F5C2C2] rounded cursor-pointer">Tolak</button>
                           </>
                         )}
                       </td>

@@ -7,11 +7,11 @@ import type {
 
 export function DeliverableStatusText({ status }: { status: DeliverableStatus }) {
   const colorMap: Record<DeliverableStatus, string> = {
-    Completed: 'text-[#166534]',
-    'In Progress': 'text-[#1D4ED8]',
-    'Needs Validation': 'text-[#B45309]',
-    Blocked: 'text-[#B91C1C]',
-    'Not Started': 'text-[#6E7687]',
+    Completed: 'text-[#256F3A]',
+    'In Progress': 'text-[#0064D9]',
+    'Needs Validation': 'text-[#B44B00]',
+    Blocked: 'text-[#AA0808]',
+    'Not Started': 'text-[#556B82]',
   };
   return (
     <span className={`font-medium text-xs whitespace-nowrap ${colorMap[status]}`}>
@@ -22,10 +22,10 @@ export function DeliverableStatusText({ status }: { status: DeliverableStatus })
 
 export function ClassificationText({ classification }: { classification: FactClassification }) {
   const colorMap: Record<FactClassification, string> = {
-    FAKTA: 'text-[#166534]',
-    ASUMSI: 'text-[#B45309]',
-    VALIDASI: 'text-[#1D4ED8]',
-    'BELUM TERSEDIA': 'text-[#B91C1C]',
+    FAKTA: 'text-[#256F3A]',
+    ASUMSI: 'text-[#B44B00]',
+    VALIDASI: 'text-[#0064D9]',
+    'BELUM TERSEDIA': 'text-[#AA0808]',
   };
   return (
     <span className={`font-mono font-medium text-[11px] whitespace-nowrap ${colorMap[classification]}`}>
@@ -36,20 +36,20 @@ export function ClassificationText({ classification }: { classification: FactCla
 
 export function RiskLevelText({ level }: { level: RiskLevel }) {
   const colorMap: Record<RiskLevel, string> = {
-    Critical: 'text-[#991B1B] font-semibold',
-    High: 'text-[#B91C1C] font-medium',
-    Medium: 'text-[#B45309] font-medium',
-    Low: 'text-[#166534] font-medium',
+    Critical: 'text-[#840606] font-semibold',
+    High: 'text-[#AA0808] font-medium',
+    Medium: 'text-[#B44B00] font-medium',
+    Low: 'text-[#256F3A] font-medium',
   };
   return <span className={`text-xs whitespace-nowrap ${colorMap[level]}`}>{level}</span>;
 }
 
 export function PriorityText({ priority }: { priority: PriorityLevel }) {
   const colorMap: Record<PriorityLevel, string> = {
-    'Must Have': 'text-[#6F3E1D] font-semibold',
-    'Should Have': 'text-[#1D4ED8] font-medium',
-    'Could Have': 'text-[#525866]',
-    "Won't Have Yet": 'text-[#6E7687]',
+    'Must Have': 'text-[#0052B3] font-semibold',
+    'Should Have': 'text-[#0064D9] font-medium',
+    'Could Have': 'text-[#475E75]',
+    "Won't Have Yet": 'text-[#556B82]',
   };
   return <span className={`text-xs whitespace-nowrap ${colorMap[priority]}`}>{priority}</span>;
 }

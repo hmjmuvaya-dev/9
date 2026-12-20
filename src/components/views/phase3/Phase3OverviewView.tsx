@@ -59,16 +59,16 @@ export function Phase3OverviewView({
   return (
     <div className="space-y-8">
       {/* Banner */}
-      <div className="bg-white border border-[#E4E7EC] rounded-lg p-6 md:p-8">
+      <div className="bg-white border border-[#D5DADD] rounded-lg p-6 md:p-8">
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
           <div className="max-w-3xl">
-            <p className="text-xs font-medium text-[#6F3E1D] mb-2">
+            <p className="text-xs font-medium text-[#0064D9] mb-2">
               Fase 3 dari 5 · Enterprise Management Blueprint · Indonesia (IDR)
             </p>
-            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-[#17191C] leading-tight">
+            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-[#1D2D3E] leading-tight">
               Enterprise Management System (FnB Coffee BOS)
             </h1>
-            <p className="text-sm text-[#525866] leading-relaxed mt-3 max-w-[70ch]">
+            <p className="text-sm text-[#475E75] leading-relaxed mt-3 max-w-[70ch]">
               {companyName ? `Kelanjutan langsung dari Fase 1 & 2 untuk ${companyName}. ` : 'Kelanjutan langsung dari Fase 1 & 2. '}
               Menyatukan seluruh outlet sebagai satu organisasi terintegrasi melalui kontrol keuangan penuh, payroll, CRM & loyalty, marketing ROI, BI, multi-outlet, serta produksi & roastery modular.
             </p>
@@ -76,7 +76,7 @@ export function Phase3OverviewView({
               <button
                 type="button"
                 onClick={() => onNavigate('f3-finance')}
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#6F3E1D] hover:bg-[#583015] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0064D9] hover:bg-[#004FB3] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Buka Finance & COA
                 <ArrowRight className="w-4 h-4" />
@@ -84,7 +84,7 @@ export function Phase3OverviewView({
               <button
                 type="button"
                 onClick={onExportF3}
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#17191C] bg-white border border-[#CBD2D9] hover:bg-[#F2F4F7] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[#1D2D3E] bg-white border border-[#A9B4BE] hover:bg-[#EAECEE] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 Ekspor Blueprint Fase 3 (.md)
@@ -92,32 +92,32 @@ export function Phase3OverviewView({
             </div>
           </div>
 
-          <div className="shrink-0 lg:w-72 border-t lg:border-t-0 lg:border-l border-[#E4E7EC] pt-5 lg:pt-0 lg:pl-6 space-y-2.5 text-xs">
+          <div className="shrink-0 lg:w-72 border-t lg:border-t-0 lg:border-l border-[#D5DADD] pt-5 lg:pt-0 lg:pl-6 space-y-2.5 text-xs">
             <div className="flex justify-between gap-4">
-              <span className="text-[#6E7687]">Kesiapan Masuk (F2)</span>
-              <span className="font-mono font-semibold text-[#17191C] tabular-nums">
+              <span className="text-[#556B82]">Kesiapan Masuk (F2)</span>
+              <span className="font-mono font-semibold text-[#1D2D3E] tabular-nums">
                 {verifiedCount} / {PHASE3_READINESS_ITEMS.length}
               </span>
             </div>
             <div className="flex justify-between gap-4">
-              <span className="text-[#6E7687]">Gap Belum Selesai</span>
-              <span className={`font-mono font-semibold tabular-nums ${openGaps === 0 ? 'text-[#166534]' : 'text-[#B45309]'}`}>
+              <span className="text-[#556B82]">Gap Belum Selesai</span>
+              <span className={`font-mono font-semibold tabular-nums ${openGaps === 0 ? 'text-[#256F3A]' : 'text-[#B44B00]'}`}>
                 {openGaps} Gap
               </span>
             </div>
             <div className="flex justify-between gap-4">
-              <span className="text-[#6E7687]">Master Deliverables</span>
-              <span className="font-mono font-semibold text-[#17191C] tabular-nums">
+              <span className="text-[#556B82]">Master Deliverables</span>
+              <span className="font-mono font-semibold text-[#1D2D3E] tabular-nums">
                 {completedDeliv} / 28
               </span>
             </div>
             <div className="flex justify-between gap-4">
-              <span className="text-[#6E7687]">Roadmap [ASUMSI]</span>
-              <span className="font-mono font-semibold text-[#17191C] tabular-nums">28 Minggu</span>
+              <span className="text-[#556B82]">Roadmap [ASUMSI]</span>
+              <span className="font-mono font-semibold text-[#1D2D3E] tabular-nums">28 Minggu</span>
             </div>
             <div className="flex justify-between gap-4">
-              <span className="text-[#6E7687]">Exit Criteria Resmi</span>
-              <span className={`font-mono font-semibold tabular-nums ${officialDone === officialTotal ? 'text-[#166534]' : 'text-[#B45309]'}`}>
+              <span className="text-[#556B82]">Exit Criteria Resmi</span>
+              <span className={`font-mono font-semibold tabular-nums ${officialDone === officialTotal ? 'text-[#256F3A]' : 'text-[#B44B00]'}`}>
                 {officialDone} / {officialTotal}
               </span>
             </div>
@@ -126,63 +126,63 @@ export function Phase3OverviewView({
       </div>
 
       {/* 7 Capabilities Strip */}
-      <div className="bg-white border border-[#E4E7EC] rounded-lg overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#E4E7EC]">
-          <h2 className="text-base font-semibold text-[#17191C]">
+      <div className="bg-white border border-[#D5DADD] rounded-lg overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#D5DADD]">
+          <h2 className="text-base font-semibold text-[#1D2D3E]">
             7 Kemampuan Utama Enterprise (Bagian 4)
           </h2>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y divide-[#E4E7EC]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y divide-[#D5DADD]">
           {CAPABILITIES.map((c) => (
-            <div key={c.no} className="p-4 sm:border-r border-[#E4E7EC]">
-              <p className="font-mono text-[11px] text-[#6F3E1D]">{c.no}</p>
-              <h3 className="text-sm font-semibold text-[#17191C] mt-0.5">{c.title}</h3>
-              <p className="text-xs text-[#525866] mt-1">{c.desc}</p>
+            <div key={c.no} className="p-4 sm:border-r border-[#D5DADD]">
+              <p className="font-mono text-[11px] text-[#0064D9]">{c.no}</p>
+              <h3 className="text-sm font-semibold text-[#1D2D3E] mt-0.5">{c.title}</h3>
+              <p className="text-xs text-[#475E75] mt-1">{c.desc}</p>
             </div>
           ))}
           <button
             type="button"
             onClick={() => onNavigate('f3-domains')}
-            className="p-4 text-left hover:bg-[#FAFAFB] cursor-pointer flex flex-col justify-center"
+            className="p-4 text-left hover:bg-[#F5F6F7] cursor-pointer flex flex-col justify-center"
           >
-            <p className="text-xs font-semibold text-[#6F3E1D]">Jelajahi 8 Modul Enterprise →</p>
-            <p className="text-[11px] text-[#6E7687] mt-1">Spesifikasi lengkap 28 atribut tiap modul</p>
+            <p className="text-xs font-semibold text-[#0064D9]">Jelajahi 8 Modul Enterprise →</p>
+            <p className="text-[11px] text-[#556B82] mt-1">Spesifikasi lengkap 28 atribut tiap modul</p>
           </button>
         </div>
       </div>
 
       {/* STEP 1: Readiness Check */}
-      <div className="bg-white border border-[#E4E7EC] rounded-lg overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#E4E7EC]">
-          <h2 className="text-base font-semibold text-[#17191C]">
+      <div className="bg-white border border-[#D5DADD] rounded-lg overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#D5DADD]">
+          <h2 className="text-base font-semibold text-[#1D2D3E]">
             STEP 1 — Validasi Kesiapan Masuk Fase 3 (Terhadap Fase 1 & 2)
           </h2>
-          <p className="text-xs text-[#6E7687] mt-0.5">
+          <p className="text-xs text-[#556B82] mt-0.5">
             Centang hanya apabila fondasi terkait benar-benar telah berjalan stabil disertai bukti lapangan.
           </p>
         </div>
-        <div className="divide-y divide-[#E4E7EC]">
+        <div className="divide-y divide-[#D5DADD]">
           {PHASE3_READINESS_ITEMS.map((item) => {
             const checked = p3State.readinessVerified[item.id] ?? item.defaultVerified;
             return (
               <label
                 key={item.id}
-                className="px-5 py-3 flex items-start gap-3 hover:bg-[#FAFAFB] cursor-pointer text-xs"
+                className="px-5 py-3 flex items-start gap-3 hover:bg-[#F5F6F7] cursor-pointer text-xs"
               >
                 <input
                   type="checkbox"
                   checked={checked}
                   onChange={() => onToggleReadiness(item.id)}
-                  className="mt-0.5 h-4 w-4 accent-[#6F3E1D] rounded-sm cursor-pointer"
+                  className="mt-0.5 h-4 w-4 accent-[#0064D9] rounded-sm cursor-pointer"
                 />
                 <div className="flex-1 min-w-0">
-                  <p className="font-medium text-[#17191C]">
-                    <span className="font-mono text-[#6F3E1D] mr-2">{item.id}</span>
+                  <p className="font-medium text-[#1D2D3E]">
+                    <span className="font-mono text-[#0064D9] mr-2">{item.id}</span>
                     {item.capability}
                   </p>
-                  <p className="text-[11px] text-[#525866] mt-0.5">Bukti wajib: {item.evidenceRequired}</p>
+                  <p className="text-[11px] text-[#475E75] mt-0.5">Bukti wajib: {item.evidenceRequired}</p>
                 </div>
-                <span className="shrink-0 font-mono text-[11px] text-[#6E7687] whitespace-nowrap">
+                <span className="shrink-0 font-mono text-[11px] text-[#556B82] whitespace-nowrap">
                   {item.sourcePhase}
                 </span>
               </label>
@@ -192,45 +192,45 @@ export function Phase3OverviewView({
       </div>
 
       {/* STEP 2: Gap Analysis Register */}
-      <div className="bg-white border border-[#E4E7EC] rounded-lg overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#E4E7EC]">
-          <h2 className="text-base font-semibold text-[#17191C]">
+      <div className="bg-white border border-[#D5DADD] rounded-lg overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#D5DADD]">
+          <h2 className="text-base font-semibold text-[#1D2D3E]">
             STEP 2 — Gap Register (Fase 2 → Fase 3)
           </h2>
-          <p className="text-xs text-[#6E7687] mt-0.5">
+          <p className="text-xs text-[#556B82] mt-0.5">
             Daftar kesenjangan kapabilitas utama antara pengendalian operasional (F2) dan manajemen enterprise (F3).
           </p>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#FAFAFB] border-b border-[#E4E7EC]">
-                <th className="px-4 py-3 font-semibold text-[#17191C] whitespace-nowrap">ID / Risiko</th>
-                <th className="px-4 py-3 font-semibold text-[#17191C]">Gap & Dampak Bisnis</th>
-                <th className="px-4 py-3 font-semibold text-[#17191C]">Rekomendasi Aksi</th>
-                <th className="px-4 py-3 font-semibold text-[#17191C] whitespace-nowrap">Owner / Target</th>
-                <th className="px-4 py-3 font-semibold text-[#17191C] whitespace-nowrap">Status</th>
+              <tr className="bg-[#F5F6F7] border-b border-[#D5DADD]">
+                <th className="px-4 py-3 font-semibold text-[#1D2D3E] whitespace-nowrap">ID / Risiko</th>
+                <th className="px-4 py-3 font-semibold text-[#1D2D3E]">Gap & Dampak Bisnis</th>
+                <th className="px-4 py-3 font-semibold text-[#1D2D3E]">Rekomendasi Aksi</th>
+                <th className="px-4 py-3 font-semibold text-[#1D2D3E] whitespace-nowrap">Owner / Target</th>
+                <th className="px-4 py-3 font-semibold text-[#1D2D3E] whitespace-nowrap">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E4E7EC]">
+            <tbody className="divide-y divide-[#D5DADD]">
               {PHASE3_GAP_REGISTER.map((g) => {
                 const status = p3State.gapStatuses[g.id] || g.defaultStatus;
                 return (
-                  <tr key={g.id} className="hover:bg-[#FAFAFB] align-top">
+                  <tr key={g.id} className="hover:bg-[#F5F6F7] align-top">
                     <td className="px-4 py-3 whitespace-nowrap">
-                      <p className="font-mono font-semibold text-[#6F3E1D]">{g.id}</p>
+                      <p className="font-mono font-semibold text-[#0064D9]">{g.id}</p>
                       <div className="mt-0.5">
                         <RiskLevelText level={g.riskLevel} />
                       </div>
                     </td>
                     <td className="px-4 py-3 max-w-[260px]">
-                      <p className="font-medium text-[#17191C]">{g.description}</p>
-                      <p className="text-[11px] text-[#6E7687] mt-1">Dampak: {g.businessImpact}</p>
+                      <p className="font-medium text-[#1D2D3E]">{g.description}</p>
+                      <p className="text-[11px] text-[#556B82] mt-1">Dampak: {g.businessImpact}</p>
                     </td>
-                    <td className="px-4 py-3 text-[#374151] max-w-[240px]">{g.recommendedAction}</td>
+                    <td className="px-4 py-3 text-[#2B3C4E] max-w-[240px]">{g.recommendedAction}</td>
                     <td className="px-4 py-3 whitespace-nowrap">
-                      <p className="text-[#17191C]">{g.owner}</p>
-                      <p className="text-[11px] font-mono text-[#6E7687] mt-0.5">{g.targetResolution}</p>
+                      <p className="text-[#1D2D3E]">{g.owner}</p>
+                      <p className="text-[11px] font-mono text-[#556B82] mt-0.5">{g.targetResolution}</p>
                     </td>
                     <td className="px-4 py-3 whitespace-nowrap">
                       <select
@@ -239,7 +239,7 @@ export function Phase3OverviewView({
                         onChange={(e) =>
                           onChangeGapStatus(g.id, e.target.value as 'Open' | 'In Progress' | 'Resolved')
                         }
-                        className="text-[11px] border border-[#CBD2D9] rounded-sm px-2 py-1 bg-white text-[#17191C] focus:outline-none focus:border-[#6F3E1D] cursor-pointer"
+                        className="text-[11px] border border-[#A9B4BE] rounded-sm px-2 py-1 bg-white text-[#1D2D3E] focus:outline-none focus:border-[#0064D9] cursor-pointer"
                       >
                         <option value="Open">Open</option>
                         <option value="In Progress">In Progress</option>
@@ -258,28 +258,28 @@ export function Phase3OverviewView({
       <MermaidDiagram diagram={archDiagram} />
 
       {/* 121-Chapter Structural Index */}
-      <div className="bg-white border border-[#E4E7EC] rounded-lg overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#E4E7EC]">
-          <h2 className="text-base font-semibold text-[#17191C]">
+      <div className="bg-white border border-[#D5DADD] rounded-lg overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#D5DADD]">
+          <h2 className="text-base font-semibold text-[#1D2D3E]">
             Peta Struktur 121 Bab Blueprint (PART I – PART XIV)
           </h2>
-          <p className="text-xs text-[#6E7687] mt-0.5">
+          <p className="text-xs text-[#556B82] mt-0.5">
             Klik bagian mana pun untuk membuka detail arsitektur, modul, dan artefak terkait.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y divide-[#E4E7EC]">
+        <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y divide-[#D5DADD]">
           {PHASE3_CHAPTER_INDEX.map((p) => (
             <button
               key={p.part}
               type="button"
               onClick={() => onNavigate(p.linkedTab)}
-              className="p-4 text-left hover:bg-[#FAFAFB] md:border-r border-[#E4E7EC] transition-colors cursor-pointer"
+              className="p-4 text-left hover:bg-[#F5F6F7] md:border-r border-[#D5DADD] transition-colors cursor-pointer"
             >
-              <p className="text-[11px] font-mono text-[#6F3E1D]">
+              <p className="text-[11px] font-mono text-[#0064D9]">
                 {p.part} · {p.chapters} ({p.chapterRange})
               </p>
-              <p className="text-sm font-semibold text-[#17191C] mt-0.5">{p.title}</p>
-              <p className="text-xs text-[#525866] mt-0.5">{p.focus}</p>
+              <p className="text-sm font-semibold text-[#1D2D3E] mt-0.5">{p.title}</p>
+              <p className="text-xs text-[#475E75] mt-0.5">{p.focus}</p>
             </button>
           ))}
         </div>

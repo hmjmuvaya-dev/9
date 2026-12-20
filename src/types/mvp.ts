@@ -18,6 +18,7 @@ export type MvpTab =
   | 'financial_control'
   | 'channels_training'
   | 'advanced_platform'
+  | 'doc_analyzer'
   | 'admin';
 
 export interface MvpOpsDashboardData {
@@ -287,6 +288,7 @@ export interface MvpOrder {
   notes: string | null;
   orderStatus: string;
   paymentStatus: string;
+  channel?: string;
   subtotal: string;
   discountAmount: string;
   discountCode: string | null;
@@ -461,9 +463,28 @@ export interface MvpDailyClosing {
   createdAt: string;
 }
 
+export interface MvpDashboardComparison {
+  prevPeriod: { startDate: string; endDate: string; days: number };
+  netSales: number;
+  transactionCount: number;
+  avgOrderValue: number;
+  grossProfit: number | null;
+  grossMarginPct: number | null;
+  wasteValue: number;
+  deltas: {
+    netSalesPct: number | null;
+    transactionCountPct: number | null;
+    avgOrderValuePct: number | null;
+    grossProfitPct: number | null;
+    grossMarginDiffPts: number | null;
+    wasteValuePct: number | null;
+  };
+}
+
 export interface MvpDashboardData {
   empty: boolean;
   period?: { startDate: string; endDate: string };
+  comparison?: MvpDashboardComparison;
   kpis: {
     grossSales: number;
     discountTotal: number;
@@ -488,7 +509,14 @@ export interface MvpDashboardData {
   categorySales?: { name: string; revenue: number }[];
   paymentBreakdown?: { name: string; amount: number }[];
   outletSales?: { outletId: number; name: string; orders: number; netSales: number }[];
-  dailyTrend?: { date: string; netSales: number; orders: number }[];
+  channelSales?: { channel: string; revenue: number; orders: number }[];
+  dailyTrend?: {
+    date: string;
+    netSales: number;
+    orders: number;
+    cogs?: number | null;
+    grossProfit?: number | null;
+  }[];
 }
 
 export interface OfflineOrderPayload {

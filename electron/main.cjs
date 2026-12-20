@@ -318,7 +318,7 @@ function createMainWindow(url) {
     height: 860,
     minWidth: 1024,
     minHeight: 680,
-    backgroundColor: '#120d0a',
+    backgroundColor: '#F5F6F7',
     autoHideMenuBar: false,
     show: false,
     webPreferences: {

@@ -188,17 +188,17 @@ export function MvpWarehouseView({ user }: Props) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-[#17191C]">Gudang, Batch (FEFO) & Transfer</h1>
-          <p className="text-xs text-[#6E7687] mt-1">
+          <h1 className="text-xl font-bold tracking-tight text-[#1D2D3E]">Gudang, Batch (FEFO) & Transfer</h1>
+          <p className="text-xs text-[#556B82] mt-1">
             Stok multi-gudang, pelacakan kedaluwarsa, karantina, transfer 2-tahap, dan rekomendasi reorder.
           </p>
         </div>
-        <button type="button" onClick={() => void loadAll()} disabled={loading} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border border-[#E4E7EC] rounded-md cursor-pointer self-start">
+        <button type="button" onClick={() => void loadAll()} disabled={loading} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border border-[#D5DADD] rounded-md cursor-pointer self-start">
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> Muat Ulang
         </button>
       </div>
 
-      <div className="flex flex-wrap gap-1 border-b border-[#E4E7EC] pb-2">
+      <div className="flex flex-wrap gap-1 border-b border-[#D5DADD] pb-2">
         {[
           { id: 'warehouses', label: 'Gudang & Saldo', icon: Warehouse },
           { id: 'batches', label: 'Batch & Expiry', icon: Layers },
@@ -207,48 +207,48 @@ export function MvpWarehouseView({ user }: Props) {
         ].map((t) => {
           const Icon = t.icon;
           return (
-            <button key={t.id} type="button" onClick={() => setSubTab(t.id as SubTab)} className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer ${subTab === t.id ? 'bg-[#F7F1EC] text-[#6F3E1D]' : 'text-[#525866] hover:bg-[#F2F4F7]'}`}>
+            <button key={t.id} type="button" onClick={() => setSubTab(t.id as SubTab)} className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer ${subTab === t.id ? 'bg-[#EBF5FF] text-[#0064D9]' : 'text-[#475E75] hover:bg-[#EAECEE]'}`}>
               <Icon className="w-3.5 h-3.5" /> {t.label}
             </button>
           );
         })}
       </div>
 
-      {error && <div className="p-3 bg-[#FEF2F2] border border-[#FECACA] rounded-md text-xs text-[#B91C1C]">{error}</div>}
-      {notice && <div className="p-3 bg-[#F0FDFA] border border-[#99F6E4] rounded-md text-xs text-[#0F766E]">{notice}</div>}
+      {error && <div className="p-3 bg-[#FFF3F3] border border-[#F5C2C2] rounded-md text-xs text-[#AA0808]">{error}</div>}
+      {notice && <div className="p-3 bg-[#F5FAF5] border border-[#C2DEC8] rounded-md text-xs text-[#256F3A]">{notice}</div>}
 
       {subTab === 'warehouses' && (
         <div className="space-y-6">
           {canManageWh && (
-            <form onSubmit={(e) => void createWarehouse(e)} className="bg-white border border-[#E4E7EC] rounded-lg p-4 flex flex-wrap gap-2 items-center">
-              <input required placeholder="Nama Gudang Baru" value={whName} onChange={(e) => setWhName(e.target.value)} className="flex-1 min-w-[200px] px-3 py-2 text-xs border border-[#E4E7EC] rounded-md" />
-              <select value={whType} onChange={(e) => setWhType(e.target.value)} className="px-3 py-2 text-xs border border-[#E4E7EC] rounded-md">
+            <form onSubmit={(e) => void createWarehouse(e)} className="bg-white border border-[#D5DADD] rounded-lg p-4 flex flex-wrap gap-2 items-center">
+              <input required placeholder="Nama Gudang Baru" value={whName} onChange={(e) => setWhName(e.target.value)} className="flex-1 min-w-[200px] px-3 py-2 text-xs border border-[#D5DADD] rounded-md" />
+              <select value={whType} onChange={(e) => setWhType(e.target.value)} className="px-3 py-2 text-xs border border-[#D5DADD] rounded-md">
                 <option value="central">Pusat</option>
                 <option value="outlet">Outlet</option>
                 <option value="production">Produksi</option>
                 <option value="storage">Penyimpanan</option>
               </select>
-              <button type="submit" className="px-4 py-2 text-xs font-semibold text-white bg-[#6F3E1D] rounded-md cursor-pointer">Tambah Gudang</button>
+              <button type="submit" className="px-4 py-2 text-xs font-semibold text-white bg-[#0064D9] rounded-md cursor-pointer">Tambah Gudang</button>
             </form>
           )}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {warehouses.map((w) => (
-              <div key={w.id} className="bg-white border border-[#E4E7EC] rounded-lg p-5 space-y-3">
+              <div key={w.id} className="bg-white border border-[#D5DADD] rounded-lg p-5 space-y-3">
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className="text-[11px] font-mono text-[#6E7687]">{w.code} · {w.type.toUpperCase()}</p>
-                    <h3 className="text-sm font-semibold text-[#17191C]">{w.name}</h3>
-                    <p className="text-[11px] text-[#6E7687]">{w.outletName}</p>
+                    <p className="text-[11px] font-mono text-[#556B82]">{w.code} · {w.type.toUpperCase()}</p>
+                    <h3 className="text-sm font-semibold text-[#1D2D3E]">{w.name}</h3>
+                    <p className="text-[11px] text-[#556B82]">{w.outletName}</p>
                   </div>
-                  <p className="text-sm font-bold tabular-nums text-[#6F3E1D]">{formatIdr(w.totalValue)}</p>
+                  <p className="text-sm font-bold tabular-nums text-[#0064D9]">{formatIdr(w.totalValue)}</p>
                 </div>
-                <div className="border-t border-[#F2F4F7] pt-3 space-y-1 max-h-48 overflow-y-auto">
+                <div className="border-t border-[#EAECEE] pt-3 space-y-1 max-h-48 overflow-y-auto">
                   {w.balances.length === 0 ? (
-                    <p className="text-xs text-[#6E7687]">Belum ada saldo bahan di gudang ini.</p>
+                    <p className="text-xs text-[#556B82]">Belum ada saldo bahan di gudang ini.</p>
                   ) : w.balances.map((b) => (
                     <div key={b.ingredientId} className="flex justify-between text-xs">
-                      <span className="text-[#525866]">{b.ingredientName}</span>
-                      <span className="font-mono tabular-nums text-[#17191C]">{formatQty(b.currentQty)} {b.uomCode}</span>
+                      <span className="text-[#475E75]">{b.ingredientName}</span>
+                      <span className="font-mono tabular-nums text-[#1D2D3E]">{formatQty(b.currentQty)} {b.uomCode}</span>
                     </div>
                   ))}
                 </div>
@@ -261,18 +261,18 @@ export function MvpWarehouseView({ user }: Props) {
       {subTab === 'batches' && (
         <div className="space-y-4">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white border border-[#E4E7EC] rounded-lg p-4"><p className="text-[11px] text-[#6E7687]">Batch Aktif</p><p className="text-lg font-bold tabular-nums mt-1">{batchSummary.totalActive}</p></div>
-            <div className="bg-white border border-[#E4E7EC] rounded-lg p-4"><p className="text-[11px] text-[#6E7687]">Akan Kedaluwarsa (14h)</p><p className="text-lg font-bold tabular-nums mt-1 text-[#B45309]">{batchSummary.expiringSoonCount}</p></div>
-            <div className="bg-white border border-[#E4E7EC] rounded-lg p-4"><p className="text-[11px] text-[#6E7687]">Karantina</p><p className="text-lg font-bold tabular-nums mt-1 text-[#B45309]">{batchSummary.quarantineCount}</p></div>
-            <div className="bg-white border border-[#E4E7EC] rounded-lg p-4"><p className="text-[11px] text-[#6E7687]">Kedaluwarsa</p><p className="text-lg font-bold tabular-nums mt-1 text-[#B91C1C]">{batchSummary.expiredCount}</p></div>
+            <div className="bg-white border border-[#D5DADD] rounded-lg p-4"><p className="text-[11px] text-[#556B82]">Batch Aktif</p><p className="text-lg font-bold tabular-nums mt-1">{batchSummary.totalActive}</p></div>
+            <div className="bg-white border border-[#D5DADD] rounded-lg p-4"><p className="text-[11px] text-[#556B82]">Akan Kedaluwarsa (14h)</p><p className="text-lg font-bold tabular-nums mt-1 text-[#B44B00]">{batchSummary.expiringSoonCount}</p></div>
+            <div className="bg-white border border-[#D5DADD] rounded-lg p-4"><p className="text-[11px] text-[#556B82]">Karantina</p><p className="text-lg font-bold tabular-nums mt-1 text-[#B44B00]">{batchSummary.quarantineCount}</p></div>
+            <div className="bg-white border border-[#D5DADD] rounded-lg p-4"><p className="text-[11px] text-[#556B82]">Kedaluwarsa</p><p className="text-lg font-bold tabular-nums mt-1 text-[#AA0808]">{batchSummary.expiredCount}</p></div>
           </div>
-          <div className="bg-white border border-[#E4E7EC] rounded-lg p-5 overflow-x-auto">
+          <div className="bg-white border border-[#D5DADD] rounded-lg p-5 overflow-x-auto">
             {batches.length === 0 ? (
-              <p className="text-xs text-[#6E7687] py-6 text-center">Batch otomatis dibuat saat Goods Receipt atau Order Produksi diposting.</p>
+              <p className="text-xs text-[#556B82] py-6 text-center">Batch otomatis dibuat saat Goods Receipt atau Order Produksi diposting.</p>
             ) : (
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="border-b border-[#E4E7EC] text-[#6E7687] text-left">
+                  <tr className="border-b border-[#D5DADD] text-[#556B82] text-left">
                     <th className="py-2 font-medium">Batch</th>
                     <th className="py-2 font-medium">Bahan & Gudang</th>
                     <th className="py-2 font-medium">Kedaluwarsa</th>
@@ -281,20 +281,20 @@ export function MvpWarehouseView({ user }: Props) {
                     <th className="py-2 font-medium text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F2F4F7]">
+                <tbody className="divide-y divide-[#EAECEE]">
                   {batches.map((b) => (
                     <tr key={b.id}>
                       <td className="py-2.5 font-mono">{b.batchNumber}</td>
-                      <td className="py-2.5 font-medium">{b.ingredientName}<div className="text-[11px] font-normal text-[#6E7687]">{b.warehouseName}</div></td>
-                      <td className={`py-2.5 font-mono ${b.isExpired ? 'text-[#B91C1C] font-semibold' : b.isExpiringSoon ? 'text-[#B45309] font-semibold' : 'text-[#525866]'}`}>{b.expiryDate || '—'}</td>
+                      <td className="py-2.5 font-medium">{b.ingredientName}<div className="text-[11px] font-normal text-[#556B82]">{b.warehouseName}</div></td>
+                      <td className={`py-2.5 font-mono ${b.isExpired ? 'text-[#AA0808] font-semibold' : b.isExpiringSoon ? 'text-[#B44B00] font-semibold' : 'text-[#475E75]'}`}>{b.expiryDate || '—'}</td>
                       <td className="py-2.5 text-right tabular-nums">{formatQty(b.remainingQty)} {b.uomCode}</td>
-                      <td className="py-2.5"><span className="px-2 py-0.5 rounded bg-[#F2F4F7] text-[11px]">{b.status}</span></td>
+                      <td className="py-2.5"><span className="px-2 py-0.5 rounded bg-[#EAECEE] text-[11px]">{b.status}</span></td>
                       <td className="py-2.5 text-right space-x-1">
                         {canQa && b.status === 'available' && (
-                          <button type="button" onClick={() => void updateBatchStatus(b.id, 'quarantine')} className="px-2 py-1 text-[11px] text-[#B45309] border border-[#FCD34D] rounded cursor-pointer">Karantina</button>
+                          <button type="button" onClick={() => void updateBatchStatus(b.id, 'quarantine')} className="px-2 py-1 text-[11px] text-[#B44B00] border border-[#F6CFA6] rounded cursor-pointer">Karantina</button>
                         )}
                         {canQa && b.status === 'quarantine' && (
-                          <button type="button" onClick={() => void updateBatchStatus(b.id, 'available')} className="px-2 py-1 text-[11px] text-[#0F766E] border border-[#99F6E4] rounded cursor-pointer">Rilis</button>
+                          <button type="button" onClick={() => void updateBatchStatus(b.id, 'available')} className="px-2 py-1 text-[11px] text-[#256F3A] border border-[#C2DEC8] rounded cursor-pointer">Rilis</button>
                         )}
                       </td>
                     </tr>
@@ -309,50 +309,50 @@ export function MvpWarehouseView({ user }: Props) {
       {subTab === 'transfers' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {canTransfer && (
-            <form onSubmit={(e) => void createTransfer(e)} className="bg-white border border-[#E4E7EC] rounded-lg p-5 space-y-3 h-fit">
-              <h2 className="text-sm font-semibold text-[#17191C]">Buat Transfer Stok</h2>
-              <select required value={fromWhId} onChange={(e) => setFromWhId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md">
+            <form onSubmit={(e) => void createTransfer(e)} className="bg-white border border-[#D5DADD] rounded-lg p-5 space-y-3 h-fit">
+              <h2 className="text-sm font-semibold text-[#1D2D3E]">Buat Transfer Stok</h2>
+              <select required value={fromWhId} onChange={(e) => setFromWhId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md">
                 {warehouses.map((w) => <option key={w.id} value={w.id}>Dari: {w.name}</option>)}
               </select>
-              <select required value={toWhId} onChange={(e) => setToWhId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md">
+              <select required value={toWhId} onChange={(e) => setToWhId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md">
                 {warehouses.map((w) => <option key={w.id} value={w.id}>Ke: {w.name}</option>)}
               </select>
-              <select required value={trfIngId} onChange={(e) => setTrfIngId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md">
+              <select required value={trfIngId} onChange={(e) => setTrfIngId(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md">
                 {ingredients.map((i) => <option key={i.id} value={i.id}>{i.code} · {i.name}</option>)}
               </select>
-              <input required type="number" step="0.01" min="0.01" placeholder="Jumlah (satuan dasar)" value={trfQty} onChange={(e) => setTrfQty(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#E4E7EC] rounded-md" />
-              <button type="submit" className="w-full py-2 text-xs font-semibold text-white bg-[#6F3E1D] rounded-md cursor-pointer">Ajukan Transfer</button>
+              <input required type="number" step="0.01" min="0.01" placeholder="Jumlah (satuan dasar)" value={trfQty} onChange={(e) => setTrfQty(e.target.value)} className="w-full px-3 py-2 text-xs border border-[#D5DADD] rounded-md" />
+              <button type="submit" className="w-full py-2 text-xs font-semibold text-white bg-[#0064D9] rounded-md cursor-pointer">Ajukan Transfer</button>
             </form>
           )}
-          <div className={`${canTransfer ? 'lg:col-span-2' : 'lg:col-span-3'} bg-white border border-[#E4E7EC] rounded-lg p-5 overflow-x-auto`}>
-            <h2 className="text-sm font-semibold text-[#17191C] mb-3">Riwayat Transfer ({transfers.length})</h2>
+          <div className={`${canTransfer ? 'lg:col-span-2' : 'lg:col-span-3'} bg-white border border-[#D5DADD] rounded-lg p-5 overflow-x-auto`}>
+            <h2 className="text-sm font-semibold text-[#1D2D3E] mb-3">Riwayat Transfer ({transfers.length})</h2>
             {transfers.length === 0 ? (
-              <p className="text-xs text-[#6E7687] py-6 text-center">Belum ada transfer antar gudang.</p>
+              <p className="text-xs text-[#556B82] py-6 text-center">Belum ada transfer antar gudang.</p>
             ) : (
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="border-b border-[#E4E7EC] text-[#6E7687] text-left">
+                  <tr className="border-b border-[#D5DADD] text-[#556B82] text-left">
                     <th className="py-2 font-medium">No. Transfer</th>
                     <th className="py-2 font-medium">Rute & Item</th>
                     <th className="py-2 font-medium">Status</th>
                     <th className="py-2 font-medium text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F2F4F7]">
+                <tbody className="divide-y divide-[#EAECEE]">
                   {transfers.map((t) => (
                     <tr key={t.id}>
                       <td className="py-2.5 font-mono">{t.transferNumber}</td>
-                      <td className="py-2.5">{t.fromWarehouseName} → {t.toWarehouseName}<div className="text-[11px] text-[#6E7687]">{t.items.map((i) => `${i.ingredientName} ${formatQty(i.requestedQty)} ${i.uomCode}`).join(', ')}</div></td>
-                      <td className="py-2.5"><span className="px-2 py-0.5 rounded bg-[#F2F4F7] text-[11px]">{t.status}</span></td>
+                      <td className="py-2.5">{t.fromWarehouseName} → {t.toWarehouseName}<div className="text-[11px] text-[#556B82]">{t.items.map((i) => `${i.ingredientName} ${formatQty(i.requestedQty)} ${i.uomCode}`).join(', ')}</div></td>
+                      <td className="py-2.5"><span className="px-2 py-0.5 rounded bg-[#EAECEE] text-[11px]">{t.status}</span></td>
                       <td className="py-2.5 text-right space-x-1 whitespace-nowrap">
                         {canApproveTransfer && t.status === 'pending_approval' && (
-                          <button type="button" onClick={() => void actTransfer(t.id, 'approve')} className="px-2 py-1 text-[11px] text-white bg-[#0F766E] rounded cursor-pointer">Setujui</button>
+                          <button type="button" onClick={() => void actTransfer(t.id, 'approve')} className="px-2 py-1 text-[11px] text-white bg-[#256F3A] rounded cursor-pointer">Setujui</button>
                         )}
                         {canTransfer && t.status === 'approved' && (
-                          <button type="button" onClick={() => void actTransfer(t.id, 'dispatch')} className="px-2 py-1 text-[11px] text-[#1D4ED8] border border-[#BFDBFE] rounded cursor-pointer">Kirim</button>
+                          <button type="button" onClick={() => void actTransfer(t.id, 'dispatch')} className="px-2 py-1 text-[11px] text-[#0064D9] border border-[#B3D7FF] rounded cursor-pointer">Kirim</button>
                         )}
                         {canTransfer && t.status === 'in_transit' && (
-                          <button type="button" onClick={() => void actTransfer(t.id, 'receive')} className="px-2 py-1 text-[11px] text-white bg-[#6F3E1D] rounded cursor-pointer">Terima</button>
+                          <button type="button" onClick={() => void actTransfer(t.id, 'receive')} className="px-2 py-1 text-[11px] text-white bg-[#0064D9] rounded cursor-pointer">Terima</button>
                         )}
                       </td>
                     </tr>
@@ -365,14 +365,14 @@ export function MvpWarehouseView({ user }: Props) {
       )}
 
       {subTab === 'replenishment' && (
-        <div className="bg-white border border-[#E4E7EC] rounded-lg p-5 overflow-x-auto">
-          <h2 className="text-sm font-semibold text-[#17191C] mb-3">Rekomendasi Pembelian Ulang ({suggestions.length})</h2>
+        <div className="bg-white border border-[#D5DADD] rounded-lg p-5 overflow-x-auto">
+          <h2 className="text-sm font-semibold text-[#1D2D3E] mb-3">Rekomendasi Pembelian Ulang ({suggestions.length})</h2>
           {suggestions.length === 0 ? (
-            <p className="text-xs text-[#0F766E] py-6 text-center">Seluruh bahan baku berada di atas titik reorder.</p>
+            <p className="text-xs text-[#256F3A] py-6 text-center">Seluruh bahan baku berada di atas titik reorder.</p>
           ) : (
             <table className="w-full text-xs">
               <thead>
-                <tr className="border-b border-[#E4E7EC] text-[#6E7687] text-left">
+                <tr className="border-b border-[#D5DADD] text-[#556B82] text-left">
                   <th className="py-2 font-medium">Bahan</th>
                   <th className="py-2 font-medium text-right">Stok Saat Ini</th>
                   <th className="py-2 font-medium text-right">Reorder Point</th>
@@ -380,13 +380,13 @@ export function MvpWarehouseView({ user }: Props) {
                   <th className="py-2 font-medium text-right">Est. Nilai</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F2F4F7]">
+              <tbody className="divide-y divide-[#EAECEE]">
                 {suggestions.map((s) => (
                   <tr key={s.ingredientId}>
-                    <td className="py-2.5 font-medium">{s.name}<div className="text-[11px] font-mono text-[#6E7687]">{s.code}</div></td>
-                    <td className={`py-2.5 text-right tabular-nums font-medium ${s.urgency === 'critical' ? 'text-[#B91C1C]' : 'text-[#B45309]'}`}>{formatQty(s.currentQty)} {s.uomCode}</td>
+                    <td className="py-2.5 font-medium">{s.name}<div className="text-[11px] font-mono text-[#556B82]">{s.code}</div></td>
+                    <td className={`py-2.5 text-right tabular-nums font-medium ${s.urgency === 'critical' ? 'text-[#AA0808]' : 'text-[#B44B00]'}`}>{formatQty(s.currentQty)} {s.uomCode}</td>
                     <td className="py-2.5 text-right tabular-nums">{formatQty(s.reorderPoint)} {s.uomCode}</td>
-                    <td className="py-2.5 text-right tabular-nums font-semibold text-[#6F3E1D]">{formatQty(s.recommendedQty)} {s.uomCode}</td>
+                    <td className="py-2.5 text-right tabular-nums font-semibold text-[#0064D9]">{formatQty(s.recommendedQty)} {s.uomCode}</td>
                     <td className="py-2.5 text-right tabular-nums">{formatIdr(s.estimatedOrderValue)}</td>
                   </tr>
                 ))}

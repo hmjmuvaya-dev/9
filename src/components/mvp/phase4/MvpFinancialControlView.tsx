@@ -174,70 +174,70 @@ export function MvpFinancialControlView({ user, outlets }: Props) {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-[#17191C]">
+          <h1 className="text-xl font-bold tracking-tight text-[#1D2D3E]">
             Financial Control &amp; Profitabilitas (M23)
           </h1>
-          <p className="text-xs text-[#6E7687] mt-1">
+          <p className="text-xs text-[#556B82] mt-1">
             Analisis profitabilitas cabang/produk, break-even, prime cost, alert finansial otomatis, proyeksi kas, transfer bank, &amp; checklist tutup buku.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <input type="month" value={periodCode} onChange={(e) => setPeriodCode(e.target.value)} className="px-2.5 py-1.5 text-xs bg-white border border-[#E4E7EC] rounded-md" />
-          <button type="button" onClick={() => void handleEvaluateAlerts()} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#6F3E1D] rounded-md cursor-pointer">
+          <input type="month" value={periodCode} onChange={(e) => setPeriodCode(e.target.value)} className="px-2.5 py-1.5 text-xs bg-white border border-[#D5DADD] rounded-md" />
+          <button type="button" onClick={() => void handleEvaluateAlerts()} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#0064D9] rounded-md cursor-pointer">
             <AlertTriangle className="w-3.5 h-3.5" /> Evaluasi Alert
           </button>
-          <button type="button" onClick={() => void load()} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border border-[#E4E7EC] rounded-md cursor-pointer">
+          <button type="button" onClick={() => void load()} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white border border-[#D5DADD] rounded-md cursor-pointer">
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> Muat Ulang
           </button>
         </div>
       </div>
 
-      {error && <div className="p-3 bg-[#FEF2F2] border border-[#FECACA] rounded-md text-xs text-[#B91C1C]">{error}</div>}
-      {notice && <div className="p-3 bg-[#F0FDFA] border border-[#99F6E4] rounded-md text-xs text-[#0F766E]">{notice}</div>}
+      {error && <div className="p-3 bg-[#FFF3F3] border border-[#F5C2C2] rounded-md text-xs text-[#AA0808]">{error}</div>}
+      {notice && <div className="p-3 bg-[#F5FAF5] border border-[#C2DEC8] rounded-md text-xs text-[#256F3A]">{notice}</div>}
 
       {data && (
         <>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white border border-[#E4E7EC] rounded-lg p-4">
-              <p className="text-[11px] text-[#6E7687]">Laba Kotor / Gross Margin</p>
+            <div className="bg-white border border-[#D5DADD] rounded-lg p-4">
+              <p className="text-[11px] text-[#556B82]">Laba Kotor / Gross Margin</p>
               <p className="text-lg font-bold tabular-nums mt-1">{formatIdr(data.summary.grossProfit)}</p>
-              <p className="text-[11px] text-[#0F766E] mt-1">{formatPct(data.summary.grossMarginPct)}</p>
+              <p className="text-[11px] text-[#256F3A] mt-1">{formatPct(data.summary.grossMarginPct)}</p>
             </div>
-            <div className="bg-white border border-[#E4E7EC] rounded-lg p-4">
-              <p className="text-[11px] text-[#6E7687]">Prime Cost (COGS + Labor)</p>
-              <p className="text-lg font-bold tabular-nums text-[#6F3E1D] mt-1">{formatPct(data.summary.primeCostPct)}</p>
-              <p className="text-[11px] text-[#6E7687] mt-1">Labor {formatPct(data.summary.laborRatioPct)} · Waste {formatPct(data.summary.wastePct)}</p>
+            <div className="bg-white border border-[#D5DADD] rounded-lg p-4">
+              <p className="text-[11px] text-[#556B82]">Prime Cost (COGS + Labor)</p>
+              <p className="text-lg font-bold tabular-nums text-[#0064D9] mt-1">{formatPct(data.summary.primeCostPct)}</p>
+              <p className="text-[11px] text-[#556B82] mt-1">Labor {formatPct(data.summary.laborRatioPct)} · Waste {formatPct(data.summary.wastePct)}</p>
             </div>
-            <div className="bg-white border border-[#E4E7EC] rounded-lg p-4">
-              <p className="text-[11px] text-[#6E7687]">Estimasi Break-Even Sales</p>
+            <div className="bg-white border border-[#D5DADD] rounded-lg p-4">
+              <p className="text-[11px] text-[#556B82]">Estimasi Break-Even Sales</p>
               <p className="text-lg font-bold tabular-nums mt-1">{formatIdr(data.summary.breakEvenRevenue)}</p>
-              <p className="text-[11px] text-[#6E7687] mt-1">Fixed Cost: {formatIdr(data.summary.laborCost + data.summary.opex)}</p>
+              <p className="text-[11px] text-[#556B82] mt-1">Fixed Cost: {formatIdr(data.summary.laborCost + data.summary.opex)}</p>
             </div>
-            <div className="bg-white border border-[#E4E7EC] rounded-lg p-4">
-              <p className="text-[11px] text-[#6E7687]">Laba Bersih Operasional</p>
-              <p className={`text-lg font-bold tabular-nums mt-1 ${data.summary.netProfit >= 0 ? 'text-[#0F766E]' : 'text-[#B91C1C]'}`}>
+            <div className="bg-white border border-[#D5DADD] rounded-lg p-4">
+              <p className="text-[11px] text-[#556B82]">Laba Bersih Operasional</p>
+              <p className={`text-lg font-bold tabular-nums mt-1 ${data.summary.netProfit >= 0 ? 'text-[#256F3A]' : 'text-[#AA0808]'}`}>
                 {formatIdr(data.summary.netProfit)}
               </p>
-              <p className="text-[11px] text-[#6E7687] mt-1">Varians Budget: {formatIdr(data.summary.budgetVariance)}</p>
+              <p className="text-[11px] text-[#556B82] mt-1">Varians Budget: {formatIdr(data.summary.budgetVariance)}</p>
             </div>
           </div>
 
           {/* Outlet Profitability Chart */}
-          <div className="bg-white border border-[#E4E7EC] rounded-lg p-4">
-            <h2 className="text-sm font-semibold text-[#17191C] mb-3 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-[#6F3E1D]" /> Profitabilitas per Outlet ({periodCode})
+          <div className="bg-white border border-[#D5DADD] rounded-lg p-4">
+            <h2 className="text-sm font-semibold text-[#1D2D3E] mb-3 flex items-center gap-2">
+              <TrendingUp className="w-4 h-4 text-[#0064D9]" /> Profitabilitas per Outlet ({periodCode})
             </h2>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.outletProfitability}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E4E7EC" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#D5DADD" />
                   <XAxis dataKey="code" tick={{ fontSize: 11 }} />
                   <YAxis tick={{ fontSize: 11 }} />
                   <Tooltip formatter={(val) => formatIdr(Number(val))} />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Bar dataKey="netSales" name="Net Sales" fill="#6F3E1D" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="grossProfit" name="Laba Kotor" fill="#0F766E" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="cogs" name="COGS" fill="#94A3B8" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="netSales" name="Net Sales" fill="#0064D9" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="grossProfit" name="Laba Kotor" fill="#256F3A" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="cogs" name="COGS" fill="#788FA6" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -245,26 +245,26 @@ export function MvpFinancialControlView({ user, outlets }: Props) {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {/* Financial Alerts */}
-            <div className="bg-white border border-[#E4E7EC] rounded-lg overflow-hidden">
-              <div className="px-4 py-3 border-b border-[#E4E7EC] text-sm font-semibold">Alert Finansial Otomatis</div>
-              <div className="divide-y divide-[#F2F4F7] text-xs max-h-72 overflow-y-auto">
+            <div className="bg-white border border-[#D5DADD] rounded-lg overflow-hidden">
+              <div className="px-4 py-3 border-b border-[#D5DADD] text-sm font-semibold">Alert Finansial Otomatis</div>
+              <div className="divide-y divide-[#EAECEE] text-xs max-h-72 overflow-y-auto">
                 {data.alerts.length === 0 ? (
-                  <p className="p-4 text-[#6E7687]">Belum ada alert finansial terbuka untuk periode ini.</p>
+                  <p className="p-4 text-[#556B82]">Belum ada alert finansial terbuka untuk periode ini.</p>
                 ) : (
                   data.alerts.map((a: any) => (
                     <div key={a.id} className="p-3.5 flex items-start justify-between gap-3">
                       <div>
-                        <p className={`font-semibold ${a.severity === 'critical' ? 'text-[#B91C1C]' : 'text-[#B45309]'}`}>
+                        <p className={`font-semibold ${a.severity === 'critical' ? 'text-[#AA0808]' : 'text-[#B44B00]'}`}>
                           {a.metricCode.toUpperCase()} · {a.periodCode}
                         </p>
-                        <p className="text-[#525866] mt-0.5">{a.message}</p>
+                        <p className="text-[#475E75] mt-0.5">{a.message}</p>
                       </div>
                       {a.status === 'open' ? (
-                        <button type="button" onClick={() => void handleResolveAlert(a.id)} className="px-2.5 py-1 text-[11px] border border-[#E4E7EC] rounded-md hover:bg-[#F2F4F7] cursor-pointer shrink-0">
+                        <button type="button" onClick={() => void handleResolveAlert(a.id)} className="px-2.5 py-1 text-[11px] border border-[#D5DADD] rounded-md hover:bg-[#EAECEE] cursor-pointer shrink-0">
                           Selesaikan
                         </button>
                       ) : (
-                        <span className="text-[11px] text-[#0F766E] font-medium shrink-0">Selesai</span>
+                        <span className="text-[11px] text-[#256F3A] font-medium shrink-0">Selesai</span>
                       )}
                     </div>
                   ))
@@ -273,11 +273,11 @@ export function MvpFinancialControlView({ user, outlets }: Props) {
             </div>
 
             {/* Product Profitability */}
-            <div className="bg-white border border-[#E4E7EC] rounded-lg overflow-hidden">
-              <div className="px-4 py-3 border-b border-[#E4E7EC] text-sm font-semibold">Profitabilitas Produk</div>
+            <div className="bg-white border border-[#D5DADD] rounded-lg overflow-hidden">
+              <div className="px-4 py-3 border-b border-[#D5DADD] text-sm font-semibold">Profitabilitas Produk</div>
               <div className="overflow-x-auto max-h-72">
                 <table className="w-full text-xs">
-                  <thead className="bg-[#F7F8FA] text-[#6E7687] border-b border-[#E4E7EC]">
+                  <thead className="bg-[#F5F6F7] text-[#556B82] border-b border-[#D5DADD]">
                     <tr>
                       <th className="text-left px-4 py-2">Produk</th>
                       <th className="text-right px-4 py-2">Qty</th>
@@ -285,13 +285,13 @@ export function MvpFinancialControlView({ user, outlets }: Props) {
                       <th className="text-right px-4 py-2">Margin</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#F2F4F7]">
+                  <tbody className="divide-y divide-[#EAECEE]">
                     {data.productProfitability.map((p: any) => (
                       <tr key={p.productId}>
                         <td className="px-4 py-2 font-medium">{p.name}</td>
                         <td className="px-4 py-2 text-right tabular-nums">{p.qtySold}</td>
                         <td className="px-4 py-2 text-right tabular-nums">{formatIdr(p.revenue)}</td>
-                        <td className="px-4 py-2 text-right tabular-nums text-[#0F766E] font-semibold">{formatPct(p.marginPct)}</td>
+                        <td className="px-4 py-2 text-right tabular-nums text-[#256F3A] font-semibold">{formatPct(p.marginPct)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -301,19 +301,19 @@ export function MvpFinancialControlView({ user, outlets }: Props) {
           </div>
 
           {/* Cash Flow Forecast */}
-          <form onSubmit={(e) => void handleAddForecast(e)} className="bg-white border border-[#E4E7EC] rounded-lg p-4 space-y-3">
+          <form onSubmit={(e) => void handleAddForecast(e)} className="bg-white border border-[#D5DADD] rounded-lg p-4 space-y-3">
             <h3 className="text-sm font-semibold">Proyeksi Arus Kas ({periodCode})</h3>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
-              <input type="number" placeholder="Proyeksi Omzet (Rp)" value={fcRev} onChange={(e) => setFcRev(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md" required />
-              <input type="number" placeholder="Proyeksi COGS (Rp)" value={fcCogs} onChange={(e) => setFcCogs(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md" required />
-              <input type="number" placeholder="Proyeksi Labor (Rp)" value={fcLabor} onChange={(e) => setFcLabor(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md" required />
-              <input type="number" placeholder="Proyeksi OPEX (Rp)" value={fcOpex} onChange={(e) => setFcOpex(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md" required />
-              <button type="submit" className="px-3 py-1.5 text-xs font-semibold text-white bg-[#6F3E1D] rounded-md cursor-pointer">Simpan Proyeksi</button>
+              <input type="number" placeholder="Proyeksi Omzet (Rp)" value={fcRev} onChange={(e) => setFcRev(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md" required />
+              <input type="number" placeholder="Proyeksi COGS (Rp)" value={fcCogs} onChange={(e) => setFcCogs(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md" required />
+              <input type="number" placeholder="Proyeksi Labor (Rp)" value={fcLabor} onChange={(e) => setFcLabor(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md" required />
+              <input type="number" placeholder="Proyeksi OPEX (Rp)" value={fcOpex} onChange={(e) => setFcOpex(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md" required />
+              <button type="submit" className="px-3 py-1.5 text-xs font-semibold text-white bg-[#0064D9] rounded-md cursor-pointer">Simpan Proyeksi</button>
             </div>
             {data.forecasts.length > 0 && (
               <div className="overflow-x-auto pt-2">
                 <table className="w-full text-xs">
-                  <thead className="bg-[#F7F8FA] text-[#6E7687] border-b border-[#E4E7EC]">
+                  <thead className="bg-[#F5F6F7] text-[#556B82] border-b border-[#D5DADD]">
                     <tr>
                       <th className="text-left px-3 py-2">Periode</th>
                       <th className="text-right px-3 py-2">Omzet</th>
@@ -321,13 +321,13 @@ export function MvpFinancialControlView({ user, outlets }: Props) {
                       <th className="text-right px-3 py-2">Net Cash Flow</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#F2F4F7]">
+                  <tbody className="divide-y divide-[#EAECEE]">
                     {data.forecasts.map((f: any) => (
                       <tr key={f.id}>
                         <td className="px-3 py-2 font-mono">{f.periodCode}</td>
                         <td className="px-3 py-2 text-right tabular-nums">{formatIdr(Number(f.projectedRevenue))}</td>
                         <td className="px-3 py-2 text-right tabular-nums">{formatIdr(Number(f.projectedCogs) + Number(f.projectedLabor) + Number(f.projectedOpex))}</td>
-                        <td className={`px-3 py-2 text-right tabular-nums font-semibold ${Number(f.projectedNetCashFlow) >= 0 ? 'text-[#0F766E]' : 'text-[#B91C1C]'}`}>{formatIdr(Number(f.projectedNetCashFlow))}</td>
+                        <td className={`px-3 py-2 text-right tabular-nums font-semibold ${Number(f.projectedNetCashFlow) >= 0 ? 'text-[#256F3A]' : 'text-[#AA0808]'}`}>{formatIdr(Number(f.projectedNetCashFlow))}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -338,21 +338,21 @@ export function MvpFinancialControlView({ user, outlets }: Props) {
 
           {/* Bank Transfers & Closing Checklist */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="bg-white border border-[#E4E7EC] rounded-lg p-4 space-y-3">
-              <h3 className="text-sm font-semibold flex items-center gap-2"><ArrowLeftRight className="w-4 h-4 text-[#6F3E1D]" /> Transfer Antar-Rekening / Kas</h3>
+            <div className="bg-white border border-[#D5DADD] rounded-lg p-4 space-y-3">
+              <h3 className="text-sm font-semibold flex items-center gap-2"><ArrowLeftRight className="w-4 h-4 text-[#0064D9]" /> Transfer Antar-Rekening / Kas</h3>
               {canManageAcc && transfersData?.bankAccounts?.length >= 2 && (
                 <form onSubmit={(e) => void handleTransfer(e)} className="grid grid-cols-2 gap-2">
-                  <select value={fromBankId} onChange={(e) => setFromBankId(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md">
+                  <select value={fromBankId} onChange={(e) => setFromBankId(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md">
                     {transfersData.bankAccounts.map((b: any) => <option key={b.id} value={b.id}>Dari: {b.code} ({formatIdr(Number(b.currentBalance))})</option>)}
                   </select>
-                  <select value={toBankId} onChange={(e) => setToBankId(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md">
+                  <select value={toBankId} onChange={(e) => setToBankId(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md">
                     {transfersData.bankAccounts.map((b: any) => <option key={b.id} value={b.id}>Ke: {b.code}</option>)}
                   </select>
-                  <input type="number" placeholder="Nominal (Rp)" value={trAmount} onChange={(e) => setTrAmount(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#E4E7EC] rounded-md" required />
-                  <button type="submit" className="px-3 py-1.5 text-xs font-semibold text-white bg-[#6F3E1D] rounded-md cursor-pointer">Catat Transfer</button>
+                  <input type="number" placeholder="Nominal (Rp)" value={trAmount} onChange={(e) => setTrAmount(e.target.value)} className="px-2.5 py-1.5 text-xs border border-[#D5DADD] rounded-md" required />
+                  <button type="submit" className="px-3 py-1.5 text-xs font-semibold text-white bg-[#0064D9] rounded-md cursor-pointer">Catat Transfer</button>
                 </form>
               )}
-              <div className="text-xs divide-y divide-[#F2F4F7] max-h-48 overflow-y-auto">
+              <div className="text-xs divide-y divide-[#EAECEE] max-h-48 overflow-y-auto">
                 {(transfersData?.transfers || []).map((t: any) => (
                   <div key={t.id} className="py-2 flex justify-between">
                     <span className="font-mono">{t.transferNumber} · {t.transferDate}</span>
@@ -362,16 +362,16 @@ export function MvpFinancialControlView({ user, outlets }: Props) {
               </div>
             </div>
 
-            <div className="bg-white border border-[#E4E7EC] rounded-lg p-4 space-y-3">
+            <div className="bg-white border border-[#D5DADD] rounded-lg p-4 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold flex items-center gap-2"><ClipboardCheck className="w-4 h-4 text-[#6F3E1D]" /> Checklist Tutup Buku</h3>
+                <h3 className="text-sm font-semibold flex items-center gap-2"><ClipboardCheck className="w-4 h-4 text-[#0064D9]" /> Checklist Tutup Buku</h3>
                 {canPost && closingData?.items?.length === 0 && (
-                  <button type="button" onClick={() => void handleInitChecklist()} className="px-2.5 py-1 text-[11px] font-semibold text-white bg-[#6F3E1D] rounded-md cursor-pointer">
+                  <button type="button" onClick={() => void handleInitChecklist()} className="px-2.5 py-1 text-[11px] font-semibold text-white bg-[#0064D9] rounded-md cursor-pointer">
                     Siapkan Checklist
                   </button>
                 )}
               </div>
-              <div className="divide-y divide-[#F2F4F7] text-xs">
+              <div className="divide-y divide-[#EAECEE] text-xs">
                 {(closingData?.items || []).map((item: any) => (
                   <label key={item.id} className="py-2 flex items-center gap-2.5 cursor-pointer">
                     <input
@@ -380,10 +380,10 @@ export function MvpFinancialControlView({ user, outlets }: Props) {
                       onChange={() => void handleToggleChecklist(item.id, Boolean(item.isCompleted))}
                       disabled={!canPost}
                     />
-                    <span className={item.isCompleted ? 'line-through text-[#6E7687]' : 'text-[#17191C]'}>
+                    <span className={item.isCompleted ? 'line-through text-[#556B82]' : 'text-[#1D2D3E]'}>
                       <span className="font-mono mr-1.5">{item.stepCode}</span>{item.title}
                     </span>
-                    {item.isCompleted && <CheckCircle2 className="w-3.5 h-3.5 text-[#0F766E] ml-auto" />}
+                    {item.isCompleted && <CheckCircle2 className="w-3.5 h-3.5 text-[#256F3A] ml-auto" />}
                   </label>
                 ))}
               </div>

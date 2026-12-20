@@ -47,27 +47,27 @@ export function BlueprintView({ state, onUpdateStatus }: BlueprintViewProps) {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white border border-[#E4E7EC] rounded-lg p-6">
-        <p className="text-xs text-[#6F3E1D] font-medium">Master Deliverable Registry</p>
-        <h1 className="text-xl font-bold text-[#17191C] mt-1">
+      <div className="bg-white border border-[#D5DADD] rounded-lg p-6">
+        <p className="text-xs text-[#0064D9] font-medium">Master Deliverable Registry</p>
+        <h1 className="text-xl font-bold text-[#1D2D3E] mt-1">
           30 Dokumen Deliverable Fase 1 (F1-D01 s.d. F1-D30)
         </h1>
-        <p className="text-xs text-[#525866] mt-1 max-w-[70ch]">
+        <p className="text-xs text-[#475E75] mt-1 max-w-[70ch]">
           Pilih dokumen di panel kiri untuk membaca isi lengkap, tabel terstruktur, diagram arsitektur Mermaid, serta memperbarui status persetujuan.
         </p>
 
         <div className="mt-4 flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1 max-w-sm">
-            <Search className="w-4 h-4 text-[#6E7687] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#556B82] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari kode (F1-D05), judul, atau bab..."
-              className="w-full pl-9 pr-3 py-2 text-xs bg-[#FAFAFB] border border-[#E4E7EC] rounded-md text-[#17191C] focus:outline-none focus:bg-white focus:border-[#6F3E1D]"
+              className="w-full pl-9 pr-3 py-2 text-xs bg-[#F5F6F7] border border-[#D5DADD] rounded-md text-[#1D2D3E] focus:outline-none focus:bg-white focus:border-[#0064D9]"
             />
           </div>
-          <div className="flex flex-wrap items-center gap-1 p-1 bg-[#F2F4F7] rounded-md self-start">
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-[#EAECEE] rounded-md self-start">
             {['Semua', ...ALL_STATUSES].map((st) => (
               <button
                 key={st}
@@ -75,8 +75,8 @@ export function BlueprintView({ state, onUpdateStatus }: BlueprintViewProps) {
                 onClick={() => setStatusFilter(st)}
                 className={`px-2.5 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   statusFilter === st
-                    ? 'bg-white text-[#17191C]'
-                    : 'text-[#525866] hover:text-[#17191C]'
+                    ? 'bg-white text-[#1D2D3E]'
+                    : 'text-[#475E75] hover:text-[#1D2D3E]'
                 }`}
               >
                 {st}
@@ -88,9 +88,9 @@ export function BlueprintView({ state, onUpdateStatus }: BlueprintViewProps) {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left List */}
-        <div className="lg:col-span-4 bg-white border border-[#E4E7EC] rounded-lg overflow-hidden lg:max-h-[760px] lg:overflow-y-auto divide-y divide-[#E4E7EC]">
+        <div className="lg:col-span-4 bg-white border border-[#D5DADD] rounded-lg overflow-hidden lg:max-h-[760px] lg:overflow-y-auto divide-y divide-[#D5DADD]">
           {filteredList.length === 0 ? (
-            <div className="p-6 text-center text-xs text-[#6E7687]">
+            <div className="p-6 text-center text-xs text-[#556B82]">
               Tidak ada dokumen yang cocok dengan filter saat ini.
             </div>
           ) : (
@@ -103,19 +103,19 @@ export function BlueprintView({ state, onUpdateStatus }: BlueprintViewProps) {
                   type="button"
                   onClick={() => setSelectedCode(d.code)}
                   className={`w-full text-left px-4 py-3 transition-colors cursor-pointer ${
-                    isSelected ? 'bg-[#F7F1EC]' : 'hover:bg-[#FAFAFB]'
+                    isSelected ? 'bg-[#EBF5FF]' : 'hover:bg-[#F5F6F7]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-medium text-[#6F3E1D]">
+                    <span className="font-mono text-xs font-medium text-[#0064D9]">
                       {d.code}
                     </span>
                     <DeliverableStatusText status={st} />
                   </div>
-                  <p className="text-sm font-medium text-[#17191C] mt-0.5 leading-snug">
+                  <p className="text-sm font-medium text-[#1D2D3E] mt-0.5 leading-snug">
                     {d.title}
                   </p>
-                  <p className="text-[11px] text-[#6E7687] mt-0.5">
+                  <p className="text-[11px] text-[#556B82] mt-0.5">
                     {d.bab} · {d.stage}
                   </p>
                 </button>
@@ -125,33 +125,33 @@ export function BlueprintView({ state, onUpdateStatus }: BlueprintViewProps) {
         </div>
 
         {/* Right Reader */}
-        <div className="lg:col-span-8 bg-white border border-[#E4E7EC] rounded-lg p-6 md:p-8 space-y-6">
-          <div className="border-b border-[#E4E7EC] pb-5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+        <div className="lg:col-span-8 bg-white border border-[#D5DADD] rounded-lg p-6 md:p-8 space-y-6">
+          <div className="border-b border-[#D5DADD] pb-5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div className="min-w-0">
-              <p className="text-xs text-[#6E7687]">
-                <span className="font-mono font-medium text-[#6F3E1D]">{active.code}</span>
+              <p className="text-xs text-[#556B82]">
+                <span className="font-mono font-medium text-[#0064D9]">{active.code}</span>
                 <span className="mx-1.5" aria-hidden="true">·</span>
                 {active.part}
                 <span className="mx-1.5" aria-hidden="true">·</span>
                 {active.bab}
               </p>
-              <h2 className="text-2xl font-bold text-[#17191C] mt-1">{active.title}</h2>
-              <p className="text-sm text-[#525866] mt-2 leading-relaxed max-w-[68ch]">
+              <h2 className="text-2xl font-bold text-[#1D2D3E] mt-1">{active.title}</h2>
+              <p className="text-sm text-[#475E75] mt-2 leading-relaxed max-w-[68ch]">
                 {active.summary}
               </p>
-              <p className="text-xs text-[#6E7687] mt-3">
+              <p className="text-xs text-[#556B82] mt-3">
                 Tahap: {active.stage} · Pemilik: {active.owner} · Ketergantungan:{' '}
                 {active.dependencies.join(', ')}
               </p>
             </div>
             <div className="shrink-0">
-              <label className="block text-[11px] text-[#6E7687] mb-1">Status Dokumen</label>
+              <label className="block text-[11px] text-[#556B82] mb-1">Status Dokumen</label>
               <select
                 value={activeStatus}
                 onChange={(e) =>
                   onUpdateStatus(active.code, e.target.value as DeliverableStatus)
                 }
-                className="text-xs font-medium border border-[#CBD2D9] rounded-md px-3 py-1.5 bg-white text-[#17191C] focus:outline-none focus:border-[#6F3E1D]"
+                className="text-xs font-medium border border-[#A9B4BE] rounded-md px-3 py-1.5 bg-white text-[#1D2D3E] focus:outline-none focus:border-[#0064D9]"
               >
                 {ALL_STATUSES.map((st) => (
                   <option key={st} value={st}>
@@ -170,34 +170,34 @@ export function BlueprintView({ state, onUpdateStatus }: BlueprintViewProps) {
 
               return (
                 <section key={sec.heading} className="space-y-4">
-                  <h3 className="text-base font-semibold text-[#17191C]">{sec.heading}</h3>
+                  <h3 className="text-base font-semibold text-[#1D2D3E]">{sec.heading}</h3>
                   {sec.content.map((p, idx) => (
                     <p
                       key={idx}
-                      className="text-sm text-[#374151] leading-relaxed max-w-[72ch]"
+                      className="text-sm text-[#2B3C4E] leading-relaxed max-w-[72ch]"
                     >
                       {p}
                     </p>
                   ))}
 
                   {sec.callout && (
-                    <div className="bg-[#FAFAFB] border border-[#E4E7EC] rounded-md p-4">
-                      <p className="text-[11px] font-mono font-semibold text-[#6F3E1D] mb-1">
+                    <div className="bg-[#F5F6F7] border border-[#D5DADD] rounded-md p-4">
+                      <p className="text-[11px] font-mono font-semibold text-[#0064D9] mb-1">
                         {sec.callout.label}
                       </p>
-                      <p className="text-xs text-[#525866] leading-relaxed">{sec.callout.text}</p>
+                      <p className="text-xs text-[#475E75] leading-relaxed">{sec.callout.text}</p>
                     </div>
                   )}
 
                   {sec.table && (
-                    <div className="overflow-x-auto border border-[#E4E7EC] rounded-md">
+                    <div className="overflow-x-auto border border-[#D5DADD] rounded-md">
                       <table className="w-full text-left border-collapse text-xs">
                         <thead>
-                          <tr className="bg-[#FAFAFB] border-b border-[#E4E7EC]">
+                          <tr className="bg-[#F5F6F7] border-b border-[#D5DADD]">
                             {sec.table.headers.map((h, i) => (
                               <th
                                 key={h}
-                                className={`px-3.5 py-2.5 font-semibold text-[#17191C] whitespace-nowrap ${
+                                className={`px-3.5 py-2.5 font-semibold text-[#1D2D3E] whitespace-nowrap ${
                                   sec.table?.numericCols?.includes(i) ? 'text-right' : ''
                                 }`}
                               >
@@ -206,17 +206,17 @@ export function BlueprintView({ state, onUpdateStatus }: BlueprintViewProps) {
                             ))}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#E4E7EC]">
+                        <tbody className="divide-y divide-[#D5DADD]">
                           {sec.table.rows.map((row, rIdx) => (
-                            <tr key={rIdx} className="hover:bg-[#FAFAFB]">
+                            <tr key={rIdx} className="hover:bg-[#F5F6F7]">
                               {row.map((cell, cIdx) => (
                                 <td
                                   key={cIdx}
-                                  className={`px-3.5 py-2.5 text-[#374151] align-top ${
+                                  className={`px-3.5 py-2.5 text-[#2B3C4E] align-top ${
                                     sec.table?.numericCols?.includes(cIdx)
                                       ? 'text-right font-mono tabular-nums'
                                       : ''
-                                  } ${cIdx === 0 ? 'font-medium text-[#17191C]' : ''}`}
+                                  } ${cIdx === 0 ? 'font-medium text-[#1D2D3E]' : ''}`}
                                 >
                                   {cell}
                                 </td>

@@ -9,6 +9,7 @@ async function startServer() {
   const HOST = process.env['HOST'] || '0.0.0.0';
 
   app.set('trust proxy', 1);
+  app.use('/api/ai/analyze-doc', express.json({ limit: '30mb' }));
   app.use(express.json({ limit: '2mb' }));
 
   const rateBuckets = new Map<string, { count: number; resetAt: number }>();

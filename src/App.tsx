@@ -4,6 +4,7 @@ import {
   Boxes,
   Building2,
   CheckSquare,
+  ChevronRight,
   ClipboardCheck,
   ClipboardList,
   Database,
@@ -14,6 +15,8 @@ import {
   LayoutDashboard,
   Menu,
   Network,
+  PanelLeftClose,
+  PanelLeftOpen,
   RotateCcw,
   Scale,
   ShieldAlert,
@@ -22,6 +25,8 @@ import {
   Workflow,
   X,
 } from 'lucide-react';
+import { HorizonLogo } from './components/HorizonLogo';
+import { HorizonHeaderArt } from './components/ui5/HorizonHeaderArt';
 import { OverviewView } from './components/views/OverviewView';
 import { DiscoveryView } from './components/views/DiscoveryView';
 import { BlueprintView } from './components/views/BlueprintView';
@@ -251,6 +256,7 @@ export default function App() {
   });
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [appMode, setAppMode] = useState<'mvp' | 'docs'>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY_MODE);
@@ -721,87 +727,109 @@ export default function App() {
     return <MvpWorkspace onOpenBlueprints={() => setAppMode('docs')} />;
   }
 
-  const phaseSwitcher = (
-    <div className="px-3 pt-3 pb-2.5 border-b border-[#E4E7EC] space-y-2">
-      <button
-        type="button"
-        onClick={() => setAppMode('mvp')}
-        className="w-full py-1.5 px-2.5 text-[11px] font-semibold rounded-md bg-[#6F3E1D] hover:bg-[#583015] text-white transition-colors cursor-pointer whitespace-nowrap text-left flex items-center justify-between"
-      >
-        <span>Operasional MVP (Live)</span>
-        <span className="font-mono text-[10px] opacity-85">POS</span>
-      </button>
-      <div className="grid grid-cols-4 p-0.5 bg-[#F2F4F7] rounded-md gap-0.5">
+  const phaseLabel =
+    activePhase === 'df1'
+      ? 'Dev Fase 1/5 · System Foundation'
+      : activePhase === 'f4'
+        ? 'Fase 4 Blueprint'
+        : activePhase === 'f3'
+          ? 'Fase 3 Blueprint'
+          : activePhase === 'f2'
+            ? 'Fase 2 Blueprint'
+            : 'Fase 1 Blueprint';
+
+  const phaseSwitcher = (collapsed: boolean) => (
+    <div className={`px-3 pt-3 pb-2.5 border-b border-[#E5E8EC] space-y-2 shrink-0 ${collapsed ? 'px-2' : ''}`}>
+      {!collapsed ? (
+        <>
+          <button
+            type="button"
+            onClick={() => setAppMode('mvp')}
+            className="w-full py-2 px-3 text-xs sap-btn-emphasized transition-colors cursor-pointer whitespace-nowrap text-left flex items-center justify-between"
+          >
+            <span>Operasional MVP (Live)</span>
+            <span className="font-mono text-[10px] opacity-85">POS</span>
+          </button>
+          <div className="grid grid-cols-4 p-0.5 bg-[#EAECEE] rounded-lg gap-0.5">
+            {(['f1', 'f2', 'f3', 'f4'] as const).map((ph) => (
+              <button
+                key={ph}
+                type="button"
+                title={
+                  ph === 'f1'
+                    ? 'Blueprint Fase 1 · Discovery & MVP'
+                    : ph === 'f2'
+                      ? 'Blueprint Fase 2 · Operational Control'
+                      : ph === 'f3'
+                        ? 'Blueprint Fase 3 · Enterprise Management'
+                        : 'Blueprint Fase 4 · Advanced Platform'
+                }
+                onClick={() => handleSwitchPhase(ph)}
+                className={`py-1.5 text-[11px] font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap uppercase ${
+                  activePhase === ph
+                    ? 'bg-white text-[#0052B3] shadow-sm'
+                    : 'text-[#475E75] hover:text-[#1D2D3E]'
+                }`}
+              >
+                {ph}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            title="System Foundation & Product Design (Fase 1 dari 5 Fase Implementasi)"
+            onClick={() => handleSwitchPhase('df1')}
+            className={`w-full py-1.5 px-2.5 text-[11px] font-semibold rounded-lg border transition-colors cursor-pointer whitespace-nowrap text-left flex items-center justify-between ${
+              activePhase === 'df1'
+                ? 'bg-[#EBF5FF] border-[#B3D7FF] text-[#0052B3]'
+                : 'bg-white border-[#D5DADD] text-[#475E75] hover:bg-[#EAECEE] hover:text-[#1D2D3E]'
+            }`}
+          >
+            <span className="truncate">Dev F1/5 · Product Design</span>
+            <span className="font-mono text-[10px] opacity-75">docs</span>
+          </button>
+        </>
+      ) : (
         <button
           type="button"
-          title="Blueprint Fase 1 · Discovery & MVP"
-          onClick={() => handleSwitchPhase('f1')}
-          className={`py-1.5 text-[11px] font-semibold rounded-sm transition-colors cursor-pointer whitespace-nowrap ${
-            activePhase === 'f1'
-              ? 'bg-white text-[#6F3E1D]'
-              : 'text-[#525866] hover:text-[#17191C]'
-          }`}
+          onClick={() => setAppMode('mvp')}
+          title="Kembali ke Operasional MVP"
+          aria-label="Kembali ke Operasional MVP"
+          className="w-10 h-10 mx-auto sap-btn-emphasized flex items-center justify-center cursor-pointer text-[10px] font-mono"
         >
-          F1
+          POS
         </button>
-        <button
-          type="button"
-          title="Blueprint Fase 2 · Operational Control"
-          onClick={() => handleSwitchPhase('f2')}
-          className={`py-1.5 text-[11px] font-semibold rounded-sm transition-colors cursor-pointer whitespace-nowrap ${
-            activePhase === 'f2'
-              ? 'bg-white text-[#6F3E1D]'
-              : 'text-[#525866] hover:text-[#17191C]'
-          }`}
-        >
-          F2
-        </button>
-        <button
-          type="button"
-          title="Blueprint Fase 3 · Enterprise Management"
-          onClick={() => handleSwitchPhase('f3')}
-          className={`py-1.5 text-[11px] font-semibold rounded-sm transition-colors cursor-pointer whitespace-nowrap ${
-            activePhase === 'f3'
-              ? 'bg-white text-[#6F3E1D]'
-              : 'text-[#525866] hover:text-[#17191C]'
-          }`}
-        >
-          F3
-        </button>
-        <button
-          type="button"
-          title="Blueprint Fase 4 · Advanced Platform"
-          onClick={() => handleSwitchPhase('f4')}
-          className={`py-1.5 text-[11px] font-semibold rounded-sm transition-colors cursor-pointer whitespace-nowrap ${
-            activePhase === 'f4'
-              ? 'bg-white text-[#6F3E1D]'
-              : 'text-[#525866] hover:text-[#17191C]'
-          }`}
-        >
-          F4
-        </button>
-      </div>
-      <button
-        type="button"
-        title="System Foundation & Product Design (Fase 1 dari 5 Fase Implementasi)"
-        onClick={() => handleSwitchPhase('df1')}
-        className={`w-full py-1.5 px-2.5 text-[11px] font-semibold rounded-md border transition-colors cursor-pointer whitespace-nowrap text-left flex items-center justify-between ${
-          activePhase === 'df1'
-            ? 'bg-[#F7F1EC] border-[#6F3E1D] text-[#6F3E1D]'
-            : 'bg-white border-[#E4E7EC] text-[#525866] hover:text-[#17191C]'
-        }`}
-      >
-        <span className="truncate">Dev F1/5 · Product Design</span>
-        <span className="font-mono text-[10px] opacity-75">docs</span>
-      </button>
+      )}
     </div>
   );
 
   return (
-    <div className="min-h-screen flex bg-[#F7F8FA] text-[#17191C]">
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-white border-r border-[#E4E7EC] z-30">
-        <div className="px-5 h-16 flex items-center border-b border-[#E4E7EC] shrink-0">
+    <div className="min-h-screen flex flex-col bg-[#F3F5F8] text-[#1D2D3E]">
+      {/* SAP Fiori Horizon UI5 Compact ShellBar (48px) */}
+      <header className="sticky top-0 z-30 h-12 sap-shellbar px-3 md:px-4 flex items-center justify-between gap-3 shrink-0">
+        <div className="flex items-center gap-2 min-w-0">
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(true)}
+            className="lg:hidden p-1.5 rounded-md text-[#435A70] hover:bg-[#EAEFF4] hover:text-[#1D2D3E] cursor-pointer"
+            aria-label="Buka navigasi"
+          >
+            <Menu className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setSidebarCollapsed((prev) => !prev)}
+            className="hidden lg:inline-flex p-1.5 rounded-md text-[#435A70] hover:bg-[#EAEFF4] hover:text-[#1D2D3E] transition-colors cursor-pointer"
+            title={sidebarCollapsed ? 'Perluas Navigasi' : 'Ciutkan Navigasi'}
+            aria-label={sidebarCollapsed ? 'Perluas Navigasi' : 'Ciutkan Navigasi'}
+          >
+            {sidebarCollapsed ? (
+              <PanelLeftOpen className="w-4 h-4" />
+            ) : (
+              <PanelLeftClose className="w-4 h-4" />
+            )}
+          </button>
+
           <button
             type="button"
             onClick={() =>
@@ -817,21 +845,47 @@ export default function App() {
                         : 'overview'
               )
             }
-            className="text-base font-bold tracking-tight text-[#17191C] whitespace-nowrap cursor-pointer"
+            className="flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            FnB Coffee BOS
+            <HorizonLogo className="w-6 h-6 shrink-0" />
+            <span className="text-[14px] font-bold tracking-tight text-[#1D2D3E]">
+              FnB Coffee BOS
+            </span>
           </button>
+
+          <div className="hidden md:flex items-center gap-1.5 pl-2.5 ml-1 border-l border-[#CBD5E1] text-[11.5px] text-[#556B82] truncate whitespace-nowrap">
+            <span>{phaseLabel}</span>
+            <ChevronRight className="w-3 h-3 text-[#75879A] shrink-0" aria-hidden="true" />
+            <span className="font-semibold text-[#1D2D3E] truncate">{activeNav.label}</span>
+          </div>
         </div>
 
-        {phaseSwitcher}
+        <button
+          type="button"
+          onClick={() => setAppMode('mvp')}
+          className="inline-flex items-center h-8 px-3 text-xs sap-btn-default whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          Kembali ke Operasional
+        </button>
+      </header>
 
-        <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
-          {sections.map((sec) => (
-            <div key={sec}>
-              <p className="px-2.5 text-[11px] font-semibold text-[#6E7687] mb-1.5">
-                {sec}
-              </p>
-              <div className="space-y-0.5">
+      <div className="flex flex-1 min-h-0">
+        {/* Desktop UI5 Compact ToolPage SideNavigation */}
+        <aside
+          className={`hidden lg:flex lg:flex-col shrink-0 bg-white border-r border-[#D4DCE4] sticky top-12 h-[calc(100vh-3rem)] transition-[width] duration-150 z-20 ${
+            sidebarCollapsed ? 'w-14' : 'w-56'
+          }`}
+        >
+          {phaseSwitcher(sidebarCollapsed)}
+
+          <nav className="flex-1 overflow-y-auto px-2 py-2.5 space-y-3">
+            {sections.map((sec) => (
+              <div key={sec} className="space-y-0.5">
+                {!sidebarCollapsed && (
+                  <p className="px-2.5 text-[10.5px] font-semibold text-[#556B82] mb-0.5">
+                    {sec}
+                  </p>
+                )}
                 {navItems
                   .filter((n) => n.section === sec)
                   .map((item) => {
@@ -841,65 +895,79 @@ export default function App() {
                       <button
                         key={item.id}
                         type="button"
+                        title={sidebarCollapsed ? item.label : undefined}
                         onClick={() => handleNavigate(item.id)}
-                        className={`w-full flex items-center gap-2.5 px-2.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                        className={`w-full flex items-center rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                          sidebarCollapsed
+                            ? 'justify-center h-8 w-8 mx-auto'
+                            : 'gap-2 px-2.5 py-1.5 text-[12px]'
+                        } ${
                           active
-                            ? 'bg-[#F7F1EC] text-[#6F3E1D]'
-                            : 'text-[#525866] hover:bg-[#F2F4F7] hover:text-[#17191C]'
+                            ? 'bg-[#EBF4FF] text-[#0052B3] font-semibold border border-[#A6D0FB]'
+                            : 'text-[#1D2D3E] hover:bg-[#EAEFF4] font-medium border border-transparent'
                         }`}
                       >
-                        <Icon className="w-4 h-4 shrink-0" />
-                        <span className="truncate">{item.label}</span>
+                        <Icon
+                          className={`w-3.5 h-3.5 shrink-0 ${
+                            active ? 'text-[#0064D9]' : 'text-[#435A70]'
+                          }`}
+                        />
+                        {!sidebarCollapsed && <span className="truncate">{item.label}</span>}
                       </button>
                     );
                   })}
               </div>
-            </div>
-          ))}
-        </nav>
+            ))}
+          </nav>
 
-        <div className="p-4 border-t border-[#E4E7EC] text-[11px] text-[#6E7687] space-y-2">
-          <p>Versi 1.0 · Konteks Indonesia (IDR)</p>
-          <button
-            type="button"
-            onClick={handleReset}
-            className="inline-flex items-center gap-1.5 text-[#525866] hover:text-[#B91C1C] transition-colors cursor-pointer"
-          >
-            <RotateCcw className="w-3 h-3" />
-            Reset Input Lokal
-          </button>
-        </div>
-      </aside>
+          <div className={`border-t border-[#E5E8EC] text-[10.5px] text-[#556B82] shrink-0 ${sidebarCollapsed ? 'p-1.5' : 'px-3 py-2.5 space-y-1.5'}`}>
+            {!sidebarCollapsed && <p>Versi 1.0 · Indonesia (IDR)</p>}
+            <button
+              type="button"
+              onClick={handleReset}
+              title="Reset Input Lokal"
+              aria-label="Reset Input Lokal"
+              className={`inline-flex items-center gap-1.5 text-[#435A70] hover:text-[#AA0808] transition-colors cursor-pointer ${
+                sidebarCollapsed ? 'w-8 h-8 justify-center mx-auto rounded-md hover:bg-[#FFF2F2]' : ''
+              }`}
+            >
+              <RotateCcw className="w-3 h-3" />
+              {!sidebarCollapsed && <span>Reset Input Lokal</span>}
+            </button>
+          </div>
+        </aside>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div
-            className="fixed inset-0 bg-[#17191C]/40"
-            onClick={() => setMobileMenuOpen(false)}
-          />
-          <div className="relative w-72 max-w-[85vw] bg-white h-full border-r border-[#E4E7EC] flex flex-col">
-            <div className="px-5 h-16 flex items-center justify-between border-b border-[#E4E7EC]">
-              <span className="text-base font-bold text-[#17191C]">FnB Coffee BOS</span>
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-1.5 text-[#525866] hover:text-[#17191C] cursor-pointer"
-                aria-label="Tutup menu"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+        {/* Mobile Drawer */}
+        {mobileMenuOpen && (
+          <div className="fixed inset-0 z-50 lg:hidden flex">
+            <div
+              className="fixed inset-0 bg-[#1D2D3E]/40"
+              onClick={() => setMobileMenuOpen(false)}
+            />
+            <div className="relative w-64 max-w-[85vw] bg-white h-full border-r border-[#D4DCE4] flex flex-col shadow-xl">
+              <div className="px-3.5 h-12 flex items-center justify-between border-b border-[#E5E8EC]">
+                <div className="flex items-center gap-2">
+                  <HorizonLogo className="w-5 h-5" />
+                  <span className="text-[13px] font-bold text-[#1D2D3E]">FnB Coffee BOS</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="p-1 rounded-md text-[#435A70] hover:bg-[#EAEFF4] cursor-pointer"
+                  aria-label="Tutup menu"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
 
-            {phaseSwitcher}
+              {phaseSwitcher(false)}
 
-            <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-4">
-              {sections.map((sec) => (
-                <div key={sec}>
-                  <p className="px-2.5 text-[11px] font-semibold text-[#6E7687] mb-1">
-                    {sec}
-                  </p>
-                  <div className="space-y-0.5">
+              <nav className="flex-1 overflow-y-auto px-2 py-2.5 space-y-3">
+                {sections.map((sec) => (
+                  <div key={sec} className="space-y-0.5">
+                    <p className="px-2.5 text-[10.5px] font-semibold text-[#556B82] mb-0.5">
+                      {sec}
+                    </p>
                     {navItems
                       .filter((n) => n.section === sec)
                       .map((item) => {
@@ -910,73 +978,54 @@ export default function App() {
                             key={item.id}
                             type="button"
                             onClick={() => handleNavigate(item.id)}
-                            className={`w-full flex items-center gap-2.5 px-2.5 py-2.5 text-xs font-medium rounded-md cursor-pointer ${
+                            className={`w-full flex items-center gap-2 px-2.5 py-1.5 text-[12px] rounded-md cursor-pointer ${
                               active
-                                ? 'bg-[#F7F1EC] text-[#6F3E1D]'
-                                : 'text-[#525866] hover:bg-[#F2F4F7]'
+                                ? 'bg-[#EBF4FF] text-[#0052B3] font-semibold border border-[#A6D0FB]'
+                                : 'text-[#1D2D3E] hover:bg-[#EAEFF4] font-medium border border-transparent'
                             }`}
                           >
-                            <Icon className="w-4 h-4 shrink-0" />
-                            <span>{item.label}</span>
+                            <Icon
+                              className={`w-3.5 h-3.5 shrink-0 ${
+                                active ? 'text-[#0064D9]' : 'text-[#435A70]'
+                              }`}
+                            />
+                            <span className="truncate">{item.label}</span>
                           </button>
                         );
                       })}
                   </div>
-                </div>
-              ))}
-            </nav>
-          </div>
-        </div>
-      )}
-
-      {/* Main Content Area */}
-      <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
-        <header className="sticky top-0 z-20 h-16 bg-white border-b border-[#E4E7EC] px-4 md:px-8 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 -ml-2 text-[#525866] hover:text-[#17191C] cursor-pointer"
-              aria-label="Buka navigasi"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
-            <div className="text-xs text-[#6E7687] truncate whitespace-nowrap">
-              <span>
-                {activePhase === 'df1'
-                  ? 'Dev Fase 1/5 · System Foundation'
-                  : activePhase === 'f4'
-                    ? 'Fase 4 Blueprint'
-                    : activePhase === 'f3'
-                      ? 'Fase 3 Blueprint'
-                      : activePhase === 'f2'
-                        ? 'Fase 2 Blueprint'
-                        : 'Fase 1 Blueprint'}
-              </span>
-              <span className="mx-2" aria-hidden="true">/</span>
-              <span className="font-semibold text-[#17191C]">{activeNav.label}</span>
+                ))}
+              </nav>
             </div>
           </div>
+        )}
 
-          <button
-            type="button"
-            onClick={handleExport}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-[#6F3E1D] hover:bg-[#583015] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <Download className="w-3.5 h-3.5" />
-            {activePhase === 'df1'
-              ? 'Ekspor Dev F1'
-              : activePhase === 'f4'
-                ? 'Ekspor Fase 4'
-                : activePhase === 'f3'
-                  ? 'Ekspor Fase 3'
-                  : activePhase === 'f2'
-                    ? 'Ekspor Fase 2'
-                    : 'Ekspor Blueprint'}
-          </button>
-        </header>
-
-        <main className="flex-1 p-4 md:p-8 max-w-[1320px] w-full mx-auto">
+        <main className="flex-1 min-w-0 p-3 md:p-4 max-w-[1480px] w-full mx-auto space-y-3.5">
+          <div className="sap-banner-strip px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 no-print">
+            <HorizonHeaderArt />
+            <div className="relative z-10 min-w-0 flex flex-wrap items-baseline gap-x-2">
+              <p className="text-[14px] font-bold tracking-tight text-white truncate">
+                {activeNav.label}
+              </p>
+              <p className="text-[11px] font-medium text-white/75 truncate">{phaseLabel}</p>
+            </div>
+            <button
+              type="button"
+              onClick={handleExport}
+              className="relative z-10 inline-flex items-center gap-1.5 h-8 px-3 text-xs sap-btn-hero-primary cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <Download className="w-3.5 h-3.5" />
+              {activePhase === 'df1'
+                ? 'Ekspor Dev F1'
+                : activePhase === 'f4'
+                  ? 'Ekspor Fase 4'
+                  : activePhase === 'f3'
+                    ? 'Ekspor Fase 3'
+                    : activePhase === 'f2'
+                      ? 'Ekspor Fase 2'
+                      : 'Ekspor Blueprint'}
+            </button>
+          </div>
           {/* Fase 1 Views */}
           {state.activeTab === 'overview' && (
             <OverviewView
